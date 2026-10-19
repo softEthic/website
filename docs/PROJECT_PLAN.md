@@ -261,7 +261,7 @@ DATA         DATA-ATT           DATA-ATT-01 Attendance migrations & models
 
 Board: <https://github.com/orgs/Civic-Tech-Moncton/projects/4/>
 
-**Fields:** Status · Area · Page · Kind · Size · Priority (P0–P3) · Milestone
+**Fields:** Status · Area · Page · Kind · Size (project fields) · **Priority** (the org-wide issue field: Urgent · High · Medium · Low) · Milestone
 
 **Status flow:** `Backlog → Ready → In Progress → In Review → Done`
 
@@ -297,6 +297,8 @@ Board: <https://github.com/orgs/Civic-Tech-Moncton/projects/4/>
 
 ## 8. Task Catalogue
 
+> Every task below exists as a **GitHub issue** on the [board](https://github.com/orgs/Civic-Tech-Moncton/projects/4/) (Backlog), with full specs: what to build, acceptance criteria, dependencies, design and files. **The issue is the detailed source of truth**; this catalogue is the index. Search the board for an ID (e.g. `LND-HOME-02`) to find its issue. Priorities: P0 → Urgent, otherwise High for M0–M2, Medium for M3–M5, Low for M6.
+
 Legend: **Kind** (page = parent issue) · **Layer** F/B/FS · **Size** XS/S/M/L · ⭐ = good first issue · 🔒 = core team (security- or architecture-sensitive).
 
 ### 8.0 `PLT`: Platform and foundation _(Milestone M0)_
@@ -330,7 +332,7 @@ This was done directly by the technical lead so volunteers start from a working 
 | ---------- | -------------------------------------------------------------------------------------------- | ------- | ----- | ---- |
 | PLT-CI-02  | Staging environment and auto-deploy from `main` _(blocked by D4)_                            | chore   | B     | M 🔒 |
 | PLT-CI-03  | Production deploy pipeline, backups, environment secrets _(blocked by D4)_                   | chore   | B     | M 🔒 |
-| PLT-APP-08 | Full demo seeders: skills, projects, events, sessions, hours (accounts already seeded)       | backend | B     | M    |
+| PLT-APP-08 | Realistic demo dataset seeder (`DemoSeeder`); each data task seeds its own basics            | backend | B     | S    |
 | PLT-APP-09 | File uploads and storage disk, image/video validation rules                                  | backend | B     | S    |
 | PLT-APP-10 | Mail: branded email layout, local mail catcher, queue worker setup                           | backend | B     | S    |
 | PLT-APP-11 | Error pages (404, 403, 419, 500) in landing style                                            | page    | F     | S ⭐ |
@@ -339,6 +341,7 @@ This was done directly by the technical lead so volunteers start from a working 
 | PLT-APP-15 | French framework strings: `lang/fr` validation, passwords and pagination messages            | content | B     | S ⭐ |
 | PLT-APP-16 | Dark mode toggle for the app UI (Auth, Member, Admin)                                        | feature | F     | S    |
 | PLT-APP-17 | Remove the dev-login shortcut and placeholder auth routes once Fortify ships (`PLT-AUTH-01`) | chore   | FS    | XS   |
+| PLT-APP-18 | Translatable model attributes (`HasTranslations` for EN/FR JSON columns), D11                | backend | B     | S 🔒 |
 
 #### `PLT-AUTH`: Auth backend
 
@@ -411,7 +414,7 @@ This was done directly by the technical lead so volunteers start from a working 
 | LND-ABOUT    | **About page (parent)**                           | page    | FS    | —    |
 | LND-ABOUT-01 | Mission and story                                 | section | F     | S ⭐ |
 | LND-ABOUT-02 | How we meet: Tuesday meetups, time, location, map | section | F     | S    |
-| LND-ABOUT-03 | Organizers / core team (members flagged by admin) | section | FS    | S    |
+| LND-ABOUT-03 | Organizers / core team (CMS-managed list)         | section | FS    | S    |
 | LND-ABOUT-04 | Partners and sponsors logos                       | section | F     | S ⭐ |
 
 #### `LND-PROJ`: Projects · routes `/projects`, `/projects/:slug` · _needs design_
@@ -599,13 +602,13 @@ This was done directly by the technical lead so volunteers start from a working 
 
 #### `ADM-DASH`: Dashboard · route `/admin`
 
-| ID          | Task                                                                                                     | Kind    | Layer | Size |
-| ----------- | -------------------------------------------------------------------------------------------------------- | ------- | ----- | ---- |
-| ADM-DASH    | **Admin dashboard (parent)**                                                                             | page    | FS    | —    |
-| ADM-DASH-01 | KPI cards: total members, pending verifications, monthly active users, hours this month, active projects | section | FS    | S    |
-| ADM-DASH-02 | Attendance trend chart (last 12 sessions)                                                                | section | FS    | S    |
-| ADM-DASH-03 | Skill distribution chart                                                                                 | section | FS    | S    |
-| ADM-DASH-04 | Pending actions list (verifications, hour approvals, applications, messages)                             | section | FS    | S    |
+| ID          | Task                                                                                                    | Kind    | Layer | Size |
+| ----------- | ------------------------------------------------------------------------------------------------------- | ------- | ----- | ---- |
+| ADM-DASH    | **Admin dashboard (parent)**                                                                            | page    | FS    | —    |
+| ADM-DASH-01 | KPI cards: total members, pending verifications, monthly active users, active projects, upcoming events | section | FS    | S    |
+| ADM-DASH-02 | Attendance and validated-hours trend charts (M4)                                                        | section | FS    | S    |
+| ADM-DASH-03 | Skill distribution chart                                                                                | section | FS    | S    |
+| ADM-DASH-04 | Pending actions list (verifications, hour approvals, applications, messages)                            | section | FS    | S    |
 
 #### `ADM-MEM`: Members · route `/admin/members`
 
@@ -714,15 +717,15 @@ This was done directly by the technical lead so volunteers start from a working 
 
 ## 9. Milestones
 
-| #      | Milestone               | Goal / exit criteria                                                                                                                  | Main codes                                                               |
-| ------ | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| **M0** | **Foundation** ✅       | Repo, CI, layouts, themes, i18n, route map with placeholders: **done** (§8.0). Remaining: board populated, demo seeders, theme tuning | `PLT-APP-08…17`, `DSN-01`, `DSN-09`                                      |
-| **M1** | **Public website**      | All landing pages live with seeded (CMS-ready) content, EN/FR, responsive                                                             | `LND-*`, `DATA-CMS-01/02`, `DATA-EVT-01`, `DATA-PROJ-01`, `DSN-02/05/06` |
-| **M2** | **Join & sign in**      | Visitor can register, pending accounts are blocked at login, password reset works                                                     | `AUTH-*`, `PLT-AUTH-*`, `PLT-APP-17`, `DATA-USER-01`, `DATA-SKILL-01`    |
-| **M3** | **Admin core**          | Admins verify members, manage members, events and projects in the console                                                             | `ADM-SHELL/DASH/MEM/VER/EVT/PROJ`, `DATA-SLACK-01`                       |
-| **M4** | **Check-in & hours** ⭐ | First real Tuesday meetup run with QR check-in; self-logged hours approved by admins                                                  | `DATA-ATT-*`, `DATA-HRS-*`, `MBR-CHECKIN/HOURS/DASH`, `ADM-ATT/HRS`      |
-| **M5** | **Member community**    | Profiles, skills, roster, project applications and leader tools                                                                       | `MBR-PROFILE/ROSTER/PROJ/MISC`, `DATA-SKILL-02`, `DATA-PROJ-02`          |
-| **M6** | **CMS & launch**        | Admins edit all landing content; legal pages; French complete; production launch                                                      | `ADM-CMS/LIB/SET`, `DSN-07/08`, `PLT-CI-03`                              |
+| #      | Milestone               | Goal / exit criteria                                                                                                             | Main codes                                                                                                                           |
+| ------ | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| **M0** | **Foundation** ✅       | Repo, CI, layouts, i18n, route map: **done** (§8.0). Remaining: theme tuning, style guide, error pages, French framework strings | `DSN-01`, `DSN-09`, `PLT-APP-11`, `PLT-APP-15`                                                                                       |
+| **M1** | **Public website**      | All landing pages live with CMS-ready content, EN/FR, responsive                                                                 | `LND-*` (except `LND-HOME-05`), `DATA-CMS-01/02/04`, `DATA-EVT-*`, `DATA-PROJ-01`, `DATA-MSG-01`, `PLT-APP-09/12/18`, `DSN-02/05/06` |
+| **M2** | **Join & sign in**      | Visitors can register, pending accounts are blocked at login, password reset works                                               | `AUTH-*`, `PLT-AUTH-*`, `PLT-APP-10/17`, `DATA-USER-01`, `DATA-SKILL-01`, `DSN-03`                                                   |
+| **M3** | **Admin core**          | Admins verify members and manage members, events, projects, skills and messages                                                  | `ADM-SHELL/DASH/MEM/VER/EVT/PROJ`, `ADM-SKILL-01`, `ADM-MSG-01`, `DATA-SLACK-01`, `DATA-CMS-03`, `PLT-APP-13/16`                     |
+| **M4** | **Check-in & hours** ⭐ | First real Tuesday meetup run with QR check-in; self-logged hours approved by admins                                             | `DATA-ATT-*`, `DATA-HRS-*`, `MBR-SHELL/CHECKIN/HOURS/DASH`, `ADM-ATT/HRS`, `ADM-DASH-02`, `LND-HOME-05`, `DSN-04`                    |
+| **M5** | **Member community**    | Profiles, skills, roster, project applications and leader tools                                                                  | `MBR-PROFILE/ROSTER/PROJ`, `MBR-PLAYBOOK-01`, `MBR-SETTINGS-01`, `MBR-DASH-04`, `DATA-SKILL-02`, `DATA-PROJ-02`, `PLT-APP-08`        |
+| **M6** | **CMS & launch**        | Admins edit all landing content; legal pages; French complete; production launch                                                 | `ADM-CMS-*`, `ADM-MEDIA-01`, `ADM-SET-*`, `DSN-07/08`, `PLT-CI-02/03`                                                                |
 
 Milestones can overlap: frontend volunteers can work on M1 sections while the core team works on M2 and M3 backend.
 
