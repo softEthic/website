@@ -1,0 +1,19 @@
+# Civic Tech Moncton Website
+
+Open-source volunteer project. Read `docs/PROJECT_PLAN.md` (what we build and the task IDs) and `docs/CONVENTIONS.md` (how code is organized) before making changes.
+
+## Areas and styling
+
+- Four areas, each with a page folder and a layout chosen automatically in `resources/js/app.tsx`: `pages/landing` → `PublicLayout`, `pages/auth` → `AuthLayout`, `pages/member` → `MemberLayout`, `pages/admin` → `AdminLayout`.
+- **Landing** uses Rui's custom design (`components/landing/`, tokens `ctm-navy`, `ctm-sky`, `font-display`, `font-lato`, `tide-bg`). Never use landing components in other areas.
+- **Auth, Member and Admin** use shadcn/ui only (`components/ui/`, compositions in `components/app/`). Follow the shadcn rules: semantic tokens, `FieldGroup`/`Field` for forms, `gap-*` instead of `space-*`, Base UI `render` prop instead of `asChild`. Add components with `pnpm dlx shadcn@latest add <name>` and make sure imports use `@/lib/utils`.
+- Icons: `@tabler/icons-react` everywhere.
+
+## Rules
+
+- Every user-facing string goes through `useTranslation().t('group.key')` and must exist in both `lang/en/*.php` and `lang/fr/*.php` (a test checks the keys match). New groups must be added to `App\Support\Translations::FRONTEND_GROUPS`.
+- Use Wayfinder route functions (`@/routes/...`) for URLs; never hard-code paths.
+- Business rules (limits, statuses, permissions) are enforced on the server with a Pest test. Client validation is UX only.
+- Code must stay database-agnostic (SQLite, MySQL and PostgreSQL): Eloquent / query builder only.
+- Placeholder pages and sections reference their task ID (e.g. `LND-HOME-02`). When building one, replace the placeholder and keep the ID in the commit message: `feat(LND-HOME-02): …`.
+- Use pnpm (not npm or yarn).

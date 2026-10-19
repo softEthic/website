@@ -1,0 +1,87 @@
+<?php
+
+use App\Http\Controllers\Auth\LogoutController;
+use App\Http\Controllers\LocaleController;
+use Illuminate\Support\Facades\Route;
+
+/*
+|--------------------------------------------------------------------------
+| Route map
+|--------------------------------------------------------------------------
+|
+| Every page from docs/PROJECT_PLAN.md §3 has a route here. Most still render
+| a placeholder page; the task ID in the comment is the GitHub issue that
+| builds it. When you build a page, swap Route::inertia() for a controller
+| in app/Http/Controllers/{Landing,Auth,Member,Admin}.
+|
+*/
+
+Route::post('/locale/{locale}', [LocaleController::class, 'update'])->name('locale.update');
+
+/*
+| Landing (public website): LND-*
+*/
+Route::inertia('/', 'landing/home')->name('home');                                   // LND-HOME
+Route::inertia('/about', 'landing/about')->name('about');                            // LND-ABOUT
+Route::inertia('/projects', 'landing/projects/index')->name('projects.index');        // LND-PROJ
+Route::inertia('/projects/{project}', 'landing/projects/show')->name('projects.show'); // LND-PROJ
+Route::inertia('/events', 'landing/events/index')->name('events.index');              // LND-EVT
+Route::inertia('/events/{event}', 'landing/events/show')->name('events.show');        // LND-EVT
+Route::inertia('/volunteer', 'landing/volunteer')->name('volunteer');                 // LND-VOL
+Route::inertia('/contact', 'landing/contact')->name('contact');                       // LND-CONTACT
+Route::inertia('/code-of-conduct', 'landing/legal', ['page' => 'code_of_conduct'])->name('legal.code-of-conduct'); // LND-LEGAL
+Route::inertia('/privacy', 'landing/legal', ['page' => 'privacy'])->name('legal.privacy');                         // LND-LEGAL
+
+/*
+| Auth: AUTH-*. Fortify will take over these routes in PLT-AUTH-01.
+*/
+Route::middleware('guest')->group(function () {
+    Route::inertia('/register', 'auth/register')->name('register');                       // AUTH-REG
+    Route::inertia('/login', 'auth/login')->name('login');                                // AUTH-LOGIN
+    Route::inertia('/forgot-password', 'auth/forgot-password')->name('password.request'); // AUTH-PWD-01
+    Route::inertia('/reset-password/{token}', 'auth/reset-password')->name('password.reset'); // AUTH-PWD-02
+});
+Route::inertia('/account/pending', 'auth/pending')->name('account.pending'); // AUTH-LOGIN-02
+
+Route::middleware('auth')->group(function () {
+    Route::inertia('/verify-email', 'auth/verify-email')->name('verification.notice'); // AUTH-PWD-03
+    Route::post('/logout', LogoutController::class)->name('logout');
+});
+
+/*
+| Member portal: MBR-*
+*/
+Route::middleware('auth')->prefix('member')->name('member.')->group(function () {
+    Route::inertia('/', 'member/dashboard')->name('dashboard');                    // MBR-DASH
+    Route::inertia('/check-in/{session}', 'member/check-in')->name('check-in');    // MBR-CHECKIN
+    Route::inertia('/hours', 'member/hours')->name('hours');                       // MBR-HOURS
+    Route::inertia('/profile', 'member/profile')->name('profile');                 // MBR-PROFILE
+    Route::inertia('/skills', 'member/skills')->name('skills');                    // MBR-PROFILE
+    Route::inertia('/projects', 'member/projects')->name('projects');              // MBR-PROJ
+    Route::inertia('/explore', 'member/explore')->name('explore');                 // MBR-PROJ
+    Route::inertia('/roster', 'member/roster')->name('roster');                    // MBR-ROSTER
+    Route::inertia('/playbook', 'member/playbook')->name('playbook');              // MBR-PLAYBOOK-01
+    Route::inertia('/settings', 'member/settings')->name('settings');              // MBR-SETTINGS-01
+});
+
+/*
+| Admin console: ADM-*
+*/
+Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::inertia('/', 'admin/dashboard')->name('dashboard');                 // ADM-DASH
+    Route::inertia('/members', 'admin/members')->name('members');              // ADM-MEM
+    Route::inertia('/verifications', 'admin/verifications')->name('verifications'); // ADM-VER
+    Route::inertia('/attendance', 'admin/attendance')->name('attendance');     // ADM-ATT
+    Route::inertia('/hours', 'admin/hours')->name('hours');                    // ADM-HRS
+    Route::inertia('/events', 'admin/events')->name('events');                 // ADM-EVT
+    Route::inertia('/projects', 'admin/projects')->name('projects');           // ADM-PROJ
+    Route::inertia('/content', 'admin/content')->name('content');              // ADM-CMS
+    Route::inertia('/media', 'admin/media')->name('media');                    // ADM-MEDIA-01
+    Route::inertia('/skills', 'admin/skills')->name('skills');                 // ADM-SKILL-01
+    Route::inertia('/messages', 'admin/messages')->name('messages');           // ADM-MSG-01
+    Route::inertia('/settings', 'admin/settings')->name('settings');           // ADM-SET
+});
+
+if (app()->isLocal()) {
+    require __DIR__.'/dev.php';
+}

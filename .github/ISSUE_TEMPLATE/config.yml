@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Project plan and task catalogue
+    url: https://github.com/Civic-Tech-Moncton/website/blob/main/docs/PROJECT_PLAN.md
+    about: Every planned task has an ID here. Check it before opening a new issue.
+  - name: Report a security vulnerability
+    url: https://github.com/Civic-Tech-Moncton/website/security/advisories/new
+    about: Please report security issues privately, not as public issues.

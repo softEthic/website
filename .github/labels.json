@@ -1,0 +1,332 @@
+[
+  {
+    "name": "area:landing",
+    "color": "1e3a8a",
+    "description": "Public website (Rui's design)"
+  },
+  {
+    "name": "area:auth",
+    "color": "1e3a8a",
+    "description": "Register, login, password (shadcn)"
+  },
+  {
+    "name": "area:member",
+    "color": "1e3a8a",
+    "description": "Member portal (shadcn)"
+  },
+  {
+    "name": "area:admin",
+    "color": "1e3a8a",
+    "description": "Admin console (shadcn)"
+  },
+  {
+    "name": "area:platform",
+    "color": "1e3a8a",
+    "description": "Tooling, infrastructure, shared app setup"
+  },
+  {
+    "name": "area:data",
+    "color": "1e3a8a",
+    "description": "Backend models and rules shared by several pages"
+  },
+  {
+    "name": "area:design",
+    "color": "1e3a8a",
+    "description": "Design and content"
+  },
+  {
+    "name": "kind:page",
+    "color": "7c3aed",
+    "description": "Parent issue for a whole page; sections are sub-issues"
+  },
+  {
+    "name": "kind:section",
+    "color": "7c3aed",
+    "description": "One section of a page"
+  },
+  {
+    "name": "kind:feature",
+    "color": "7c3aed",
+    "description": "A behaviour or component that isn't a single section"
+  },
+  {
+    "name": "kind:backend",
+    "color": "7c3aed",
+    "description": "Server-side work: models, actions, jobs"
+  },
+  {
+    "name": "kind:design",
+    "color": "7c3aed",
+    "description": "Mockups, wireframes, style guide"
+  },
+  {
+    "name": "kind:content",
+    "color": "7c3aed",
+    "description": "Copywriting and translations"
+  },
+  {
+    "name": "kind:chore",
+    "color": "7c3aed",
+    "description": "Tooling and maintenance"
+  },
+  {
+    "name": "kind:docs",
+    "color": "7c3aed",
+    "description": "Documentation"
+  },
+  {
+    "name": "kind:spike",
+    "color": "7c3aed",
+    "description": "Time-boxed research that ends in a recommendation"
+  },
+  {
+    "name": "kind:bug",
+    "color": "d73a4a",
+    "description": "Something isn't working"
+  },
+  {
+    "name": "layer:frontend",
+    "color": "0e8a16",
+    "description": "React / CSS"
+  },
+  {
+    "name": "layer:backend",
+    "color": "0e8a16",
+    "description": "Laravel / PHP"
+  },
+  {
+    "name": "layer:fullstack",
+    "color": "0e8a16",
+    "description": "Both frontend and backend"
+  },
+  {
+    "name": "size:XS",
+    "color": "fbca04",
+    "description": "Under 2 hours"
+  },
+  {
+    "name": "size:S",
+    "color": "fbca04",
+    "description": "About one evening"
+  },
+  {
+    "name": "size:M",
+    "color": "fbca04",
+    "description": "Two to three evenings"
+  },
+  {
+    "name": "size:L",
+    "color": "fbca04",
+    "description": "About a week"
+  },
+  {
+    "name": "page:home",
+    "color": "bfdadc",
+    "description": "Landing › Home"
+  },
+  {
+    "name": "page:about",
+    "color": "bfdadc",
+    "description": "Landing › About"
+  },
+  {
+    "name": "page:projects",
+    "color": "bfdadc",
+    "description": "Landing › Projects"
+  },
+  {
+    "name": "page:events",
+    "color": "bfdadc",
+    "description": "Landing › Events"
+  },
+  {
+    "name": "page:volunteer",
+    "color": "bfdadc",
+    "description": "Landing › Volunteer"
+  },
+  {
+    "name": "page:contact",
+    "color": "bfdadc",
+    "description": "Landing › Contact"
+  },
+  {
+    "name": "page:legal",
+    "color": "bfdadc",
+    "description": "Landing › Legal pages"
+  },
+  {
+    "name": "page:landing-shell",
+    "color": "bfdadc",
+    "description": "Landing › Header and footer"
+  },
+  {
+    "name": "page:register",
+    "color": "bfdadc",
+    "description": "Auth › Register"
+  },
+  {
+    "name": "page:login",
+    "color": "bfdadc",
+    "description": "Auth › Login and account states"
+  },
+  {
+    "name": "page:password",
+    "color": "bfdadc",
+    "description": "Auth › Password and email"
+  },
+  {
+    "name": "page:member-shell",
+    "color": "bfdadc",
+    "description": "Member › Layout"
+  },
+  {
+    "name": "page:member-dashboard",
+    "color": "bfdadc",
+    "description": "Member › Dashboard"
+  },
+  {
+    "name": "page:check-in",
+    "color": "bfdadc",
+    "description": "Member › QR check-in"
+  },
+  {
+    "name": "page:hours",
+    "color": "bfdadc",
+    "description": "Member › My hours"
+  },
+  {
+    "name": "page:profile",
+    "color": "bfdadc",
+    "description": "Member › Profile and skills"
+  },
+  {
+    "name": "page:roster",
+    "color": "bfdadc",
+    "description": "Member › Roster"
+  },
+  {
+    "name": "page:member-projects",
+    "color": "bfdadc",
+    "description": "Member › Projects and leader tools"
+  },
+  {
+    "name": "page:playbook",
+    "color": "bfdadc",
+    "description": "Member › Playbook"
+  },
+  {
+    "name": "page:member-settings",
+    "color": "bfdadc",
+    "description": "Member › Settings"
+  },
+  {
+    "name": "page:admin-shell",
+    "color": "bfdadc",
+    "description": "Admin › Layout"
+  },
+  {
+    "name": "page:admin-dashboard",
+    "color": "bfdadc",
+    "description": "Admin › Dashboard"
+  },
+  {
+    "name": "page:admin-members",
+    "color": "bfdadc",
+    "description": "Admin › Members"
+  },
+  {
+    "name": "page:verifications",
+    "color": "bfdadc",
+    "description": "Admin › Verification queue"
+  },
+  {
+    "name": "page:attendance",
+    "color": "bfdadc",
+    "description": "Admin › Attendance and QR"
+  },
+  {
+    "name": "page:admin-hours",
+    "color": "bfdadc",
+    "description": "Admin › Volunteer hours"
+  },
+  {
+    "name": "page:admin-events",
+    "color": "bfdadc",
+    "description": "Admin › Events"
+  },
+  {
+    "name": "page:admin-projects",
+    "color": "bfdadc",
+    "description": "Admin › Projects"
+  },
+  {
+    "name": "page:cms",
+    "color": "bfdadc",
+    "description": "Admin › Website content"
+  },
+  {
+    "name": "page:media",
+    "color": "bfdadc",
+    "description": "Admin › Media library"
+  },
+  {
+    "name": "page:skills",
+    "color": "bfdadc",
+    "description": "Admin › Skill dictionary"
+  },
+  {
+    "name": "page:messages",
+    "color": "bfdadc",
+    "description": "Admin › Contact inbox"
+  },
+  {
+    "name": "page:admin-settings",
+    "color": "bfdadc",
+    "description": "Admin › Settings"
+  },
+  {
+    "name": "good first issue",
+    "color": "7057ff",
+    "description": "Good for newcomers"
+  },
+  {
+    "name": "help wanted",
+    "color": "008672",
+    "description": "Extra attention is needed"
+  },
+  {
+    "name": "needs-design",
+    "color": "f9d0c4",
+    "description": "Waiting on a design before it can be built"
+  },
+  {
+    "name": "needs-decision",
+    "color": "f9d0c4",
+    "description": "Waiting on a decision from the technical lead"
+  },
+  {
+    "name": "blocked",
+    "color": "b60205",
+    "description": "Can't start until something else is done"
+  },
+  {
+    "name": "duplicate",
+    "color": "cfd3d7",
+    "description": "This issue or pull request already exists"
+  },
+  {
+    "name": "invalid",
+    "color": "e4e669",
+    "description": "This doesn't seem right"
+  },
+  {
+    "name": "question",
+    "color": "d876e3",
+    "description": "Further information is requested"
+  },
+  {
+    "name": "wontfix",
+    "color": "ffffff",
+    "description": "This will not be worked on"
+  }
+]

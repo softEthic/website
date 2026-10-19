@@ -1,0 +1,49 @@
+name: Task (section / feature / backend)
+description: One pickable piece of work from the plan.
+title: "[AREA-PAGE-NN] Area › Page › Task name"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Copy the ID and title from [docs/PROJECT_PLAN.md §8](https://github.com/Civic-Tech-Moncton/website/blob/main/docs/PROJECT_PLAN.md#8-task-catalogue),
+        then add labels: `area:*`, `page:*`, `kind:*`, `layer:*`, `size:*`.
+  - type: input
+    id: where
+    attributes:
+      label: Where
+      description: Area › Page › Section, and the route.
+      placeholder: "Landing › Home › Volunteer CTA (route: /)"
+    validations:
+      required: true
+  - type: input
+    id: parent
+    attributes:
+      label: Parent issue and dependencies
+      placeholder: "Parent: #12 · Depends on: #8"
+  - type: input
+    id: design
+    attributes:
+      label: Design
+      placeholder: https://pray9706.github.io/ctm/ (Landing) or shadcn (app areas)
+  - type: textarea
+    id: what
+    attributes:
+      label: What to build
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      value: |
+        - [ ] …
+        - [ ] Strings in `lang/en` and `lang/fr`
+        - [ ] Responsive (mobile → desktop) and keyboard accessible
+        - [ ] Pest test for any server rule
+    validations:
+      required: true
+  - type: textarea
+    id: files
+    attributes:
+      label: Files you'll probably touch
+      placeholder: resources/js/components/landing/home/volunteer-cta-section.tsx

@@ -1,0 +1,36 @@
+name: Page (parent issue)
+description: A whole page from the plan. Its sections are sub-issues.
+title: "[AREA-PAGE] Area › Page name"
+labels: ["kind:page"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Parent issues group the sections of one page. Add each section as a **sub-issue**.
+        Use the ID and title from [docs/PROJECT_PLAN.md §8](https://github.com/Civic-Tech-Moncton/website/blob/main/docs/PROJECT_PLAN.md#8-task-catalogue).
+  - type: input
+    id: route
+    attributes:
+      label: Route
+      placeholder: /about
+    validations:
+      required: true
+  - type: input
+    id: design
+    attributes:
+      label: Design
+      description: Link to Rui's prototype page, Figma frame, or "shadcn" for app areas.
+  - type: textarea
+    id: overview
+    attributes:
+      label: What this page does
+    validations:
+      required: true
+  - type: textarea
+    id: sections
+    attributes:
+      label: Sections (sub-issues)
+      description: One line per section ID; link the sub-issues once created.
+      placeholder: |
+        - [LND-ABOUT-01] Mission and story
+        - [LND-ABOUT-02] How we meet
