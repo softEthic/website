@@ -10,6 +10,8 @@ This platform stores personal information about our volunteers (names, emails, s
 2. Click **Report a vulnerability**.
 3. Describe the problem, how to reproduce it, and its possible impact.
 
+If you don't see that button (it's only available once the repository is public), send a private message to a maintainer listed in [`.github/CODEOWNERS`](.github/CODEOWNERS) in the CTM Slack instead.
+
 A maintainer will acknowledge the report within a few days and keep you updated until it's fixed. Please give us reasonable time to fix the issue before disclosing it publicly.
 
 ## Supported versions
