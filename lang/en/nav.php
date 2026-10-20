@@ -10,6 +10,9 @@ return [
         'contact' => 'Contact us',
         'code_of_conduct' => 'Code of Conduct',
         'privacy' => 'Privacy',
+        'intellectual_property' => 'Intellectual Property',
+        'nda' => 'Non-Disclosure Agreement',
+        'membership_terms' => 'Membership Terms',
     ],
 
     'member' => [

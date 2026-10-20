@@ -10,6 +10,9 @@ return [
         'contact' => 'Nous joindre',
         'code_of_conduct' => 'Code de conduite',
         'privacy' => 'Confidentialité',
+        'intellectual_property' => 'Propriété intellectuelle',
+        'nda' => 'Entente de confidentialité',
+        'membership_terms' => 'Conditions d’adhésion',
     ],
 
     'member' => [

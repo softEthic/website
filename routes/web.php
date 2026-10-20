@@ -31,6 +31,9 @@ Route::inertia('/volunteer', 'landing/volunteer')->name('volunteer');           
 Route::inertia('/contact', 'landing/contact')->name('contact');                       // LND-CONTACT
 Route::inertia('/code-of-conduct', 'landing/legal', ['page' => 'code_of_conduct'])->name('legal.code-of-conduct'); // LND-LEGAL
 Route::inertia('/privacy', 'landing/legal', ['page' => 'privacy'])->name('legal.privacy');                         // LND-LEGAL
+Route::inertia('/intellectual-property', 'landing/legal', ['page' => 'intellectual_property'])->name('legal.intellectual-property'); // LND-LEGAL
+Route::inertia('/nda', 'landing/legal', ['page' => 'nda'])->name('legal.nda');                                     // LND-LEGAL
+Route::inertia('/membership-terms', 'landing/legal', ['page' => 'membership_terms'])->name('legal.membership-terms'); // LND-LEGAL
 
 /*
 | Auth: AUTH-*. Fortify will take over these routes in PLT-AUTH-01.

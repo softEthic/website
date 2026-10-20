@@ -14,6 +14,9 @@ dataset('landing pages', [
     'contact' => ['/contact', 'landing/contact'],
     'code of conduct' => ['/code-of-conduct', 'landing/legal'],
     'privacy' => ['/privacy', 'landing/legal'],
+    'intellectual property' => ['/intellectual-property', 'landing/legal'],
+    'nda' => ['/nda', 'landing/legal'],
+    'membership terms' => ['/membership-terms', 'landing/legal'],
 ]);
 
 dataset('guest auth pages', [
@@ -57,6 +60,20 @@ test('landing pages are public', function (string $uri, string $component) {
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page->component($component));
 })->with('landing pages');
+
+test('each legal page shows its own document', function (string $uri, string $document) {
+    $this->get($uri)
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->component('landing/legal')
+            ->where('page', $document));
+})->with([
+    'code of conduct' => ['/code-of-conduct', 'code_of_conduct'],
+    'privacy' => ['/privacy', 'privacy'],
+    'intellectual property' => ['/intellectual-property', 'intellectual_property'],
+    'nda' => ['/nda', 'nda'],
+    'membership terms' => ['/membership-terms', 'membership_terms'],
+]);
 
 test('auth pages are available to guests', function (string $uri, string $component) {
     $this->get($uri)

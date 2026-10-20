@@ -88,7 +88,7 @@ LANDING (public)                    AUTH                         MEMBER PORTAL (
 /volunteer       Volunteer                                       /member/explore    Explore Projects/admin/projects        Projects
 /contact         Contact Us                                      /member/roster     Roster          /admin/content         CMS (landing pages)
 /code-of-conduct Legal pages                                     /member/playbook   Playbook        /admin/media           Media library
-/privacy                                                         /member/settings   Settings        /admin/skills          Skill dictionary
+/privacy, /nda, /intellectual-property, /membership-terms          /member/settings   Settings        /admin/skills          Skill dictionary
                                                                  /member/lead/…     Leader tools    /admin/messages        Contact inbox
                                                                                                     /admin/settings        Settings, admins, audit log, health
 ```
@@ -201,25 +201,27 @@ The full folder map, naming rules and "how do I add a page / section / translati
 
 ## 6. Data model (overview)
 
-| Table                        | Key fields                                                                                                                                     | Notes                                                                                                                        |
-| ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| `users`                      | name, email, password, role, account_status, verification_status, locale, avatar, affiliation fields, slack_invited_at, last_active_at         | `account_status`: `PENDING`/`ACTIVE`/`SUSPENDED`; `verification_status`: `PENDING_VERIFICATION`/`VERIFIED_MANUAL`/`REJECTED` |
-| `skill_categories`, `skills` | name (EN/FR), category                                                                                                                         | Global skill dictionary managed by admins                                                                                    |
-| `user_skills`                | user, skill, proficiency, tools, is_public                                                                                                     | **Max 12 per user**; hidden skills filtered with `WHERE is_public = true`                                                    |
-| `projects`                   | slug, name, summary, body, status, repo_url, demo_url, cover                                                                                   | `status`: `PLANNING`/`ACTIVE`/`COMPLETED`/`ARCHIVED`                                                                         |
-| `project_roles`              | project, title, skills, description, is_open                                                                                                   | **Max 5 open roles per project**                                                                                             |
-| `project_members`            | project, user, role (`leader`/`member`), joined_at                                                                                             |                                                                                                                              |
-| `project_applications`       | user, project_role, message, status                                                                                                            | **Max 3 active applications per member**                                                                                     |
-| `events`                     | slug, title, body, starts_at, ends_at, venue, online_url, banner, status, tags                                                                 | Only `PUBLISHED` events are public                                                                                           |
-| `event_hosts`, `event_rsvps` |                                                                                                                                                | RSVP for members and guests                                                                                                  |
-| `attendance_sessions`        | title, type, event (nullable), starts_at, ends_at, opens_at, closes_at, secret, fallback_code, location                                        |                                                                                                                              |
-| `attendances`                | session, user, checked_in_at, checked_out_at, minutes, method (`qr`/`code`/`manual`/`auto_close`)                                              | unique (session, user)                                                                                                       |
-| `hour_logs`                  | user, project (nullable), started_at, ended_at, minutes, description, source (`timer`/`manual`), status, reviewed_by, reviewed_at, review_note | `PENDING`/`APPROVED`/`REJECTED`                                                                                              |
-| `pages`, `page_sections`     | page key, section key, content (JSON, per locale), draft/published                                                                             | Structured CMS (fixed sections with editable fields, not a free-form page builder)                                           |
-| `media`                      | path, type, size, alt (EN/FR)                                                                                                                  | Images ≤5MB (jpg/png/webp), video mp4 ≤20MB or embed URL                                                                     |
-| `settings`                   | key/value                                                                                                                                      | Meetup defaults, social links, announcement banner                                                                           |
-| `contact_messages`           | name, email, subject, body, status                                                                                                             |                                                                                                                              |
-| `audit_logs`                 | actor, action, subject, changes                                                                                                                | Every admin write                                                                                                            |
+| Table                        | Key fields                                                                                                                                                                                                                                                                                                                        | Notes                                                                                                                                                                    |
+| ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `users`                      | first_name, last_name, email, password, phone, address, role, account_status, verification_status, locale, avatar, bio, linkedin_url, portfolio_url, is_listed_in_roster, slack_invited_at, last_active_at                                                                                                                        | `account_status`: `Pending`/`Active`/`Suspended`; `verification_status`: `PendingVerification`/`VerifiedManual`/`Rejected`. Phone and address are visible to admins only |
+| `volunteer_applications`     | user (unique), contribution_idea, commits_extra_time, attends_meetups, preferred_times, availability_hours_per_week, commitment_duration, education_background, professional_experience, previous_volunteer_experience, mission_interest, impact_teams (JSON: `it`, `marketing`, `governance`, `pmo`, `other`), impact_team_other | Answers from the Join Us form; reviewed by admins at verification                                                                                                        |
+| `agreement_acceptances`      | user, agreement (`intellectual_property`, `code_of_conduct`, `privacy`, `nda`, `membership_terms`), version, accepted_at                                                                                                                                                                                                          | One row per agreement accepted at registration                                                                                                                           |
+| `skill_categories`, `skills` | name (EN/FR), category                                                                                                                                                                                                                                                                                                            | Global skill dictionary managed by admins                                                                                                                                |
+| `user_skills`                | user, skill, proficiency, tools, is_public                                                                                                                                                                                                                                                                                        | **Max 12 per user**; hidden skills filtered with `WHERE is_public = true`                                                                                                |
+| `projects`                   | slug, name, summary, body, status, repo_url, demo_url, cover                                                                                                                                                                                                                                                                      | `status`: `PLANNING`/`ACTIVE`/`COMPLETED`/`ARCHIVED`                                                                                                                     |
+| `project_roles`              | project, title, skills, description, is_open                                                                                                                                                                                                                                                                                      | **Max 5 open roles per project**                                                                                                                                         |
+| `project_members`            | project, user, role (`leader`/`member`), joined_at                                                                                                                                                                                                                                                                                |                                                                                                                                                                          |
+| `project_applications`       | user, project_role, message, status                                                                                                                                                                                                                                                                                               | **Max 3 active applications per member**                                                                                                                                 |
+| `events`                     | slug, title, body, starts_at, ends_at, venue, online_url, banner, status, tags                                                                                                                                                                                                                                                    | Only `PUBLISHED` events are public                                                                                                                                       |
+| `event_hosts`, `event_rsvps` |                                                                                                                                                                                                                                                                                                                                   | RSVP for members and guests                                                                                                                                              |
+| `attendance_sessions`        | title, type, event (nullable), starts_at, ends_at, opens_at, closes_at, secret, fallback_code, location                                                                                                                                                                                                                           |                                                                                                                                                                          |
+| `attendances`                | session, user, checked_in_at, checked_out_at, minutes, method (`qr`/`code`/`manual`/`auto_close`)                                                                                                                                                                                                                                 | unique (session, user)                                                                                                                                                   |
+| `hour_logs`                  | user, project (nullable), started_at, ended_at, minutes, description, source (`timer`/`manual`), status, reviewed_by, reviewed_at, review_note                                                                                                                                                                                    | `PENDING`/`APPROVED`/`REJECTED`                                                                                                                                          |
+| `pages`, `page_sections`     | page key, section key, content (JSON, per locale), draft/published                                                                                                                                                                                                                                                                | Structured CMS (fixed sections with editable fields, not a free-form page builder)                                                                                       |
+| `media`                      | path, type, size, alt (EN/FR)                                                                                                                                                                                                                                                                                                     | Images ≤5MB (jpg/png/webp), video mp4 ≤20MB or embed URL                                                                                                                 |
+| `settings`                   | key/value                                                                                                                                                                                                                                                                                                                         | Meetup defaults, social links, announcement banner                                                                                                                       |
+| `contact_messages`           | name, email, subject, body, status                                                                                                                                                                                                                                                                                                |                                                                                                                                                                          |
+| `audit_logs`                 | actor, action, subject, changes                                                                                                                                                                                                                                                                                                   | Every admin write                                                                                                                                                        |
 
 ---
 
@@ -357,27 +359,28 @@ This was done directly by the technical lead so volunteers start from a working 
 
 ### 8.1 `DATA`: Domain backend _(built just before the pages that need it)_
 
-| ID            | Task                                                                                               | Kind    | Layer | Size  |
-| ------------- | -------------------------------------------------------------------------------------------------- | ------- | ----- | ----- |
-| DATA-USER-01  | User fields and enums (`AccountStatus`, `VerificationStatus`, `Role`), profile fields              | backend | B     | S 🔒  |
-| DATA-SKILL-01 | Skill categories, skills, `user_skills` (+ seed from the brief's taxonomy)                         | backend | B     | S     |
-| DATA-SKILL-02 | Rules: max 12 skills per user, dictionary-only, `is_public` filter scope                           | backend | B     | S     |
-| DATA-PROJ-01  | Projects, roles, members, applications: migrations, models, factories                              | backend | B     | M     |
-| DATA-PROJ-02  | Rules: max 5 open roles per project, max 3 active applications per member, leader policy           | backend | B     | S     |
-| DATA-EVT-01   | Events, hosts, tags, RSVPs: migrations, models, `published()` scope                                | backend | B     | S     |
-| DATA-EVT-02   | `.ics` calendar export for an event                                                                | backend | B     | XS ⭐ |
-| DATA-ATT-01   | Attendance sessions and attendances: migrations, models, factories                                 | backend | B     | S 🔒  |
-| DATA-ATT-02   | Rotating QR token service (HMAC, 30 s windows, ±1 tolerance) and fallback code                     | backend | B     | M 🔒  |
-| DATA-ATT-03   | `CheckInMember` / `CheckOutMember` actions (window checks, uniqueness, minutes calc)               | backend | B     | M 🔒  |
-| DATA-ATT-04   | Auto-close job: check out everyone at session end; recompute minutes                               | backend | B     | S     |
-| DATA-HRS-01   | `hour_logs`: migration, model, statuses, timer start/stop, 8 h auto-stop                           | backend | B     | M     |
-| DATA-HRS-02   | Hours aggregation queries (per member, project, session, period; approved only)                    | backend | B     | M     |
-| DATA-CMS-01   | `pages` / `page_sections` with per-locale JSON content and draft/published                         | backend | B     | M 🔒  |
-| DATA-CMS-02   | Section schema registry: each section declares its editable fields (shared by renderer and editor) | backend | FS    | M 🔒  |
-| DATA-CMS-03   | Media model, uploads, size and type limits, alt text                                               | backend | B     | S     |
-| DATA-CMS-04   | Settings store (meetup defaults, socials, announcement banner)                                     | backend | B     | S     |
-| DATA-MSG-01   | Contact messages: model, spam protection (honeypot + throttle), admin notification                 | backend | B     | S     |
-| DATA-SLACK-01 | Slack invite on approval _(v1: invite link in welcome email + "invited" flag; see D6)_             | backend | B     | S     |
+| ID            | Task                                                                                                        | Kind    | Layer | Size  |
+| ------------- | ----------------------------------------------------------------------------------------------------------- | ------- | ----- | ----- |
+| DATA-USER-01  | User fields and enums (`AccountStatus`, `VerificationStatus`, `Role`): name, phone, address, profile fields | backend | B     | S 🔒  |
+| DATA-USER-02  | Volunteer application answers and agreement acceptances (`volunteer_applications`, `agreement_acceptances`) | backend | B     | S 🔒  |
+| DATA-SKILL-01 | Skill categories, skills, `user_skills` (+ seed from the brief's taxonomy)                                  | backend | B     | S     |
+| DATA-SKILL-02 | Rules: max 12 skills per user, dictionary-only, `is_public` filter scope                                    | backend | B     | S     |
+| DATA-PROJ-01  | Projects, roles, members, applications: migrations, models, factories                                       | backend | B     | M     |
+| DATA-PROJ-02  | Rules: max 5 open roles per project, max 3 active applications per member, leader policy                    | backend | B     | S     |
+| DATA-EVT-01   | Events, hosts, tags, RSVPs: migrations, models, `published()` scope                                         | backend | B     | S     |
+| DATA-EVT-02   | `.ics` calendar export for an event                                                                         | backend | B     | XS ⭐ |
+| DATA-ATT-01   | Attendance sessions and attendances: migrations, models, factories                                          | backend | B     | S 🔒  |
+| DATA-ATT-02   | Rotating QR token service (HMAC, 30 s windows, ±1 tolerance) and fallback code                              | backend | B     | M 🔒  |
+| DATA-ATT-03   | `CheckInMember` / `CheckOutMember` actions (window checks, uniqueness, minutes calc)                        | backend | B     | M 🔒  |
+| DATA-ATT-04   | Auto-close job: check out everyone at session end; recompute minutes                                        | backend | B     | S     |
+| DATA-HRS-01   | `hour_logs`: migration, model, statuses, timer start/stop, 8 h auto-stop                                    | backend | B     | M     |
+| DATA-HRS-02   | Hours aggregation queries (per member, project, session, period; approved only)                             | backend | B     | M     |
+| DATA-CMS-01   | `pages` / `page_sections` with per-locale JSON content and draft/published                                  | backend | B     | M 🔒  |
+| DATA-CMS-02   | Section schema registry: each section declares its editable fields (shared by renderer and editor)          | backend | FS    | M 🔒  |
+| DATA-CMS-03   | Media model, uploads, size and type limits, alt text                                                        | backend | B     | S     |
+| DATA-CMS-04   | Settings store (meetup defaults, socials, announcement banner)                                              | backend | B     | S     |
+| DATA-MSG-01   | Contact messages: model, spam protection (honeypot + throttle), admin notification                          | backend | B     | S     |
+| DATA-SLACK-01 | Slack invite on approval _(v1: invite link in welcome email + "invited" flag; see D6)_                      | backend | B     | S     |
 
 ---
 
@@ -458,15 +461,15 @@ This was done directly by the technical lead so volunteers start from a working 
 | LND-CONTACT-01 | Contact form (validation, honeypot, success state) | section | FS    | S    |
 | LND-CONTACT-02 | Meetup location, map embed, social links           | section | F     | S ⭐ |
 
-#### `LND-LEGAL`: Legal pages · routes `/code-of-conduct`, `/privacy`
+#### `LND-LEGAL`: Legal pages · routes `/code-of-conduct`, `/privacy`, `/intellectual-property`, `/nda`, `/membership-terms`
 
-| ID           | Task                                             | Kind | Layer | Size |
-| ------------ | ------------------------------------------------ | ---- | ----- | ---- |
-| LND-LEGAL-01 | Rich-text legal page template (content from CMS) | page | FS    | S ⭐ |
+| ID           | Task                                                           | Kind | Layer | Size |
+| ------------ | -------------------------------------------------------------- | ---- | ----- | ---- |
+| LND-LEGAL-01 | Legal page template for the five agreements (content from CMS) | page | FS    | S ⭐ |
 
 ---
 
-### 8.3 `AUTH`: Auth pages _(Milestone M2)_ · **shadcn** · flow/content reference: Rui `Reg-1/2/3.html`, `login.html`
+### 8.3 `AUTH`: Auth pages _(Milestone M2)_ · **shadcn** · fields: CTM's current Join Us form (5 steps) · layout reference: Rui `Reg-1/2/3.html`, `login.html`
 
 #### `AUTH-UI`: Shared auth building blocks
 
@@ -477,15 +480,17 @@ This was done directly by the technical lead so volunteers start from a working 
 
 #### `AUTH-REG`: Register · route `/register`
 
-| ID          | Task                                                                                                                              | Kind    | Layer | Size |
-| ----------- | --------------------------------------------------------------------------------------------------------------------------------- | ------- | ----- | ---- |
-| AUTH-REG    | **Registration flow (parent)**                                                                                                    | page    | FS    | —    |
-| AUTH-REG-01 | Stepper header and step navigation (keeps answers between steps)                                                                  | section | F     | S    |
-| AUTH-REG-02 | Step 1, Account: legal name, email (format + async uniqueness on blur), password + confirm using `AUTH-UI-01`                     | section | FS    | M    |
-| AUTH-REG-03 | Step 2, Profile and skills: skill picker by category (from dictionary), optional school/program/employer/title/LinkedIn/portfolio | section | FS    | M    |
-| AUTH-REG-04 | Step 3, Agreement: Code of Conduct + data policy consent, "how verification works" explainer, submit                              | section | FS    | S    |
-| AUTH-REG-05 | Success page: "Bring photo ID to the next Tuesday meetup", next meetup date, what happens next                                    | section | F     | S ⭐ |
-| AUTH-REG-06 | Backend: create user as `PENDING` in a transaction, store skills, send confirmation email, notify admins                          | backend | B     | S 🔒 |
+| ID          | Task                                                                                                                                            | Kind    | Layer | Size |
+| ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ------- | ----- | ---- |
+| AUTH-REG    | **Registration flow (parent)**                                                                                                                  | page    | FS    | —    |
+| AUTH-REG-01 | Five-step wizard: progress bar, back button, keeps answers between steps                                                                        | section | F     | S    |
+| AUTH-REG-02 | Step 1, Personal information and account: first/last name, email, phone, address, password + confirm (`AUTH-UI-01`)                             | section | FS    | M    |
+| AUTH-REG-03 | Step 2, Motivation and availability: how you'd contribute, extra time and meetup commitments, preferred times, hours per week, duration         | section | FS    | M    |
+| AUTH-REG-04 | Step 3, Skills and experience: education, professional experience, top 3 skills (from the dictionary), previous volunteering                    | section | FS    | M    |
+| AUTH-REG-07 | Step 4, Interests and preferences: what excites you about the mission, where you'd make the most impact (IT, Marketing, Governance, PMO, Other) | section | FS    | S    |
+| AUTH-REG-08 | Step 5, Agreements: photo ID notice and the five acknowledgements (IP, Code of Conduct, Privacy, NDA, Membership Terms), submit                 | section | FS    | S    |
+| AUTH-REG-05 | Success page: "Bring photo ID to the next Tuesday meetup", next meetup date, what happens next                                                  | section | F     | S ⭐ |
+| AUTH-REG-06 | Backend: create the pending user, application answers, skills and agreement acceptances in one transaction; confirmation email; notify admins   | backend | B     | M 🔒 |
 
 #### `AUTH-LOGIN`: Login and account states
 
@@ -551,15 +556,15 @@ This was done directly by the technical lead so volunteers start from a working 
 
 #### `MBR-PROFILE`: Profile and skills · routes `/member/profile`, `/member/skills`
 
-| ID             | Task                                                                             | Kind    | Layer | Size  |
-| -------------- | -------------------------------------------------------------------------------- | ------- | ----- | ----- |
-| MBR-PROFILE    | **Profile and skills pages (parent)**                                            | page    | FS    | —     |
-| MBR-PROFILE-01 | Personal info form (name, bio, affiliation, links)                               | section | FS    | S ⭐  |
-| MBR-PROFILE-02 | Avatar upload and crop                                                           | section | FS    | S     |
-| MBR-PROFILE-03 | Directory visibility (show me in the roster)                                     | section | FS    | XS ⭐ |
-| MBR-PROFILE-04 | Skill cards grid (category, proficiency bar, tools, visibility switch)           | section | F     | S     |
-| MBR-PROFILE-05 | Add / edit skill dialog (dictionary-only, proficiency, tools) + 12-card limit UI | section | FS    | M     |
-| MBR-PROFILE-06 | Visibility toggle saves instantly (optimistic update)                            | feature | FS    | S     |
+| ID             | Task                                                                                                             | Kind    | Layer | Size  |
+| -------------- | ---------------------------------------------------------------------------------------------------------------- | ------- | ----- | ----- |
+| MBR-PROFILE    | **Profile and skills pages (parent)**                                                                            | page    | FS    | —     |
+| MBR-PROFILE-01 | Personal info form (name, phone, address, bio, links) and my volunteer details (availability, teams, experience) | section | FS    | M     |
+| MBR-PROFILE-02 | Avatar upload and crop                                                                                           | section | FS    | S     |
+| MBR-PROFILE-03 | Directory visibility (show me in the roster)                                                                     | section | FS    | XS ⭐ |
+| MBR-PROFILE-04 | Skill cards grid (category, proficiency bar, tools, visibility switch)                                           | section | F     | S     |
+| MBR-PROFILE-05 | Add / edit skill dialog (dictionary-only, proficiency, tools) + 12-card limit UI                                 | section | FS    | M     |
+| MBR-PROFILE-06 | Visibility toggle saves instantly (optimistic update)                                                            | feature | FS    | S     |
 
 #### `MBR-ROSTER`: Community roster · route `/member/roster`
 
@@ -613,23 +618,23 @@ This was done directly by the technical lead so volunteers start from a working 
 
 #### `ADM-MEM`: Members · route `/admin/members`
 
-| ID         | Task                                                                        | Kind    | Layer | Size |
-| ---------- | --------------------------------------------------------------------------- | ------- | ----- | ---- |
-| ADM-MEM    | **Members pages (parent)**                                                  | page    | FS    | —    |
-| ADM-MEM-01 | Members table: search, filters (status, skills, affiliation), quick filters | section | FS    | M    |
-| ADM-MEM-02 | Member detail: profile, skills, hours, attendance, projects, admin notes    | section | FS    | M    |
-| ADM-MEM-03 | Actions: activate, suspend, change role, mark Slack invited                 | feature | FS    | S    |
-| ADM-MEM-04 | Export members CSV                                                          | feature | B     | S ⭐ |
+| ID         | Task                                                                                                      | Kind    | Layer | Size |
+| ---------- | --------------------------------------------------------------------------------------------------------- | ------- | ----- | ---- |
+| ADM-MEM    | **Members pages (parent)**                                                                                | page    | FS    | —    |
+| ADM-MEM-01 | Members table: search, filters (status, skills, impact team, availability), quick filters                 | section | FS    | M    |
+| ADM-MEM-02 | Member detail: profile, application answers, agreements, skills, hours, attendance, projects, admin notes | section | FS    | M    |
+| ADM-MEM-03 | Actions: activate, suspend, change role, mark Slack invited                                               | feature | FS    | S    |
+| ADM-MEM-04 | Export members CSV                                                                                        | feature | B     | S ⭐ |
 
 #### `ADM-VER`: Verification queue · route `/admin/verifications`
 
-| ID         | Task                                                            | Kind    | Layer | Size |
-| ---------- | --------------------------------------------------------------- | ------- | ----- | ---- |
-| ADM-VER    | **Verification queue (parent)**                                 | page    | FS    | —    |
-| ADM-VER-01 | Pending queue list (newest first, registration details)         | section | FS    | S    |
-| ADM-VER-02 | [Verify] / [Reject + reason] actions → status change, audit log | feature | FS    | S 🔒 |
-| ADM-VER-03 | Approval email (welcome + Slack link) and rejection email       | feature | B     | S    |
-| ADM-VER-04 | "At the meetup" mobile mode: search name → verify in one tap    | section | FS    | S    |
+| ID         | Task                                                               | Kind    | Layer | Size |
+| ---------- | ------------------------------------------------------------------ | ------- | ----- | ---- |
+| ADM-VER    | **Verification queue (parent)**                                    | page    | FS    | —    |
+| ADM-VER-01 | Pending queue (oldest first) with each applicant's Join Us answers | section | FS    | S    |
+| ADM-VER-02 | [Verify] / [Reject + reason] actions → status change, audit log    | feature | FS    | S 🔒 |
+| ADM-VER-03 | Approval email (welcome + Slack link) and rejection email          | feature | B     | S    |
+| ADM-VER-04 | "At the meetup" mobile mode: search name → verify in one tap       | section | FS    | S    |
 
 #### `ADM-ATT`: Attendance and QR check-in · route `/admin/attendance`
 
@@ -702,17 +707,17 @@ This was done directly by the technical lead so volunteers start from a working 
 
 ### 8.6 `DSN`: Design and content _(runs alongside each milestone)_
 
-| ID     | Task                                                                                                      | Kind    | Size  |
-| ------ | --------------------------------------------------------------------------------------------------------- | ------- | ----- |
-| DSN-01 | Landing style guide from Rui's prototype (colors, type scale, spacing, buttons, cards)                    | design  | S     |
-| DSN-02 | Landing designs: About, Projects (list + detail), Events (list + detail), Volunteer, Contact              | design  | L     |
-| DSN-03 | Auth wireframes from shadcn blocks (register steps, login, pending, reset)                                | design  | S     |
-| DSN-04 | Member portal wireframes from shadcn blocks (dashboard, check-in mobile screens, hours, roster, projects) | design  | M     |
-| DSN-09 | App theme: pick CTM `--primary` and shadcn tokens (light/dark), checked for contrast                      | design  | XS ⭐ |
-| DSN-05 | Collect photos and videos (with consent), logo files, OG image                                            | content | M     |
-| DSN-06 | Final English copy for all landing pages and emails                                                       | content | M     |
-| DSN-07 | French translation pass (landing, auth, member, emails)                                                   | content | M     |
-| DSN-08 | Code of Conduct and Privacy Policy text (incl. what data we keep, e.g. hours and attendance)              | content | M     |
+| ID     | Task                                                                                                                        | Kind    | Size  |
+| ------ | --------------------------------------------------------------------------------------------------------------------------- | ------- | ----- |
+| DSN-01 | Landing style guide from Rui's prototype (colors, type scale, spacing, buttons, cards)                                      | design  | S     |
+| DSN-02 | Landing designs: About, Projects (list + detail), Events (list + detail), Volunteer, Contact                                | design  | L     |
+| DSN-03 | Auth wireframes from shadcn blocks (5-step registration, login, pending, reset)                                             | design  | S     |
+| DSN-04 | Member portal wireframes from shadcn blocks (dashboard, check-in mobile screens, hours, roster, projects)                   | design  | M     |
+| DSN-09 | App theme: pick CTM `--primary` and shadcn tokens (light/dark), checked for contrast                                        | design  | XS ⭐ |
+| DSN-05 | Collect photos and videos (with consent), logo files, OG image                                                              | content | M     |
+| DSN-06 | Final English copy for all landing pages and emails                                                                         | content | M     |
+| DSN-07 | French translation pass (landing, auth, member, emails)                                                                     | content | M     |
+| DSN-08 | Legal texts: Code of Conduct, Privacy Policy, Intellectual Property, NDA, Membership Terms (collect CTM's current versions) | content | M     |
 
 ---
 
@@ -722,7 +727,7 @@ This was done directly by the technical lead so volunteers start from a working 
 | ------ | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
 | **M0** | **Foundation** ✅       | Repo, CI, layouts, i18n, route map: **done** (§8.0). Remaining: theme tuning, style guide, error pages, French framework strings | `DSN-01`, `DSN-09`, `PLT-APP-11`, `PLT-APP-15`                                                                                       |
 | **M1** | **Public website**      | All landing pages live with CMS-ready content, EN/FR, responsive                                                                 | `LND-*` (except `LND-HOME-05`), `DATA-CMS-01/02/04`, `DATA-EVT-*`, `DATA-PROJ-01`, `DATA-MSG-01`, `PLT-APP-09/12/18`, `DSN-02/05/06` |
-| **M2** | **Join & sign in**      | Visitors can register, pending accounts are blocked at login, password reset works                                               | `AUTH-*`, `PLT-AUTH-*`, `PLT-APP-10/17`, `DATA-USER-01`, `DATA-SKILL-01`, `DSN-03`                                                   |
+| **M2** | **Join & sign in**      | Visitors can register, pending accounts are blocked at login, password reset works                                               | `AUTH-*`, `PLT-AUTH-*`, `PLT-APP-10/17`, `DATA-USER-01/02`, `DATA-SKILL-01`, `DSN-03`                                                |
 | **M3** | **Admin core**          | Admins verify members and manage members, events, projects, skills and messages                                                  | `ADM-SHELL/DASH/MEM/VER/EVT/PROJ`, `ADM-SKILL-01`, `ADM-MSG-01`, `DATA-SLACK-01`, `DATA-CMS-03`, `PLT-APP-13/16`                     |
 | **M4** | **Check-in & hours** ⭐ | First real Tuesday meetup run with QR check-in; self-logged hours approved by admins                                             | `DATA-ATT-*`, `DATA-HRS-*`, `MBR-SHELL/CHECKIN/HOURS/DASH`, `ADM-ATT/HRS`, `ADM-DASH-02`, `LND-HOME-05`, `DSN-04`                    |
 | **M5** | **Member community**    | Profiles, skills, roster, project applications and leader tools                                                                  | `MBR-PROFILE/ROSTER/PROJ`, `MBR-PLAYBOOK-01`, `MBR-SETTINGS-01`, `MBR-DASH-04`, `DATA-SKILL-02`, `DATA-PROJ-02`, `PLT-APP-08`        |
