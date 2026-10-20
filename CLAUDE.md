@@ -14,6 +14,8 @@ Open-source volunteer project. Read `docs/PROJECT_PLAN.md` (what we build and th
 
 ## Rules
 
+- Before writing or specifying anything that touches Laravel, Inertia, Fortify, Pest, Wayfinder or Tailwind, look it up with `search-docs` and implement the documented way. Never improvise an API from memory. Generate classes with `php artisan make:* --no-interaction` and publish framework files with their documented commands.
+
 - Every user-facing string goes through `useTranslation().t('group.key')` and must exist in both `lang/en/*.php` and `lang/fr/*.php` (a test checks the keys match). New groups must be added to `App\Support\Translations::FRONTEND_GROUPS`.
 - Use Wayfinder route functions (`@/routes/...`) for URLs; never hard-code paths.
 - Business rules (limits, statuses, permissions) are enforced on the server with a Pest test. Client validation is UX only.

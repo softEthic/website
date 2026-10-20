@@ -83,7 +83,7 @@ LANDING (public)                    AUTH                         MEMBER PORTAL (
 /about           About Us           /login                       /member/check-in/… Check-in (QR)   /admin/members         Members
 /projects        Projects           /forgot-password             /member/hours      My Hours        /admin/verifications   Verification queue
 /projects/:slug  Project detail     /reset-password/:token       /member/profile    Profile         /admin/attendance      Check-in sessions + live QR
-/events          Events             /verify-email                /member/skills     Skills          /admin/hours           Hours approvals + reports
+/events          Events             /email/verify                /member/skills     Skills          /admin/hours           Hours approvals + reports
 /events/:slug    Event detail       /account/pending             /member/projects   My Projects     /admin/events          Events + RSVPs
 /volunteer       Volunteer                                       /member/explore    Explore Projects/admin/projects        Projects
 /contact         Contact Us                                      /member/roster     Roster          /admin/content         CMS (landing pages)

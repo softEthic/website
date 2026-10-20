@@ -4,6 +4,7 @@ namespace App\Http\Middleware;
 
 use App\Support\Translations;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\App;
 use Inertia\Inertia;
 use Inertia\Middleware;
 
@@ -37,7 +38,7 @@ class HandleInertiaRequests extends Middleware
      */
     public function share(Request $request): array
     {
-        $locale = app()->getLocale();
+        $locale = App::currentLocale();
 
         return [
             ...parent::share($request),

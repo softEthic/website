@@ -44,7 +44,7 @@ Route::middleware('guest')->group(function () {
 Route::inertia('/account/pending', 'auth/pending')->name('account.pending'); // AUTH-LOGIN-02
 
 Route::middleware('auth')->group(function () {
-    Route::inertia('/verify-email', 'auth/verify-email')->name('verification.notice'); // AUTH-PWD-03
+    Route::inertia('/email/verify', 'auth/verify-email')->name('verification.notice'); // AUTH-PWD-03
     Route::post('/logout', LogoutController::class)->name('logout');
 });
 

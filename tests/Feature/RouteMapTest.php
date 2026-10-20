@@ -70,6 +70,17 @@ test('signed-in users are redirected away from guest-only auth pages', function 
         ->assertRedirect();
 });
 
+test('guests are sent to the login page from the email verification notice', function () {
+    $this->get('/email/verify')->assertRedirect(route('login'));
+});
+
+test('signed-in users can open the email verification notice', function () {
+    $this->actingAs(User::factory()->unverified()->create())
+        ->get('/email/verify')
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page->component('auth/verify-email'));
+});
+
 test('guests are sent to the login page from the member portal', function (string $uri) {
     $this->get($uri)->assertRedirect(route('login'));
 })->with('member pages');

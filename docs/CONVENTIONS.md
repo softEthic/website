@@ -107,9 +107,11 @@ Wayfinder files are generated while `composer dev` runs, or with `php artisan wa
 
 ## 4. Backend rules
 
+- **Follow the official docs for our versions:** [Laravel 13](https://laravel.com/docs/13.x), [Inertia v3](https://inertiajs.com/docs/v3), [Fortify](https://laravel.com/docs/13.x/fortify), [Pest](https://pestphp.com/docs). Use the documented API rather than a custom workaround, and link the docs page in your PR when you use something new. AI assistants get the same docs through Laravel Boost's `search-docs` tool.
+- **Generate files with Artisan:** `php artisan make:model Project -mf`, `make:migration`, `make:controller`, `make:request`, `make:enum`, `make:policy`, `make:notification`, `make:test --pest` (add `--no-interaction`). Publish framework files with their documented commands (e.g. `lang:publish`, `vendor:publish --tag=laravel-mail`).
 - **Database-agnostic:** Eloquent / query builder only, so SQLite, MySQL and PostgreSQL all work.
 - **Validation** in Form Requests; **business rules** (limits like "max 12 skills") enforced server-side with a Pest test.
-- **Enums** for statuses and roles (`app/Enums`), cast on the model.
+- **Enums** for statuses and roles (`app/Enums`), TitleCase case names (`AccountStatus::Pending`), cast on the model.
 - **Strings** shown to users come from `lang/`; never return hard-coded English from controllers.
 
 ## 5. Naming
