@@ -1,0 +1,22 @@
+{
+    "intelephense.environment.phpVersion": "8.5.0",
+    "intelephense.files.exclude": [
+        "**/.git/**",
+        "**/node_modules/**",
+        "**/storage/framework/**",
+        "**/bootstrap/cache/**"
+    ],
+    "php.suggest.basic": false,
+    "tailwindCSS.classFunctions": ["cn", "cva", "clsx"],
+    "files.exclude": {
+        "**/.DS_Store": true
+    },
+    "search.exclude": {
+        "**/node_modules": true,
+        "**/vendor": true,
+        "public/build": true,
+        "resources/js/actions": true,
+        "resources/js/routes": true,
+        "resources/js/wayfinder": true
+    }
+}

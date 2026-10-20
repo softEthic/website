@@ -1,0 +1,12 @@
+{
+    "recommendations": [
+        "bmewburn.vscode-intelephense-client",
+        "laravel.vscode-laravel",
+        "bradlc.vscode-tailwindcss",
+        "editorconfig.editorconfig"
+    ],
+    "unwantedRecommendations": [
+        "zobo.php-intellisense",
+        "felixfbecker.php-intellisense"
+    ]
+}

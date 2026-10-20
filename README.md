@@ -59,6 +59,12 @@ Real login isn't built yet (`AUTH-LOGIN`). Until then, when `APP_ENV=local` you 
 
 SQLite is the default. To use MySQL or PostgreSQL, set `DB_CONNECTION`, `DB_HOST`, `DB_DATABASE`, etc. in `.env` and run `php artisan migrate --seed`. Code must work on all three.
 
+### Editor setup (VS Code)
+
+Opening the project in VS Code prompts you to install the recommended extensions (`.vscode/extensions.json`): **Intelephense** (PHP), **Laravel**, **Tailwind CSS IntelliSense** and **EditorConfig**. The shared `.vscode/settings.json` sets Intelephense to PHP 8.5 so modern syntax isn't flagged.
+
+Uninstall the old **PHP IntelliSense** extension (`zobo.php-intellisense`) if you have it: it doesn't understand PHP 8.3+ and shows false errors.
+
 ## Everyday commands
 
 | Command                | What it does                                             |

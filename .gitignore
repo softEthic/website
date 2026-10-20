@@ -24,7 +24,9 @@ yarn-error.log
 /.fleet
 /.idea
 /.nova
-/.vscode
+/.vscode/*
+!/.vscode/extensions.json
+!/.vscode/settings.json
 /.zed
 # AI assistant configs for tools we don't share settings for.
 # AGENTS.md, CLAUDE.md, boost.json, .mcp.json, .claude/, .agents/, .codex/,
