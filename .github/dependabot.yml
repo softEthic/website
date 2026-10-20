@@ -20,6 +20,10 @@ updates:
     groups:
       composer:
         update-types: ["minor", "patch"]
+    # Major upgrades are done deliberately in their own PR, not by Dependabot.
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: "npm"
     directory: "/"
@@ -30,3 +34,7 @@ updates:
     groups:
       npm:
         update-types: ["minor", "patch"]
+    # Major upgrades are done deliberately in their own PR, not by Dependabot.
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
