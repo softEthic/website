@@ -38,3 +38,5 @@ updates:
     ignore:
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]
+      # Newer vite-plus releases need `vp migrate` (Vite alias change); tracked as PLT-APP-19.
+      - dependency-name: "vite-plus"

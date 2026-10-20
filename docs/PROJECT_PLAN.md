@@ -342,6 +342,7 @@ This was done directly by the technical lead so volunteers start from a working 
 | PLT-APP-16 | Dark mode toggle for the app UI (Auth, Member, Admin)                                        | feature | F     | S    |
 | PLT-APP-17 | Remove the dev-login shortcut and placeholder auth routes once Fortify ships (`PLT-AUTH-01`) | chore   | FS    | XS   |
 | PLT-APP-18 | Translatable model attributes (`HasTranslations` for EN/FR JSON columns), D11                | backend | B     | S 🔒 |
+| PLT-APP-19 | Upgrade `vite-plus` (needs `vp migrate`); re-enable its Dependabot updates                    | chore   | FS    | S 🔒 |
 
 #### `PLT-AUTH`: Auth backend
 
