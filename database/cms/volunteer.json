@@ -1,0 +1,172 @@
+{
+    "_sections": [
+        {
+            "key": "whyVolunteer",
+            "hidden": false
+        },
+        {
+            "key": "howToJoin",
+            "hidden": false
+        },
+        {
+            "key": "skillsWeNeed",
+            "hidden": false
+        },
+        {
+            "key": "faq",
+            "hidden": false
+        },
+        {
+            "key": "callToAction",
+            "hidden": false
+        }
+    ],
+    "whyVolunteer": {
+        "heading": {
+            "en": "Why volunteer with us",
+            "fr": "Pourquoi faire du bénévolat avec nous"
+        },
+        "benefits": [
+            {
+                "_key": "real-projects",
+                "_hidden": false,
+                "title": {
+                    "en": "Real projects",
+                    "fr": "De vrais projets"
+                },
+                "body": {
+                    "en": "Build tools that people in our community actually use.",
+                    "fr": "Créez des outils réellement utilisés par notre communauté."
+                }
+            },
+            {
+                "_key": "mentoring",
+                "_hidden": false,
+                "title": {
+                    "en": "Mentoring",
+                    "fr": "Du mentorat"
+                },
+                "body": {
+                    "en": "Learn alongside experienced developers, designers and organizers.",
+                    "fr": "Apprenez aux côtés de développeurs, de designers et d’organisateurs d’expérience."
+                }
+            },
+            {
+                "_key": "tracked-hours",
+                "_hidden": false,
+                "title": {
+                    "en": "Tracked volunteer hours",
+                    "fr": "Des heures de bénévolat comptabilisées"
+                },
+                "body": {
+                    "en": "Check in at meetups and get a statement of your hours.",
+                    "fr": "Pointez à chaque rencontre et obtenez un relevé de vos heures."
+                }
+            }
+        ]
+    },
+    "howToJoin": {
+        "heading": {
+            "en": "How joining works",
+            "fr": "Comment nous rejoindre"
+        },
+        "steps": [
+            {
+                "_key": "register",
+                "_hidden": false,
+                "title": {
+                    "en": "Register online",
+                    "fr": "Inscrivez-vous en ligne"
+                },
+                "body": null
+            },
+            {
+                "_key": "verify",
+                "_hidden": false,
+                "title": {
+                    "en": "Bring photo ID to a Tuesday meetup",
+                    "fr": "Apportez une pièce d’identité avec photo à une rencontre du mardi"
+                },
+                "body": null
+            },
+            {
+                "_key": "slack",
+                "_hidden": false,
+                "title": {
+                    "en": "Join Slack",
+                    "fr": "Rejoignez Slack"
+                },
+                "body": null
+            },
+            {
+                "_key": "project",
+                "_hidden": false,
+                "title": {
+                    "en": "Pick a project",
+                    "fr": "Choisissez un projet"
+                },
+                "body": null
+            }
+        ]
+    },
+    "skillsWeNeed": {
+        "heading": {
+            "en": "Skills we need",
+            "fr": "Compétences recherchées"
+        },
+        "intro": {
+            "en": "Projects are currently looking for these skills.",
+            "fr": "Nos projets recherchent actuellement ces compétences."
+        }
+    },
+    "faq": {
+        "heading": {
+            "en": "Frequently asked questions",
+            "fr": "Foire aux questions"
+        },
+        "questions": [
+            {
+                "_key": "time",
+                "_hidden": false,
+                "question": {
+                    "en": "How much time do I need?",
+                    "fr": "Combien de temps dois-je consacrer?"
+                },
+                "answer": {
+                    "en": "Most volunteers give a few hours a week. Come when you can.",
+                    "fr": "La plupart des bénévoles donnent quelques heures par semaine. Venez quand vous pouvez."
+                }
+            },
+            {
+                "_key": "skills",
+                "_hidden": false,
+                "question": {
+                    "en": "Do I need to be a developer?",
+                    "fr": "Faut-il être développeur?"
+                },
+                "answer": {
+                    "en": "No. We need designers, writers, project managers and community advocates too.",
+                    "fr": "Non. Nous avons aussi besoin de designers, de rédacteurs, de gestionnaires de projet et de personnes engagées dans la communauté."
+                }
+            }
+        ]
+    },
+    "callToAction": {
+        "heading": {
+            "en": "Ready to join?",
+            "fr": "Prêts à nous rejoindre?"
+        },
+        "buttonLabel": {
+            "en": "Register",
+            "fr": "S’inscrire"
+        }
+    },
+    "seo": {
+        "title": {
+            "en": "Volunteer",
+            "fr": "Bénévolat"
+        },
+        "description": null,
+        "image": null
+    }
+}

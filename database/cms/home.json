@@ -1,0 +1,229 @@
+{
+    "_sections": [
+        {
+            "key": "hero",
+            "hidden": false
+        },
+        {
+            "key": "volunteerCta",
+            "hidden": false
+        },
+        {
+            "key": "howWeOperate",
+            "hidden": false
+        },
+        {
+            "key": "whatDrivesUs",
+            "hidden": false
+        },
+        {
+            "key": "impact",
+            "hidden": false
+        },
+        {
+            "key": "featuredProjects",
+            "hidden": false
+        },
+        {
+            "key": "upcomingEvents",
+            "hidden": false
+        },
+        {
+            "key": "finalCta",
+            "hidden": false
+        }
+    ],
+    "hero": {
+        "title": {
+            "en": "Empowering Moncton through volunteering",
+            "fr": "Faire avancer Moncton grâce au bénévolat"
+        },
+        "quote": {
+            "en": "Connecting passion with technology to solve real community needs, one project at a time.",
+            "fr": "Unir passion et technologie pour répondre aux vrais besoins de la communauté, un projet à la fois."
+        },
+        "video": null,
+        "videoCaption": {
+            "en": "Community Project Review - Moncton, NB",
+            "fr": "Revue des projets communautaires – Moncton (N.-B.)"
+        }
+    },
+    "volunteerCta": {
+        "heading": {
+            "en": "Volunteer with us",
+            "fr": "Faites du bénévolat avec nous"
+        },
+        "title": {
+            "en": "Become a Civic Tech member",
+            "fr": "Devenez membre de Civic Tech"
+        },
+        "body": {
+            "en": "Whether you are an experienced software engineer, a UI/UX designer, or someone passionate about community development, your voice matters. We work hand-in-hand with local initiatives to deploy tech assets effectively.",
+            "fr": "Que vous soyez développeuse ou développeur d’expérience, designer UI/UX ou simplement passionné par le développement communautaire, votre voix compte. Nous travaillons main dans la main avec des initiatives locales pour déployer des outils technologiques efficaces."
+        },
+        "image": null,
+        "buttonLabel": {
+            "en": "Join our team",
+            "fr": "Rejoindre l’équipe"
+        }
+    },
+    "howWeOperate": {
+        "heading": {
+            "en": "Welcome to Civic Tech Moncton",
+            "fr": "Bienvenue à Civic Tech Moncton"
+        },
+        "blocks": [
+            {
+                "_key": "chapter",
+                "_hidden": false,
+                "eyebrow": {
+                    "en": "About our chapter",
+                    "fr": "Notre section"
+                },
+                "title": {
+                    "en": "How we operate in Moncton",
+                    "fr": "Notre fonctionnement à Moncton"
+                },
+                "body": {
+                    "en": "Our chapter brings together diverse talent pools to execute civic hacking sprints. We map technology problems discovered in daily municipal environments and craft open solutions that remain accessible to all citizens forever.",
+                    "fr": "Notre section rassemble des talents variés pour mener des sprints de technologie civique. Nous repérons les problèmes technologiques du quotidien municipal et créons des solutions ouvertes qui restent accessibles à toute la population."
+                },
+                "image": null,
+                "video": null
+            },
+            {
+                "_key": "infrastructure",
+                "_hidden": false,
+                "eyebrow": {
+                    "en": "Our infrastructure",
+                    "fr": "Notre infrastructure"
+                },
+                "title": {
+                    "en": "Real-world system deployment",
+                    "fr": "Déploiement de systèmes réels"
+                },
+                "body": {
+                    "en": "We actively bridge the gap between administrative requirements and technical deployment. Volunteers manage containerized applications, local staging nodes, and responsive styling to maintain premium uptime for community tools.",
+                    "fr": "Nous faisons le pont entre les besoins administratifs et le déploiement technique. Les bénévoles gèrent des applications conteneurisées, des environnements de préproduction et des interfaces adaptatives pour assurer la disponibilité des outils communautaires."
+                },
+                "image": null,
+                "video": null
+            }
+        ]
+    },
+    "whatDrivesUs": {
+        "eyebrow": {
+            "en": "What drives us",
+            "fr": "Ce qui nous motive"
+        },
+        "heading": {
+            "en": "The tide returns.\nSo do we.",
+            "fr": "La marée revient.\nNous aussi."
+        },
+        "subtitle": {
+            "en": "Delivering open digital tools that help our community.",
+            "fr": "Des outils numériques ouverts au service de notre communauté."
+        },
+        "values": [
+            {
+                "_key": "collaboration",
+                "_hidden": false,
+                "title": {
+                    "en": "Collaboration",
+                    "fr": "Collaboration"
+                },
+                "body": {
+                    "en": "Working hand-in-hand with civic entities, non-profit groups, and local chapters to keep data transparent.",
+                    "fr": "Travailler main dans la main avec les organismes publics, les groupes à but non lucratif et les sections locales pour des données transparentes."
+                }
+            },
+            {
+                "_key": "open-innovation",
+                "_hidden": false,
+                "title": {
+                    "en": "Open Innovation",
+                    "fr": "Innovation ouverte"
+                },
+                "body": {
+                    "en": "Building in the open so our software stays unblocked and reusable forever.",
+                    "fr": "Bâtir ouvertement pour que nos logiciels restent libres et réutilisables."
+                }
+            },
+            {
+                "_key": "impact",
+                "_hidden": false,
+                "title": {
+                    "en": "Impact",
+                    "fr": "Impact"
+                },
+                "body": {
+                    "en": "Delivering tools that resolve municipal bottlenecks and improve tech access across Westmorland County.",
+                    "fr": "Livrer des outils qui règlent des blocages municipaux et améliorent l’accès à la technologie dans le comté de Westmorland."
+                }
+            }
+        ]
+    },
+    "impact": {
+        "heading": {
+            "en": "Our community in numbers",
+            "fr": "Notre communauté en chiffres"
+        },
+        "membersLabel": {
+            "en": "Active members",
+            "fr": "Membres actifs"
+        },
+        "hoursLabel": {
+            "en": "Volunteer hours this year",
+            "fr": "Heures de bénévolat cette année"
+        },
+        "projectsLabel": {
+            "en": "Active projects",
+            "fr": "Projets actifs"
+        }
+    },
+    "featuredProjects": {
+        "heading": {
+            "en": "Featured projects",
+            "fr": "Projets en vedette"
+        },
+        "seeAllLabel": {
+            "en": "See all projects",
+            "fr": "Voir tous les projets"
+        }
+    },
+    "upcomingEvents": {
+        "heading": {
+            "en": "Upcoming events & more!",
+            "fr": "Événements à venir et plus encore!"
+        },
+        "archiveLabel": {
+            "en": "View older posts & updates",
+            "fr": "Voir les publications précédentes"
+        },
+        "archiveDescription": {
+            "en": "Explore full archives",
+            "fr": "Parcourir toutes les archives"
+        }
+    },
+    "finalCta": {
+        "heading": {
+            "en": "Ready to build something that matters?",
+            "fr": "Prêts à bâtir quelque chose qui compte?"
+        },
+        "buttonLabel": {
+            "en": "Register now",
+            "fr": "S’inscrire"
+        }
+    },
+    "seo": {
+        "title": {
+            "en": "Civic Tech Moncton",
+            "fr": "Civic Tech Moncton"
+        },
+        "description": {
+            "en": "Volunteers building open-source tools for the Greater Moncton community. Join us every Tuesday.",
+            "fr": "Des bénévoles qui créent des outils libres pour la région du Grand Moncton. Joignez-vous à nous chaque mardi."
+        },
+        "image": null
+    }
+}

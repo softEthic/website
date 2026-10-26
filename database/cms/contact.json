@@ -1,0 +1,37 @@
+{
+    "_sections": [
+        {
+            "key": "intro",
+            "hidden": false
+        },
+        {
+            "key": "location",
+            "hidden": false
+        }
+    ],
+    "intro": {
+        "heading": {
+            "en": "Contact us",
+            "fr": "Nous joindre"
+        },
+        "body": {
+            "en": "Questions, ideas or a project for us? Send us a message.",
+            "fr": "Des questions, des idées ou un projet à nous proposer? Écrivez-nous."
+        }
+    },
+    "location": {
+        "heading": {
+            "en": "Where to find us",
+            "fr": "Où nous trouver"
+        },
+        "directions": null
+    },
+    "seo": {
+        "title": {
+            "en": "Contact us",
+            "fr": "Nous joindre"
+        },
+        "description": null,
+        "image": null
+    }
+}

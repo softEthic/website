@@ -1,0 +1,63 @@
+{
+    "_sections": [
+        {
+            "key": "mission",
+            "hidden": false
+        },
+        {
+            "key": "howWeMeet",
+            "hidden": false
+        },
+        {
+            "key": "organizers",
+            "hidden": false
+        },
+        {
+            "key": "partners",
+            "hidden": false
+        }
+    ],
+    "mission": {
+        "title": {
+            "en": "Who we are",
+            "fr": "Qui sommes-nous"
+        },
+        "body": {
+            "en": "Civic Tech Moncton brings together tech enthusiasts, domain experts and community advocates to build open-source solutions for the people of Greater Moncton.",
+            "fr": "Civic Tech Moncton rassemble des passionnés de technologie, des spécialistes et des personnes engagées dans la communauté pour créer des solutions libres au service de la population du Grand Moncton."
+        },
+        "image": null
+    },
+    "howWeMeet": {
+        "heading": {
+            "en": "How we meet",
+            "fr": "Nos rencontres"
+        },
+        "whatToExpect": {
+            "en": "We meet **every week** to work on projects together. It's a working group, not a networking event: bring a laptop, or just your ideas.",
+            "fr": "Nous nous rencontrons **chaque semaine** pour travailler ensemble sur des projets. C’est un groupe de travail, pas un événement de réseautage : apportez un ordinateur portable ou simplement vos idées."
+        }
+    },
+    "organizers": {
+        "heading": {
+            "en": "Our organizers",
+            "fr": "Notre équipe d’organisation"
+        },
+        "people": []
+    },
+    "partners": {
+        "heading": {
+            "en": "Partners and sponsors",
+            "fr": "Partenaires et commanditaires"
+        },
+        "partners": []
+    },
+    "seo": {
+        "title": {
+            "en": "About us",
+            "fr": "À propos"
+        },
+        "description": null,
+        "image": null
+    }
+}

@@ -1,7 +1,9 @@
 <?php
 
 use App\Http\Controllers\Auth\LogoutController;
+use App\Http\Controllers\Landing\PageController;
 use App\Http\Controllers\LocaleController;
+use App\Http\Controllers\Member\PlaybookController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -21,19 +23,19 @@ Route::post('/locale/{locale}', [LocaleController::class, 'update'])->name('loca
 /*
 | Landing (public website): LND-*
 */
-Route::inertia('/', 'landing/home')->name('home');                                   // LND-HOME
-Route::inertia('/about', 'landing/about')->name('about');                            // LND-ABOUT
+Route::get('/', [PageController::class, 'home'])->name('home');                                   // LND-HOME
+Route::get('/about', [PageController::class, 'about'])->name('about');                            // LND-ABOUT
 Route::inertia('/projects', 'landing/projects/index')->name('projects.index');        // LND-PROJ
 Route::inertia('/projects/{project}', 'landing/projects/show')->name('projects.show'); // LND-PROJ
 Route::inertia('/events', 'landing/events/index')->name('events.index');              // LND-EVT
 Route::inertia('/events/{event}', 'landing/events/show')->name('events.show');        // LND-EVT
-Route::inertia('/volunteer', 'landing/volunteer')->name('volunteer');                 // LND-VOL
-Route::inertia('/contact', 'landing/contact')->name('contact');                       // LND-CONTACT
-Route::inertia('/code-of-conduct', 'landing/legal', ['page' => 'code_of_conduct'])->name('legal.code-of-conduct'); // LND-LEGAL
-Route::inertia('/privacy', 'landing/legal', ['page' => 'privacy'])->name('legal.privacy');                         // LND-LEGAL
-Route::inertia('/intellectual-property', 'landing/legal', ['page' => 'intellectual_property'])->name('legal.intellectual-property'); // LND-LEGAL
-Route::inertia('/nda', 'landing/legal', ['page' => 'nda'])->name('legal.nda');                                     // LND-LEGAL
-Route::inertia('/membership-terms', 'landing/legal', ['page' => 'membership_terms'])->name('legal.membership-terms'); // LND-LEGAL
+Route::get('/volunteer', [PageController::class, 'volunteer'])->name('volunteer');                 // LND-VOL
+Route::get('/contact', [PageController::class, 'contact'])->name('contact');                       // LND-CONTACT
+Route::get('/code-of-conduct', [PageController::class, 'codeOfConduct'])->name('legal.code-of-conduct'); // LND-LEGAL
+Route::get('/privacy', [PageController::class, 'privacy'])->name('legal.privacy');                         // LND-LEGAL
+Route::get('/intellectual-property', [PageController::class, 'intellectualProperty'])->name('legal.intellectual-property'); // LND-LEGAL
+Route::get('/nda', [PageController::class, 'nda'])->name('legal.nda');                                     // LND-LEGAL
+Route::get('/membership-terms', [PageController::class, 'membershipTerms'])->name('legal.membership-terms'); // LND-LEGAL
 
 /*
 | Auth: AUTH-*. Fortify will take over these routes in PLT-AUTH-01.
@@ -63,7 +65,7 @@ Route::middleware('auth')->prefix('member')->name('member.')->group(function () 
     Route::inertia('/projects', 'member/projects')->name('projects');              // MBR-PROJ
     Route::inertia('/explore', 'member/explore')->name('explore');                 // MBR-PROJ
     Route::inertia('/roster', 'member/roster')->name('roster');                    // MBR-ROSTER
-    Route::inertia('/playbook', 'member/playbook')->name('playbook');              // MBR-PLAYBOOK-01
+    Route::get('/playbook', PlaybookController::class)->name('playbook');              // MBR-PLAYBOOK-01
     Route::inertia('/settings', 'member/settings')->name('settings');              // MBR-SETTINGS-01
 });
 

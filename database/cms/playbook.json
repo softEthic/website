@@ -1,0 +1,39 @@
+{
+    "_sections": [
+        {
+            "key": "intro",
+            "hidden": false
+        },
+        {
+            "key": "resources",
+            "hidden": false
+        }
+    ],
+    "intro": {
+        "heading": {
+            "en": "How we work",
+            "fr": "Notre façon de travailler"
+        },
+        "body": {
+            "en": "Every project starts with a short requirements document, an open call for volunteers on the board, and weekly check-ins at our Tuesday meetups.",
+            "fr": "Chaque projet commence par un court document de besoins, un appel ouvert aux bénévoles sur le tableau des tâches et des suivis hebdomadaires lors de nos rencontres du mardi."
+        }
+    },
+    "resources": {
+        "heading": {
+            "en": "Resources",
+            "fr": "Ressources"
+        },
+        "links": [
+            {
+                "_key": "github",
+                "_hidden": false,
+                "label": {
+                    "en": "GitHub",
+                    "fr": "GitHub"
+                },
+                "url": "https://github.com/Civic-Tech-Moncton"
+            }
+        ]
+    }
+}

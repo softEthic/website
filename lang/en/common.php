@@ -28,6 +28,9 @@ return [
         'section_title' => 'Section not built yet',
         'description' => 'Want to help build it? Pick up its task on GitHub.',
         'view_task' => 'View :id on GitHub',
+        'cms_content' => 'Content from the CMS',
+        'cms_empty' => 'empty',
+        'cms_items' => ':count items',
     ],
 
     'footer' => [

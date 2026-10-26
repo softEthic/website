@@ -1,0 +1,29 @@
+{
+    "meetup": {
+        "day": "tuesday",
+        "startTime": "18:00",
+        "endTime": null,
+        "location": {
+            "en": "Moncton, NB",
+            "fr": "Moncton (N.-B.)"
+        },
+        "address": null,
+        "mapUrl": null
+    },
+    "contactEmail": null,
+    "slackInviteUrl": null,
+    "socials": [
+        {
+            "_key": "github",
+            "_hidden": false,
+            "platform": "github",
+            "url": "https://github.com/Civic-Tech-Moncton"
+        },
+        {
+            "_key": "linkedin",
+            "_hidden": false,
+            "platform": "linkedin",
+            "url": "https://www.linkedin.com/company/civic-tech-moncton"
+        }
+    ]
+}

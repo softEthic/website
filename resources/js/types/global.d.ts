@@ -1,4 +1,5 @@
 import type { Auth } from '@/types/auth';
+import type { AnnouncementContent, SiteContent } from '@/types/cms.generated';
 
 declare module 'react' {
     interface InputHTMLAttributes<T> {
@@ -14,6 +15,7 @@ declare module '@inertiajs/core' {
             locale: string;
             supportedLocales: string[];
             translations: Record<string, unknown>;
+            cms: { site: SiteContent; announcement: AnnouncementContent };
             sidebarOpen: boolean;
             [key: string]: unknown;
         };

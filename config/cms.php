@@ -1,5 +1,17 @@
 <?php
 
+use App\Cms\Globals\Announcement;
+use App\Cms\Globals\Site;
+use App\Cms\Pages\About;
+use App\Cms\Pages\Contact;
+use App\Cms\Pages\Home;
+use App\Cms\Pages\Legal\CodeOfConduct;
+use App\Cms\Pages\Legal\IntellectualProperty;
+use App\Cms\Pages\Legal\MembershipTerms;
+use App\Cms\Pages\Legal\Nda;
+use App\Cms\Pages\Legal\Privacy;
+use App\Cms\Pages\Playbook;
+use App\Cms\Pages\Volunteer;
 use App\Cms\Schema\DefinesDocument;
 
 return [
@@ -17,7 +29,23 @@ return [
     */
 
     /** @var list<class-string<DefinesDocument>> */
-    'documents' => [],
+    'documents' => [
+        // Pages
+        Home::class,
+        About::class,
+        Volunteer::class,
+        Contact::class,
+        CodeOfConduct::class,
+        Privacy::class,
+        IntellectualProperty::class,
+        Nda::class,
+        MembershipTerms::class,
+        Playbook::class,
+
+        // Globals
+        Site::class,
+        Announcement::class,
+    ],
 
     /*
     |--------------------------------------------------------------------------

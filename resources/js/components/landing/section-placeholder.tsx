@@ -1,16 +1,23 @@
+import { CmsPreview } from '@/components/landing/cms-preview';
 import { TaskLink } from '@/components/landing/landing-placeholder';
 import { useTranslation } from '@/lib/i18n';
 
 type SectionPlaceholderProps = {
     nameKey: string;
     task: string;
+    /** The section's CMS content, previewed until the real design is built. */
+    content?: unknown;
 };
 
 /**
  * Stand-in for one section of a landing page. Each section lives in its own
  * component file so contributors can build them in parallel.
  */
-export function SectionPlaceholder({ nameKey, task }: SectionPlaceholderProps) {
+export function SectionPlaceholder({
+    nameKey,
+    task,
+    content,
+}: SectionPlaceholderProps) {
     const { t } = useTranslation();
 
     return (
@@ -26,6 +33,7 @@ export function SectionPlaceholder({ nameKey, task }: SectionPlaceholderProps) {
                     {t('common.placeholder.section_title')}
                 </p>
                 <TaskLink task={task} />
+                {content !== undefined && <CmsPreview value={content} />}
             </div>
         </section>
     );

@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Cms\Cms;
 use App\Support\Translations;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\App;
@@ -39,6 +40,7 @@ class HandleInertiaRequests extends Middleware
     public function share(Request $request): array
     {
         $locale = App::currentLocale();
+        $cms = app(Cms::class);
 
         return [
             ...parent::share($request),
@@ -50,6 +52,10 @@ class HandleInertiaRequests extends Middleware
             'supportedLocales' => config('app.supported_locales'),
             'translations' => Inertia::once(fn () => Translations::forFrontend($locale))
                 ->as("translations.{$locale}"),
+            'cms' => Inertia::once(fn () => [
+                'site' => $cms->global('site'),
+                'announcement' => $cms->global('announcement'),
+            ])->as("cms.{$locale}.v{$cms->version()}"),
             'sidebarOpen' => $request->cookie('sidebar_state') !== 'false',
         ];
     }

@@ -7,4 +7,230 @@ export type CmsVideo = { src: string; poster: string | null };
 
 export type CmsListItem<T> = T & { key: string };
 
-export type CmsContent = Record<string, never>;
+export type CmsLink = {
+    label: string;
+    url: string;
+};
+
+export type CmsSeo = {
+    title: string | null;
+    description: string | null;
+    image: CmsImage | null;
+};
+
+export type CmsSocialLink = {
+    platform: 'slack' | 'github' | 'facebook' | 'linkedin' | 'instagram';
+    url: string;
+};
+
+export type HomeContent = {
+    sections: Array<'hero' | 'volunteerCta' | 'howWeOperate' | 'whatDrivesUs' | 'impact' | 'featuredProjects' | 'upcomingEvents' | 'finalCta'>;
+    hero: {
+        title: string;
+        quote: string | null;
+        video: CmsVideo | null;
+        videoCaption: string | null;
+    };
+    volunteerCta: {
+        heading: string;
+        title: string | null;
+        body: string | null;
+        image: CmsImage | null;
+        buttonLabel: string;
+    };
+    howWeOperate: {
+        heading: string;
+        blocks: Array<CmsListItem<{
+            eyebrow: string | null;
+            title: string;
+            body: string | null;
+            image: CmsImage | null;
+            video: CmsVideo | null;
+        }>>;
+    };
+    whatDrivesUs: {
+        eyebrow: string | null;
+        heading: string;
+        subtitle: string | null;
+        values: Array<CmsListItem<{
+            title: string;
+            body: string | null;
+        }>>;
+    };
+    impact: {
+        heading: string | null;
+        membersLabel: string;
+        hoursLabel: string;
+        projectsLabel: string;
+    };
+    featuredProjects: {
+        heading: string;
+        seeAllLabel: string;
+    };
+    upcomingEvents: {
+        heading: string;
+        archiveLabel: string;
+        archiveDescription: string | null;
+    };
+    finalCta: {
+        heading: string;
+        buttonLabel: string;
+    };
+    seo: CmsSeo;
+};
+
+export type AboutContent = {
+    sections: Array<'mission' | 'howWeMeet' | 'organizers' | 'partners'>;
+    mission: {
+        title: string;
+        body: string | null;
+        image: CmsImage | null;
+    };
+    howWeMeet: {
+        heading: string;
+        whatToExpect: string | null;
+    };
+    organizers: {
+        heading: string;
+        people: Array<CmsListItem<{
+            name: string;
+            role: string | null;
+            photo: CmsImage | null;
+            url: string | null;
+        }>>;
+    };
+    partners: {
+        heading: string;
+        partners: Array<CmsListItem<{
+            name: string;
+            logo: CmsImage | null;
+            url: string | null;
+        }>>;
+    };
+    seo: CmsSeo;
+};
+
+export type VolunteerContent = {
+    sections: Array<'whyVolunteer' | 'howToJoin' | 'skillsWeNeed' | 'faq' | 'callToAction'>;
+    whyVolunteer: {
+        heading: string;
+        benefits: Array<CmsListItem<{
+            title: string;
+            body: string | null;
+        }>>;
+    };
+    howToJoin: {
+        heading: string;
+        steps: Array<CmsListItem<{
+            title: string;
+            body: string | null;
+        }>>;
+    };
+    skillsWeNeed: {
+        heading: string;
+        intro: string | null;
+    };
+    faq: {
+        heading: string;
+        questions: Array<CmsListItem<{
+            question: string;
+            answer: string | null;
+        }>>;
+    };
+    callToAction: {
+        heading: string;
+        buttonLabel: string;
+    };
+    seo: CmsSeo;
+};
+
+export type ContactContent = {
+    sections: Array<'intro' | 'location'>;
+    intro: {
+        heading: string;
+        body: string | null;
+    };
+    location: {
+        heading: string;
+        directions: string | null;
+    };
+    seo: CmsSeo;
+};
+
+export type CodeOfConductContent = {
+    title: string;
+    version: string;
+    body: string | null;
+};
+
+export type PrivacyContent = {
+    title: string;
+    version: string;
+    body: string | null;
+};
+
+export type IntellectualPropertyContent = {
+    title: string;
+    version: string;
+    body: string | null;
+};
+
+export type NdaContent = {
+    title: string;
+    version: string;
+    body: string | null;
+};
+
+export type MembershipTermsContent = {
+    title: string;
+    version: string;
+    body: string | null;
+};
+
+export type PlaybookContent = {
+    sections: Array<'intro' | 'resources'>;
+    intro: {
+        heading: string;
+        body: string | null;
+    };
+    resources: {
+        heading: string;
+        links: Array<CmsListItem<CmsLink>>;
+    };
+};
+
+export type SiteContent = {
+    meetup: {
+        day: 'monday' | 'tuesday' | 'wednesday' | 'thursday' | 'friday' | 'saturday' | 'sunday';
+        startTime: string;
+        endTime: string | null;
+        location: string;
+        address: string | null;
+        mapUrl: string | null;
+    };
+    contactEmail: string | null;
+    slackInviteUrl: string | null;
+    socials: Array<CmsListItem<CmsSocialLink>>;
+};
+
+export type AnnouncementContent = {
+    enabled: boolean;
+    text: string | null;
+    linkLabel: string | null;
+    linkUrl: string | null;
+};
+
+export type CmsContent = {
+    home: HomeContent;
+    about: AboutContent;
+    volunteer: VolunteerContent;
+    contact: ContactContent;
+    'code-of-conduct': CodeOfConductContent;
+    privacy: PrivacyContent;
+    'intellectual-property': IntellectualPropertyContent;
+    nda: NdaContent;
+    'membership-terms': MembershipTermsContent;
+    playbook: PlaybookContent;
+    site: SiteContent;
+    announcement: AnnouncementContent;
+};

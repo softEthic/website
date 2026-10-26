@@ -28,6 +28,9 @@ return [
         'section_title' => 'Section pas encore construite',
         'description' => 'Envie d’aider? Prenez sa tâche sur GitHub.',
         'view_task' => 'Voir :id sur GitHub',
+        'cms_content' => 'Contenu du CMS',
+        'cms_empty' => 'vide',
+        'cms_items' => ':count éléments',
     ],
 
     'footer' => [
