@@ -13,6 +13,7 @@ Built by CTM volunteers. New contributors are welcome; start with [CONTRIBUTING.
 | Doc                                                                     | What it's for                                        |
 | ----------------------------------------------------------------------- | ---------------------------------------------------- |
 | [docs/PROJECT_PLAN.md](docs/PROJECT_PLAN.md)                            | What we're building, the sitemap, every task and ID  |
+| [docs/FEATURE_STATUS.md](docs/FEATURE_STATUS.md)                        | Where every page and feature stands, by area         |
 | [CONTRIBUTING.md](CONTRIBUTING.md)                                      | How to pick a task, branch, commit and open a PR     |
 | [docs/CONVENTIONS.md](docs/CONVENTIONS.md)                              | Where code goes and how to add pages, sections, text |
 | [Project board](https://github.com/orgs/Civic-Tech-Moncton/projects/4/) | All tasks and their status                           |

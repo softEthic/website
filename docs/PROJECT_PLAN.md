@@ -6,7 +6,7 @@
 
 This file is the single source of truth for **what we're building, how it's organized, and how the work is split into GitHub issues**. Every task in [§8 Task Catalogue](#8-task-catalogue) becomes one issue on the GitHub Project board, except the foundation work already done in the repo (§8.0).
 
-**Related docs:** [README](../README.md) (setup) · [CONTRIBUTING](../CONTRIBUTING.md) (how to pick and ship a task) · [CONVENTIONS](CONVENTIONS.md) (how the code is organized)
+**Related docs:** [FEATURE_STATUS](FEATURE_STATUS.md) (where each feature stands) · [README](../README.md) (setup) · [CONTRIBUTING](../CONTRIBUTING.md) (how to pick and ship a task) · [CONVENTIONS](CONVENTIONS.md) (how the code is organized)
 
 ---
 
