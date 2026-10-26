@@ -5,6 +5,11 @@
             "type": "local",
             "enabled": true,
             "command": ["php", "artisan", "boost:mcp"]
+        },
+        "shadcn": {
+            "type": "local",
+            "enabled": true,
+            "command": ["npx", "shadcn@latest", "mcp"]
         }
     }
 }

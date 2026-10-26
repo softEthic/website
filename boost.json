@@ -1,5 +1,10 @@
 {
-    "agents": ["claude_code", "codex", "factory", "opencode"],
+    "agents": [
+        "claude_code",
+        "codex",
+        "factory",
+        "opencode"
+    ],
     "cloud": true,
     "guidelines": true,
     "mcp": true,

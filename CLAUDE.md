@@ -11,6 +11,7 @@ Open-source volunteer project. Read `docs/PROJECT_PLAN.md` (what we build and th
 - **Landing** uses Rui's custom design (`components/landing/`, tokens `ctm-navy`, `ctm-sky`, `font-display`, `font-lato`, `tide-bg`). Never use landing components in other areas.
 - **Auth, Member and Admin** use shadcn/ui only (`components/ui/`, compositions in `components/app/`). Follow the shadcn rules: semantic tokens, `FieldGroup`/`Field` for forms, `gap-*` instead of `space-*`, Base UI `render` prop instead of `asChild`. Add components with `pnpm dlx shadcn@latest add <name>` and make sure imports use `@/lib/utils`.
 - Icons: `@tabler/icons-react` everywhere.
+- For shadcn work, use the **shadcn MCP server** (configured in `.mcp.json`, `.codex/config.toml`, `opencode.json`, `.factory/mcp.json`) to search, view and add registry components, the **shadcn skill** (`.claude/skills/shadcn`, `.agents/skills/shadcn`), and the docs index at https://ui.shadcn.com/llms.txt. Check a component's docs before using it.
 
 ## Rules
 
@@ -32,7 +33,6 @@ Open-source volunteer project. Read `docs/PROJECT_PLAN.md` (what we build and th
 This application is a Laravel application running on PHP 8.5. Always use the APIs that match the installed major version of each package — do not assume a version.
 
 Before relying on a package's API, confirm its installed version:
-
 - PHP packages: run `composer show --direct` to list direct dependencies with versions, or `composer show <vendor/package>` for a single package.
 - JS packages: check `package.json` for the installed versions.
 
@@ -103,7 +103,7 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 
 - Execute PHP in app context for debugging and testing code. Do not create models without user approval, prefer tests with factories instead. Prefer existing Artisan commands over custom tinker code.
 - Always use single quotes to prevent shell expansion: `php artisan tinker --execute 'Your::code();'`
-    - Double quotes for PHP strings inside: `php artisan tinker --execute 'User::where("active", true)->count();'`
+  - Double quotes for PHP strings inside: `php artisan tinker --execute 'User::where("active", true)->count();'`
 
 === php rules ===
 

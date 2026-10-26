@@ -3,7 +3,18 @@
         "laravel-boost": {
             "type": "stdio",
             "command": "php",
-            "args": ["artisan", "boost:mcp"]
+            "args": [
+                "artisan",
+                "boost:mcp"
+            ]
+        },
+        "shadcn": {
+            "type": "stdio",
+            "command": "npx",
+            "args": [
+                "shadcn@latest",
+                "mcp"
+            ]
         }
     }
 }
