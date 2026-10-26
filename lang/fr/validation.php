@@ -162,6 +162,12 @@ return [
     'starts_with' => 'Le champ :attribute doit commencer par l’une des valeurs suivantes : :values.',
     'string' => 'Le champ :attribute doit être une chaîne de caractères.',
     'timezone' => 'Le champ :attribute doit être un fuseau horaire valide.',
+    'translated_text' => [
+        'array' => 'Le champ :attribute doit contenir du texte pour chaque langue.',
+        'locale' => 'Le champ :attribute contient une langue non prise en charge.',
+        'max' => 'Le champ :attribute (:locale) ne doit pas contenir plus de :max caractères.',
+        'required' => 'Le champ :attribute doit avoir une version anglaise.',
+    ],
     'unique' => 'La valeur du champ :attribute est déjà utilisée.',
     'uploaded' => 'Le téléversement du champ :attribute a échoué.',
     'uppercase' => 'Le champ :attribute doit être en majuscules.',

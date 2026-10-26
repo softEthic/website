@@ -162,6 +162,12 @@ return [
     'starts_with' => 'The :attribute field must start with one of the following: :values.',
     'string' => 'The :attribute field must be a string.',
     'timezone' => 'The :attribute field must be a valid timezone.',
+    'translated_text' => [
+        'array' => 'The :attribute field must contain text for each language.',
+        'locale' => 'The :attribute field contains an unsupported language.',
+        'max' => 'The :attribute field (:locale) must not be greater than :max characters.',
+        'required' => 'The :attribute field needs an English version.',
+    ],
     'unique' => 'The :attribute has already been taken.',
     'uploaded' => 'The :attribute failed to upload.',
     'uppercase' => 'The :attribute field must be uppercase.',

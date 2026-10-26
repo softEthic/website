@@ -13,8 +13,10 @@ app/
     Middleware/                SetLocale, EnsureUserIsAdmin, HandleInertiaRequests
     Requests/{Area}/           form requests: all validation lives here
   Actions/                     single-purpose business actions (CheckInMember, ApproveHourLog…)
+  Casts/                       custom Eloquent casts (AsTranslation for EN/FR columns)
   Models/  Policies/
-  Support/                     small helpers (Translations)
+  Rules/                       validation rule objects (TranslatedText)
+  Support/                     small helpers (Translations, Translation)
 lang/
   en/  fr/                     common.php, nav.php, pages.php, … (same keys in both)
 resources/
@@ -84,6 +86,37 @@ Each section is its own file, e.g. `components/landing/home/volunteer-cta-sectio
 3. New file (group)? Add its name to `App\Support\Translations::FRONTEND_GROUPS`.
 
 Missing French text falls back to English; a missing key renders the key itself so it's easy to spot.
+
+### Store bilingual content in the database (EN/FR)
+
+Content that organizers write in the admin console (project names, event titles, skill names, alt text…) is stored in **one JSON column per field** with the `AsTranslation` cast. Interface text stays in `lang/`; text members write about themselves (bios, Join Us answers) is stored as written.
+
+1. Migration: a JSON column, e.g. `$table->json('name');` (`->nullable()` for optional fields).
+2. Model:
+
+    ```php
+    use App\Casts\AsTranslation;
+
+    protected function casts(): array
+    {
+        return ['name' => AsTranslation::class, 'summary' => AsTranslation::class];
+    }
+    ```
+
+3. Use it:
+
+    ```php
+    $project->name = ['en' => 'Open data', 'fr' => 'Données ouvertes']; // set every language
+    $project->name = 'Données libres';      // a string sets the current language only
+    (string) $project->name;                // current language, falls back to English
+    $project->name->in('fr');               // a specific language
+    $project->name->all();                  // ['en' => ..., 'fr' => ...] for admin forms
+    $project->name->missing();              // ['fr'] → show a "French missing" badge
+    Project::where('name->fr', 'Données ouvertes')->get(); // query one language
+    ```
+
+4. Page props: public pages can pass the model as is; the field becomes the visitor's language. Admin edit forms pass `$project->name->all()` so both tabs are filled.
+5. Validation: `'name' => ['required', new TranslatedText]` (English required, French optional; `maxLength:` defaults to 255). Optional fields: `['nullable', new TranslatedText(requiresFallbackLocale: false)]`.
 
 ### Link to a route
 
