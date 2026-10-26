@@ -4,7 +4,7 @@ import babel from '@rolldown/plugin-babel';
 import tailwindcss from '@tailwindcss/vite';
 import react, { reactCompilerPreset } from '@vitejs/plugin-react';
 import laravel from 'laravel-vite-plugin';
-import { bunny } from 'laravel-vite-plugin/fonts';
+import { fontsource } from 'laravel-vite-plugin/fonts';
 import { defineConfig, lazyPlugins } from 'vite-plus';
 
 export default defineConfig({
@@ -13,12 +13,14 @@ export default defineConfig({
             input: ['resources/css/app.css', 'resources/js/app.tsx'],
             refresh: true,
             fonts: [
-                // Landing pages (Rui's design). The app UI uses Noto Sans from
+                // Landing pages (Rui's design), self-hosted from the
+                // @fontsource/inter and @fontsource/lato packages so builds
+                // never depend on a font CDN. The app UI uses Noto Sans from
                 // @fontsource-variable/noto-sans (see resources/css/app.css).
-                bunny('Inter', {
+                fontsource('Inter', {
                     weights: [400, 500, 600, 700, 800, 900],
                 }),
-                bunny('Lato', {
+                fontsource('Lato', {
                     weights: [400, 700],
                     styles: ['normal', 'italic'],
                 }),
