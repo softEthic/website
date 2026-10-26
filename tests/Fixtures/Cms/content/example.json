@@ -1,0 +1,57 @@
+{
+    "_sections": [
+        { "key": "features", "hidden": false },
+        { "key": "hero", "hidden": false },
+        { "key": "links", "hidden": true }
+    ],
+    "hero": {
+        "title": { "en": "Build with us", "fr": "Bâtissez avec nous" },
+        "subtitle": { "en": "Every Tuesday." },
+        "image": {
+            "src": "/images/hero.jpg",
+            "alt": { "en": "Volunteers", "fr": "Bénévoles" }
+        },
+        "video": { "src": "https://www.youtube.com/embed/abc", "poster": null },
+        "cta": {
+            "label": { "en": "Join", "fr": "Rejoindre" },
+            "url": "https://example.test/register"
+        }
+    },
+    "features": {
+        "intro": { "en": "**Open** <script>alert(1)</script>" },
+        "items": [
+            {
+                "_key": "a",
+                "title": { "en": "Collaboration", "fr": "Collaboration" },
+                "highlighted": true,
+                "order": 1
+            },
+            {
+                "_key": "b",
+                "_hidden": true,
+                "title": { "en": "Hidden" },
+                "highlighted": false,
+                "order": 2
+            },
+            {
+                "_key": "c",
+                "title": { "en": "Impact" },
+                "highlighted": false,
+                "order": 3
+            }
+        ]
+    },
+    "links": {
+        "items": [
+            {
+                "_key": "gh",
+                "label": { "en": "GitHub" },
+                "url": "https://github.com"
+            }
+        ]
+    },
+    "slug": "example",
+    "theme": "dark",
+    "contact": "hello@example.test",
+    "seo": { "title": { "en": "Example" }, "notes": null }
+}

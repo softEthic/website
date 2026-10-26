@@ -57,6 +57,7 @@ export default defineConfig({
             'resources/js/actions/**',
             'resources/js/components/ui/*',
             'resources/js/routes/**',
+            'resources/js/types/cms.generated.ts',
             'resources/js/wayfinder/**',
         ],
         options: {
@@ -75,6 +76,7 @@ export default defineConfig({
             '.github/**',
             'composer.json',
             'resources/js/components/ui/*',
+            'resources/js/types/cms.generated.ts',
             'resources/views/mail/*',
         ],
         sortTailwindcss: {

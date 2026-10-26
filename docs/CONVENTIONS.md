@@ -14,6 +14,8 @@ app/
     Requests/{Area}/           form requests: all validation lives here
   Actions/                     single-purpose business actions (CheckInMember, ApproveHourLog…)
   Casts/                       custom Eloquent casts (AsTranslation for EN/FR columns)
+  Cms/                         CMS schema, content resolver and generator
+    Pages/  Globals/  Types/   one class per CMS page, global and reusable type
   Models/  Policies/
   Rules/                       validation rule objects (TranslatedText)
   Support/                     small helpers (Translations, Translation)
@@ -117,6 +119,78 @@ Content that organizers write in the admin console (project names, event titles,
 
 4. Page props: public pages can pass the model as is; the field becomes the visitor's language. Admin edit forms pass `$project->name->all()` so both tabs are filled.
 5. Validation: `'name' => ['required', new TranslatedText]` (English required, French optional; `maxLength:` defaults to 255). Optional fields: `['nullable', new TranslatedText(requiresFallbackLocale: false)]`.
+
+### Edit CMS content (pages and globals)
+
+Editorial content (page copy, site settings, announcement) comes from the CMS. Each **page** or **global** is one document whose schema is a PHP class; admins edit it in EN/FR, hide and reorder sections, and add / edit / remove / reorder / hide list items. New section types are a code change.
+
+| Where                                          | What                                                |
+| ---------------------------------------------- | --------------------------------------------------- |
+| `app/Cms/Pages/*.php`, `app/Cms/Globals/*.php` | One class per document (`DefinesDocument`)          |
+| `app/Cms/Types/*.php`                          | Reusable field groups (`CmsType`), e.g. `Link`      |
+| `config/cms.php`                               | Registers the documents                             |
+| `database/cms/{key}.json`                      | Default EN/FR content, seeded as published          |
+| `resources/js/types/cms.generated.ts`          | Generated types for page props (don't edit by hand) |
+
+1. **Define or change the schema**:
+
+    ```php
+    use App\Cms\Schema\{Document, Field};
+
+    public static function document(): Document
+    {
+        return Document::page('home', [
+            Field::section('hero', [
+                Field::translatedText('title')->required()->max(120),
+                Field::translatedTextarea('subtitle'),
+                Field::image('image'),
+                Field::type('cta', Link::class),           // reusable type
+            ]),
+            Field::section('features', [
+                Field::list('items', [                     // CRUD / reorder / hide in the editor
+                    Field::translatedText('title')->required(),
+                    Field::markdown('body'),
+                ])->max(6),
+            ]),
+            Field::text('analyticsId'),                    // plain fields work too
+        ]);
+    }
+    ```
+
+    Field types: `text`, `textarea`, `translatedText`, `translatedTextarea`, `markdown` (rendered to safe HTML), `number`, `boolean`, `select`, `url`, `email`, `image`, `video`, `group`, `type`, `list`, `section` (top level only). Use `Document::global('site', [...])` for globals.
+
+2. **Add default content** to `database/cms/{key}.json`. Translated fields hold both languages, sections and list items carry their order and visibility:
+
+    ```json
+    {
+        "_sections": [
+            { "key": "hero", "hidden": false },
+            { "key": "features", "hidden": false }
+        ],
+        "hero": {
+            "title": { "en": "Build with us", "fr": "Bâtissez avec nous" }
+        },
+        "features": {
+            "items": [{ "_key": "collab", "title": { "en": "Collaboration" } }]
+        }
+    }
+    ```
+
+    `php artisan db:seed` validates it against the schema and publishes it (documents that already exist are left alone; `migrate:fresh --seed` starts over).
+
+3. **Regenerate the types**: `php artisan cms:types`, then commit `resources/js/types/cms.generated.ts`. CI fails if you forget.
+
+4. **Read it**: controllers pass `$cms->page('home')` (or `$cms->global('site')`) as the `content` prop. Translated fields arrive in the visitor's language, hidden sections and items are already removed, and `content.sections` lists the visible sections in the editor's order:
+
+    ```tsx
+    import type { HomeContent } from '@/types/cms.generated';
+
+    export default function Home({ content }: { content: HomeContent }) {
+        return content.sections.map((key) => (
+            <Section key={key} name={key} content={content[key]} />
+        ));
+    }
+    ```
 
 ### Link to a route
 
