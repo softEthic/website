@@ -25,6 +25,6 @@ class Contact implements DefinesDocument
                 Field::translatedTextarea('directions'),
             ]),
             Field::type('seo', Seo::class),
-        ]);
+        ], route: 'contact');
     }
 }

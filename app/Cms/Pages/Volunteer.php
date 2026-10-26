@@ -45,6 +45,6 @@ class Volunteer implements DefinesDocument
                 Field::translatedText('buttonLabel')->required()->max(40),
             ]),
             Field::type('seo', Seo::class),
-        ]);
+        ], route: 'volunteer');
     }
 }

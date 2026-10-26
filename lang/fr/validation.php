@@ -162,6 +162,9 @@ return [
     'starts_with' => 'Le champ :attribute doit commencer par l’une des valeurs suivantes : :values.',
     'string' => 'Le champ :attribute doit être une chaîne de caractères.',
     'timezone' => 'Le champ :attribute doit être un fuseau horaire valide.',
+    'media_url' => 'Le champ :attribute doit être un lien commençant par https:// (ou un chemin de ce site commençant par /).',
+    'video_embed_url' => 'Le champ :attribute doit être un lien vers une vidéo YouTube ou Vimeo.',
+
     'translated_text' => [
         'array' => 'Le champ :attribute doit contenir du texte pour chaque langue.',
         'locale' => 'Le champ :attribute contient une langue non prise en charge.',

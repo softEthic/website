@@ -55,7 +55,8 @@ class HandleInertiaRequests extends Middleware
             'cms' => Inertia::once(fn () => [
                 'site' => $cms->global('site'),
                 'announcement' => $cms->global('announcement'),
-            ])->as("cms.{$locale}.v{$cms->version()}"),
+            ])->as("cms.{$locale}.v{$cms->version()}".($cms->previewing() !== null ? '.preview' : '')),
+            'cmsPreview' => $cms->previewing() !== null,
             'sidebarOpen' => $request->cookie('sidebar_state') !== 'false',
         ];
     }

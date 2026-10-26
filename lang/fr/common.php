@@ -2,6 +2,8 @@
 
 return [
     'app_name' => 'Civic Tech Moncton',
+    'cms_preview' => 'Aperçu : vous voyez des changements non publiés.',
+
     'tagline' => 'Faire avancer Moncton grâce au bénévolat',
 
     'language' => [

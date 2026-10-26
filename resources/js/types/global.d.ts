@@ -16,8 +16,12 @@ declare module '@inertiajs/core' {
             supportedLocales: string[];
             translations: Record<string, unknown>;
             cms: { site: SiteContent; announcement: AnnouncementContent };
+            cmsPreview: boolean;
             sidebarOpen: boolean;
             [key: string]: unknown;
+        };
+        flashDataType: {
+            status?: string;
         };
     }
 }

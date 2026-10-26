@@ -13,10 +13,17 @@ use InvalidArgumentException;
  *
  *     $cms->page('home');    // ['sections' => ['hero', …], 'hero' => [...], …]
  *     $cms->global('site');
+ *
+ * Registered as a scoped singleton so a preview set by middleware applies to the whole request.
  */
 class Cms
 {
     private const string VERSION_KEY = 'cms.version';
+
+    /**
+     * Document whose draft is shown instead of its published content (signed preview links).
+     */
+    private ?string $previewing = null;
 
     public function __construct(
         private readonly CmsSchema $schema,
@@ -58,6 +65,27 @@ class Cms
     }
 
     /**
+     * Show this document's draft for the rest of the request (ADM-CMS-03), or
+     * stop previewing with null.
+     */
+    public function preview(?string $key): void
+    {
+        if ($key !== null) {
+            $this->schema->get($key);
+        }
+
+        $this->previewing = $key;
+    }
+
+    /**
+     * Key of the document being previewed, if any.
+     */
+    public function previewing(): ?string
+    {
+        return $this->previewing;
+    }
+
+    /**
      * @return array<string, mixed>
      */
     private function content(string $key, CmsDocumentKind $kind): array
@@ -69,6 +97,14 @@ class Cms
         }
 
         $locale = App::currentLocale();
+
+        if ($key === $this->previewing) {
+            return $this->resolver->resolve(
+                $document,
+                CmsDocument::query()->where('key', $key)->first()->draft ?? [],
+                $locale,
+            );
+        }
 
         /** @var array<string, mixed> */
         return Cache::rememberForever(

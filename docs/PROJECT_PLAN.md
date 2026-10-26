@@ -176,6 +176,7 @@ Admin → /admin/hours → Pending queue → [Approve] / [Adjust & approve] / [R
 | Tests           | **Pest** (feature and unit), Larastan, Pint, `tsc`, `vp check`                                                                                                              |
 | AI tooling      | Laravel Boost + Claude Code; agent guidelines committed to the repo                                                                                                         |
 | i18n            | Laravel lang files (EN/FR), shared to React through Inertia props                                                                                                           |
+| CMS editor      | **Tiptap** (rich text that reads and writes Markdown) and **dnd-kit** (drag to reorder) _(see [D18](#11-decisions))_                                                        |
 
 ### 5.1 Folder conventions
 
@@ -677,23 +678,23 @@ This was done directly by the technical lead so volunteers start from a working 
 
 #### `ADM-CMS`: Website content · route `/admin/content`
 
-| ID         | Task                                                                                                       | Kind    | Layer | Size |
-| ---------- | ---------------------------------------------------------------------------------------------------------- | ------- | ----- | ---- |
-| ADM-CMS    | **CMS (parent)**                                                                                           | page    | FS    | —    |
-| ADM-CMS-01 | Pages and globals list (status, draft changes)                                                             | section | FS    | S    |
-| ADM-CMS-02 | Document editor generated from the schema: EN/FR tabs, hide/reorder sections, CRUD/reorder/hide list items | section | FS    | L 🔒 |
-| ADM-CMS-03 | Draft preview, publish and discard                                                                         | feature | FS    | M    |
-| ADM-CMS-04 | Image and video fields with the media library (≤5MB images; embed or mp4 ≤20MB)                            | section | FS    | M    |
-| ADM-CMS-05 | Site settings global in the editor                                                                         | section | FS    | S    |
-| ADM-CMS-06 | Announcement banner global with live preview                                                               | section | FS    | S ⭐ |
+| ID         | Task                                                                                                                                                       | Kind    | Layer | Size |
+| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- | ----- | ---- |
+| ADM-CMS    | **CMS (parent)**                                                                                                                                           | page    | FS    | —    |
+| ADM-CMS-01 | Pages and globals list (status, draft changes)                                                                                                             | section | FS    | S    |
+| ADM-CMS-02 | Path-based document editor generated from the schema (`/admin/content/{document}/{path}`): EN/FR tabs, hide/reorder sections, CRUD/reorder/hide list items | section | FS    | L 🔒 |
+| ADM-CMS-03 | Draft preview, publish and discard                                                                                                                         | feature | FS    | M    |
+| ADM-CMS-04 | Image and video fields with the media library (≤5MB images; embed or mp4 ≤20MB)                                                                            | section | FS    | M    |
+| ADM-CMS-05 | Site settings global in the editor                                                                                                                         | section | FS    | S    |
+| ADM-CMS-06 | Announcement banner global with live preview                                                                                                               | section | FS    | S ⭐ |
 
 #### `ADM-LIB`: Media, skills, messages
 
-| ID           | Task                                                           | Kind | Layer | Size |
-| ------------ | -------------------------------------------------------------- | ---- | ----- | ---- |
-| ADM-MEDIA-01 | Media library: grid, upload, alt text EN/FR, delete if unused  | page | FS    | M    |
-| ADM-SKILL-01 | Skill dictionary: categories and skills CRUD, merge duplicates | page | FS    | M    |
-| ADM-MSG-01   | Contact inbox: list, read / archive, reply by email            | page | FS    | S    |
+| ID           | Task                                                                                                   | Kind | Layer | Size |
+| ------------ | ------------------------------------------------------------------------------------------------------ | ---- | ----- | ---- |
+| ADM-MEDIA-01 | Media library as the **Media tab of `/admin/content`**: grid, upload, alt text EN/FR, delete if unused | page | FS    | M    |
+| ADM-SKILL-01 | Skill dictionary: categories and skills CRUD, merge duplicates                                         | page | FS    | M    |
+| ADM-MSG-01   | Contact inbox: list, read / archive, reply by email                                                    | page | FS    | S    |
 
 #### `ADM-SET`: Settings · route `/admin/settings`
 
@@ -773,3 +774,4 @@ Decided by the technical lead on 2026-10-19. Change one only by opening a `kind:
 | D15 | Availability and commitment                                               | ✅ Availability is a number of hours per week (1–40); commitment duration is Short-term / Long-term / Not sure.                                                                                                                                                                                                                                                                                              |
 | D16 | Phone and address                                                         | ✅ Required at registration, visible to organizers only, never in roster or public data; covered by the privacy statement.                                                                                                                                                                                                                                                                                   |
 | D17 | Legal documents                                                           | ✅ Members accept five documents (IP, Code of Conduct, Privacy, NDA, Membership Terms), recorded per version. CTM's existing versions are collected and moved into the CMS (`DSN-08`).                                                                                                                                                                                                                       |
+| D18 | CMS editor libraries                                                      | ✅ Approved 2026-10-26: **Tiptap** (`@tiptap/react`, `@tiptap/starter-kit`, `@tiptap/markdown`, `@tiptap/pm`, pinned) for Markdown fields, edited as rich text and stored as Markdown; **dnd-kit** (`@dnd-kit/core`, `sortable`, `modifiers`, `utilities`) for drag-to-reorder of sections and list items, with keyboard support.                                                                            |

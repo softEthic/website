@@ -5,13 +5,14 @@ namespace App\Cms;
 use App\Cms\Schema\Document;
 use App\Cms\Schema\Field;
 use App\Enums\CmsFieldType;
+use App\Rules\MediaUrl;
 use App\Rules\TranslatedText;
 use Illuminate\Validation\Rule;
 
 /**
  * Builds Laravel validation rules for a document's stored content from its
- * schema, e.g. `features.items.*.title`. Used to validate default content
- * and, later, what admins save in the CMS editor.
+ * schema, e.g. `features.items.*.title`. Used to validate default content,
+ * what admins save in the CMS editor, and drafts before they are published.
  */
 class SchemaRules
 {
@@ -24,21 +25,47 @@ class SchemaRules
     private const int URL_MAX = 2048;
 
     /**
+     * Rules for a whole document.
+     *
      * @return array<string, list<mixed>>
      */
     public function for(Document $document): array
     {
-        $rules = [];
+        return [...$this->forSections($document), ...$this->forFields($document->fields)];
+    }
 
-        if ($document->hasSections()) {
-            $sectionKeys = array_map(fn (Field $section): string => $section->name, $document->sections());
-
-            $rules['_sections'] = ['nullable', 'array'];
-            $rules['_sections.*.key'] = ['required', 'string', 'distinct', Rule::in($sectionKeys)];
-            $rules['_sections.*.hidden'] = ['boolean'];
+    /**
+     * Rules for the stored order and visibility of a page's sections (`_sections`).
+     *
+     * @return array<string, list<mixed>>
+     */
+    public function forSections(Document $document): array
+    {
+        if (! $document->hasSections()) {
+            return [];
         }
 
-        foreach ($document->fields as $field) {
+        $sectionKeys = array_map(fn (Field $section): string => $section->name, $document->sections());
+
+        return [
+            '_sections' => ['nullable', 'array'],
+            '_sections.*.key' => ['required', 'string', 'distinct', Rule::in($sectionKeys)],
+            '_sections.*.hidden' => ['boolean'],
+        ];
+    }
+
+    /**
+     * Rules for some fields, keyed relative to the object that holds them
+     * (used by the editor to validate one part of a document).
+     *
+     * @param  list<Field>  $fields
+     * @return array<string, list<mixed>>
+     */
+    public function forFields(array $fields): array
+    {
+        $rules = [];
+
+        foreach ($fields as $field) {
             $this->addRules($field, $field->name, $rules);
         }
 
@@ -92,14 +119,14 @@ class SchemaRules
 
             case CmsFieldType::Image:
                 $rules[$path] = [$presence, 'array'];
-                $rules["{$path}.src"] = [$field->required ? 'required' : 'nullable', 'string', 'max:'.self::URL_MAX];
+                $rules["{$path}.src"] = [$field->required ? 'required' : 'nullable', 'string', new MediaUrl, 'max:'.self::URL_MAX];
                 $rules["{$path}.alt"] = ['nullable', new TranslatedText(self::DEFAULT_TEXT_MAX, requiresFallbackLocale: false)];
                 break;
 
             case CmsFieldType::Video:
                 $rules[$path] = [$presence, 'array'];
-                $rules["{$path}.src"] = [$field->required ? 'required' : 'nullable', 'string', 'max:'.self::URL_MAX];
-                $rules["{$path}.poster"] = ['nullable', 'string', 'max:'.self::URL_MAX];
+                $rules["{$path}.src"] = [$field->required ? 'required' : 'nullable', 'string', new MediaUrl, 'max:'.self::URL_MAX];
+                $rules["{$path}.poster"] = ['nullable', 'string', new MediaUrl, 'max:'.self::URL_MAX];
                 break;
 
             case CmsFieldType::Group:

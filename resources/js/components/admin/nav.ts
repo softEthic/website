@@ -84,13 +84,13 @@ export const adminNav: NavGroup[] = [
         items: [
             {
                 titleKey: 'nav.admin.content',
-                href: admin.content.url(),
+                href: admin.content.index.url(),
                 icon: IconFileText,
                 task: 'ADM-CMS',
             },
             {
                 titleKey: 'nav.admin.media',
-                href: admin.media.url(),
+                href: admin.media.index.url(),
                 icon: IconPhoto,
                 task: 'ADM-MEDIA-01',
             },

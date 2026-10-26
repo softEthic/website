@@ -2,6 +2,8 @@
 
 return [
     'app_name' => 'Civic Tech Moncton',
+    'cms_preview' => 'Preview: you are seeing unpublished changes.',
+
     'tagline' => 'Empowering Moncton through volunteering',
 
     'language' => [

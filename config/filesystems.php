@@ -17,6 +17,19 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Media Library Disk
+    |--------------------------------------------------------------------------
+    |
+    | Where admin uploads (CMS images and videos) are stored. They must be
+    | publicly readable: `public` locally (run `php artisan storage:link`),
+    | an S3-compatible disk in production.
+    |
+    */
+
+    'media_disk' => env('MEDIA_DISK', 'public'),
+
+    /*
+    |--------------------------------------------------------------------------
     | Filesystem Disks
     |--------------------------------------------------------------------------
     |

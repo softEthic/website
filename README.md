@@ -35,8 +35,8 @@ Laravel 13 (PHP 8.5) · Inertia v3 · React 19 + TypeScript · Tailwind CSS v4 �
 ```bash
 git clone git@github.com:Civic-Tech-Moncton/website.git
 cd website
-composer setup          # installs PHP + JS deps, creates .env, migrates, builds assets
-php artisan db:seed     # demo accounts (see below)
+composer setup          # installs PHP + JS deps, creates .env, migrates, links storage, builds assets
+php artisan db:seed     # demo accounts and website content (see below)
 composer dev            # app server, queue worker, logs and Vite together
 ```
 
@@ -55,6 +55,17 @@ Real login isn't built yet (`AUTH-LOGIN`). Until then, when `APP_ENV=local` you 
 
 - <http://localhost:8000/dev/login/member>: member portal
 - <http://localhost:8000/dev/login/admin>: admin console
+
+### Uploads
+
+Admins upload images (JPG, PNG, WebP up to 5 MB) and videos (MP4 up to 20 MB) to the media library. Locally they're stored on the `public` disk (`storage/app/public`, served through the `public/storage` link that `composer setup` creates with `php artisan storage:link`); set `MEDIA_DISK` to an S3-compatible disk in production.
+
+PHP's own limits must allow these sizes. If uploads fail, raise them in your `php.ini` (`php --ini` shows where it is; Herd has them in its PHP settings):
+
+```ini
+upload_max_filesize = 25M
+post_max_size = 30M
+```
 
 ### Using another database
 

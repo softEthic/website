@@ -15,10 +15,11 @@ app/
   Actions/                     single-purpose business actions (CheckInMember, ApproveHourLog…)
   Casts/                       custom Eloquent casts (AsTranslation for EN/FR columns)
   Cms/                         CMS schema, content resolver and generator
+    Editor/                    admin editor: URL paths, screens, draft changes
     Pages/  Globals/  Types/   one class per CMS page, global and reusable type
   Models/  Policies/
   Rules/                       validation rule objects (TranslatedText)
-  Support/                     small helpers (Translations, Translation)
+  Support/                     small helpers (Translations, Translation, UploadRules for every file upload, Audit)
 lang/
   en/  fr/                     common.php, nav.php, pages.php, … (same keys in both)
 resources/
@@ -131,6 +132,7 @@ Editorial content (page copy, site settings, announcement) comes from the CMS. E
 | `config/cms.php`                               | Registers the documents                             |
 | `database/cms/{key}.json`                      | Default EN/FR content, seeded as published          |
 | `resources/js/types/cms.generated.ts`          | Generated types for page props (don't edit by hand) |
+| `lang/{en,fr}/cms.php`                         | Editor labels for documents, fields and options     |
 
 1. **Define or change the schema**:
 
@@ -158,6 +160,8 @@ Editorial content (page copy, site settings, announcement) comes from the CMS. E
     ```
 
     Field types: `text`, `textarea`, `translatedText`, `translatedTextarea`, `markdown` (rendered to safe HTML), `number`, `boolean`, `select`, `url`, `email`, `image`, `video`, `group`, `type`, `list`, `section` (top level only). Use `Document::global('site', [...])` for globals.
+
+    Give a page its route (`Document::page('about', [...], route: 'about')`) so admins can preview drafts on it. Add a label for every new document key, field name and select option to `lang/en/cms.php` and `lang/fr/cms.php`; a test fails if one is missing. The admin editor needs nothing else: it builds its screens from the schema.
 
 2. **Add default content** to `database/cms/{key}.json`. Translated fields hold both languages, sections and list items carry their order and visibility:
 

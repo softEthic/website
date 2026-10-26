@@ -20,6 +20,6 @@ abstract class LegalPage implements DefinesDocument
             Field::translatedText('title')->required(),
             Field::text('version')->required()->max(20),
             Field::markdown('body'),
-        ]);
+        ], route: 'legal.'.static::key());
     }
 }

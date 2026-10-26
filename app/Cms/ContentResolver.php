@@ -40,41 +40,17 @@ class ContentResolver
     }
 
     /**
-     * Section keys in the editor's order, without hidden ones. Sections the
-     * stored order doesn't mention yet (e.g. newly added) follow in schema order.
+     * Section keys in the editor's order, without hidden ones.
      *
      * @param  array<string, mixed>  $data
      * @return list<string>
      */
     private function visibleSections(Document $document, array $data): array
     {
-        $known = array_map(fn (Field $section): string => $section->name, $document->sections());
-        $stored = is_array($data['_sections'] ?? null) ? $data['_sections'] : [];
-
-        $ordered = [];
-        $hidden = [];
-
-        foreach ($stored as $entry) {
-            $key = is_array($entry) ? ($entry['key'] ?? null) : null;
-
-            if (! is_string($key) || ! in_array($key, $known, true) || in_array($key, $ordered, true) || in_array($key, $hidden, true)) {
-                continue;
-            }
-
-            if (($entry['hidden'] ?? false) === true) {
-                $hidden[] = $key;
-            } else {
-                $ordered[] = $key;
-            }
-        }
-
-        foreach ($known as $key) {
-            if (! in_array($key, $ordered, true) && ! in_array($key, $hidden, true)) {
-                $ordered[] = $key;
-            }
-        }
-
-        return $ordered;
+        return array_values(array_map(
+            fn (array $section): string => $section['key'],
+            array_filter(SectionOrder::for($document, $data), fn (array $section): bool => ! $section['hidden']),
+        ));
     }
 
     private function resolveField(Field $field, mixed $value, string $locale): mixed

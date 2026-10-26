@@ -3,6 +3,8 @@
 namespace App\Models;
 
 use App\Cms\Cms;
+use App\Cms\CmsSchema;
+use App\Cms\Schema\Document;
 use App\Enums\CmsDocumentKind;
 use Database\Factories\CmsDocumentFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -44,6 +46,22 @@ class CmsDocument extends Model
             'published' => 'array',
             'published_at' => 'datetime',
         ];
+    }
+
+    /**
+     * Editor URLs use the document key, e.g. `/admin/content/home`.
+     */
+    public function getRouteKeyName(): string
+    {
+        return 'key';
+    }
+
+    /**
+     * The document's schema from config/cms.php.
+     */
+    public function schema(): Document
+    {
+        return app(CmsSchema::class)->get($this->key);
     }
 
     /**

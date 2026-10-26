@@ -12,19 +12,22 @@ final class Document
 {
     /**
      * @param  list<Field>  $fields  Sections and/or plain fields, in their default order.
+     * @param  string|null  $route  Name of the route that shows the page (used to preview drafts).
      */
     private function __construct(
         public readonly string $key,
         public readonly CmsDocumentKind $kind,
         public readonly array $fields,
+        public readonly ?string $route = null,
     ) {}
 
     /**
      * @param  list<Field>  $fields
+     * @param  string|null  $route  Name of the route that shows the page, e.g. `about`.
      */
-    public static function page(string $key, array $fields): self
+    public static function page(string $key, array $fields, ?string $route = null): self
     {
-        return new self($key, CmsDocumentKind::Page, $fields);
+        return new self($key, CmsDocumentKind::Page, $fields, $route);
     }
 
     /**

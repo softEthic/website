@@ -1,9 +1,13 @@
 <?php
 
+use App\Http\Controllers\Admin\ContentController;
+use App\Http\Controllers\Admin\ContentPublishController;
+use App\Http\Controllers\Admin\MediaLibraryController;
 use App\Http\Controllers\Auth\LogoutController;
 use App\Http\Controllers\Landing\PageController;
 use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\Member\PlaybookController;
+use Illuminate\Foundation\Http\Middleware\HandlePrecognitiveRequests;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -80,8 +84,33 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::inertia('/hours', 'admin/hours')->name('hours');                    // ADM-HRS
     Route::inertia('/events', 'admin/events')->name('events');                 // ADM-EVT
     Route::inertia('/projects', 'admin/projects')->name('projects');           // ADM-PROJ
-    Route::inertia('/content', 'admin/content')->name('content');              // ADM-CMS
-    Route::inertia('/media', 'admin/media')->name('media');                    // ADM-MEDIA-01
+
+    /*
+    | Website content (ADM-CMS). `{path}` walks down the document's schema, e.g.
+    | /admin/content/home/howWeOperate/blocks/chapter (see App\Cms\Editor\CmsPath).
+    | Document actions start with `_`, which field names never do.
+    */
+    Route::prefix('content')->name('content.')->group(function () {
+        Route::get('/', [ContentController::class, 'index'])->name('index');                       // ADM-CMS-01
+        Route::put('/{cmsDocument}/_sections', [ContentController::class, 'sections'])->name('sections'); // ADM-CMS-02
+        Route::get('/{cmsDocument}/_preview', [ContentPublishController::class, 'preview'])->name('preview'); // ADM-CMS-03
+        Route::post('/{cmsDocument}/_publish', [ContentPublishController::class, 'publish'])->name('publish'); // ADM-CMS-03
+        Route::post('/{cmsDocument}/_discard', [ContentPublishController::class, 'discard'])->name('discard'); // ADM-CMS-03
+        Route::get('/{cmsDocument}/{path?}', [ContentController::class, 'show'])->where('path', '[^_].*')->name('show'); // ADM-CMS-02
+        Route::put('/{cmsDocument}/{path?}', [ContentController::class, 'update'])->where('path', '[^_].*')
+            ->middleware(HandlePrecognitiveRequests::class)->name('update');                       // ADM-CMS-02
+        Route::post('/{cmsDocument}/{path}', [ContentController::class, 'store'])->where('path', '[^_].*')->name('items.store'); // ADM-CMS-02
+        Route::delete('/{cmsDocument}/{path}', [ContentController::class, 'destroy'])->where('path', '[^_].*')->name('items.destroy'); // ADM-CMS-02
+    });
+
+    Route::prefix('media')->name('media.')->group(function () {
+        Route::redirect('/', '/admin/content?section=media')->name('index');                          // ADM-MEDIA-01 lives in /admin/content
+        Route::get('/library', [MediaLibraryController::class, 'index'])->name('library');           // ADM-CMS-04
+        Route::post('/', [MediaLibraryController::class, 'store'])->name('store');                   // ADM-CMS-04
+        Route::post('/embeds', [MediaLibraryController::class, 'embed'])->name('embeds.store');      // ADM-CMS-04
+        Route::patch('/{media}', [MediaLibraryController::class, 'update'])->name('update');         // ADM-MEDIA-01
+        Route::delete('/{media}', [MediaLibraryController::class, 'destroy'])->name('destroy');      // ADM-MEDIA-01
+    });
     Route::inertia('/skills', 'admin/skills')->name('skills');                 // ADM-SKILL-01
     Route::inertia('/messages', 'admin/messages')->name('messages');           // ADM-MSG-01
     Route::inertia('/settings', 'admin/settings')->name('settings');           // ADM-SET

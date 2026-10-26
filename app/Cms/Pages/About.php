@@ -42,6 +42,6 @@ class About implements DefinesDocument
                 ])->max(24),
             ]),
             Field::type('seo', Seo::class),
-        ]);
+        ], route: 'about');
     }
 }

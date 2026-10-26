@@ -9,7 +9,7 @@ class Translations
      *
      * @var list<string>
      */
-    public const array FRONTEND_GROUPS = ['common', 'nav', 'pages'];
+    public const array FRONTEND_GROUPS = ['common', 'nav', 'pages', 'admin'];
 
     /**
      * Get the frontend translations for a locale, falling back to the

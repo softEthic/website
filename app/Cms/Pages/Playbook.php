@@ -23,6 +23,6 @@ class Playbook implements DefinesDocument
                 Field::translatedText('heading')->required(),
                 Field::list('links', Link::class)->max(12),
             ]),
-        ]);
+        ], route: 'member.playbook');
     }
 }
