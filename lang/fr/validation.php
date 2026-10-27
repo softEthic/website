@@ -162,6 +162,12 @@ return [
     'starts_with' => 'Le champ :attribute doit commencer par l’une des valeurs suivantes : :values.',
     'string' => 'Le champ :attribute doit être une chaîne de caractères.',
     'timezone' => 'Le champ :attribute doit être un fuseau horaire valide.',
+    'skills' => [
+        'not_in_dictionary' => 'Choisissez une compétence dans la liste.',
+        'already_added' => 'Cette compétence est déjà dans votre profil.',
+        'max' => 'Vous pouvez indiquer jusqu’à :max compétences. Retirez-en une pour en ajouter une autre.',
+    ],
+
     'media_url' => 'Le champ :attribute doit être un lien commençant par https:// (ou un chemin de ce site commençant par /).',
     'video_embed_url' => 'Le champ :attribute doit être un lien vers une vidéo YouTube ou Vimeo.',
 

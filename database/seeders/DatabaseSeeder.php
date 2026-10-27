@@ -33,6 +33,6 @@ class DatabaseSeeder extends Seeder
         User::factory(8)->create();
         User::factory(2)->pending()->create();
 
-        $this->call(CmsSeeder::class);
+        $this->call([CmsSeeder::class, SkillSeeder::class]);
     }
 }

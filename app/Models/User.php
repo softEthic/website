@@ -14,6 +14,8 @@ use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Carbon;
@@ -145,5 +147,46 @@ class User extends Authenticatable implements HasLocalePreference, MustVerifyEma
     public function verifier(): BelongsTo
     {
         return $this->belongsTo(User::class, 'verified_by');
+    }
+
+    /**
+     * Answers to the Join Us form (admin-only).
+     *
+     * @return HasOne<VolunteerApplication, $this>
+     */
+    public function volunteerApplication(): HasOne
+    {
+        return $this->hasOne(VolunteerApplication::class);
+    }
+
+    /**
+     * Every version of every agreement the member accepted.
+     *
+     * @return HasMany<AgreementAcceptance, $this>
+     */
+    public function agreementAcceptances(): HasMany
+    {
+        return $this->hasMany(AgreementAcceptance::class);
+    }
+
+    /**
+     * All of the member's skills, including hidden ones (only for the member and admins).
+     *
+     * @return HasMany<UserSkill, $this>
+     */
+    public function skills(): HasMany
+    {
+        return $this->hasMany(UserSkill::class);
+    }
+
+    /**
+     * Skills the member chose to show. Use this for every roster or profile
+     * payload, so hidden skills never leave the server (DATA-SKILL-02).
+     *
+     * @return HasMany<UserSkill, $this>
+     */
+    public function publicSkills(): HasMany
+    {
+        return $this->skills()->where('is_public', true);
     }
 }

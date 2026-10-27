@@ -227,6 +227,9 @@ Every member is a `User` (DATA-USER-01). The model protects private data and sta
 - **Who's allowed in:** `$user->isActive()` and `User::query()->active()` (active = verified and not suspended).
 - **Language:** `$user->preferredLocale()` picks the member's language for emails and notifications, so don't pass a locale by hand.
 - **Tests:** use the factory states `pending()`, `active()` (the default), `suspended()`, `rejected()` and `admin()`, not raw status values.
+- **Join Us answers** (`$user->volunteerApplication`) are admin-only, like phone and address. Never load them for roster, profile or public pages.
+- **Agreements:** record what a member accepts in `agreementAcceptances` with `Agreement::X->currentVersion()`, which reads the published CMS legal page. A new version adds a row, so the history stays.
+- **Skills:** add them with `App\Actions\AddUserSkill` (max 12, active dictionary skills only, no duplicates) and hide or show them with `ToggleSkillVisibility`. Any payload another member or a visitor sees must use `$user->publicSkills`, never `skills`.
 
 ### Validate a form live (Auth, Member, Admin)
 
