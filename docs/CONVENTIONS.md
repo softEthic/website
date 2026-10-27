@@ -228,6 +228,40 @@ Every member is a `User` (DATA-USER-01). The model protects private data and sta
 - **Language:** `$user->preferredLocale()` picks the member's language for emails and notifications, so don't pass a locale by hand.
 - **Tests:** use the factory states `pending()`, `active()` (the default), `suspended()`, `rejected()` and `admin()`, not raw status values.
 
+### Validate a form live (Auth, Member, Admin)
+
+Every app form gives the same feedback (AUTH-UI-02). The reference example is `resources/js/pages/auth/login.tsx`.
+
+1. **Server:** put the rules in a Form Request, and add the `HandlePrecognitiveRequests` middleware to the route ([docs](https://laravel.com/docs/13.x/precognition)). Fortify's routes already have it (`config/fortify.php`). Precognition runs the real rules without running the controller.
+2. **Client:** create the form with the Wayfinder route, which enables Precognition, and validate each field on blur:
+
+    ```tsx
+    const form = useForm(login.store(), { email: '', password: '' });
+
+    <Field data-invalid={form.invalid('email')}>
+        <FieldLabel htmlFor="email">{t('pages.login.email')}</FieldLabel>
+        <Input
+            id="email"
+            value={form.data.email}
+            aria-invalid={form.invalid('email')}
+            onChange={(event) => form.setData('email', event.target.value)}
+            onBlur={() => form.validate('email')}
+        />
+        <FieldError>{form.errors.email}</FieldError>
+    </Field>;
+    ```
+
+3. **Submit:** use `form.submit({ onError: () => focusFirstInvalid(formRef.current) })` so focus lands on the first problem (`components/auth/focus-first-invalid.ts`).
+4. Use shadcn `FieldGroup` / `Field` / `FieldError` only: `data-invalid` on `Field`, `aria-invalid` on the control, and `form.valid('field')` if you want a success hint.
+
+When a route's validation isn't in a Form Request (e.g. Fortify's reset password), skip `validate()` and show the errors that come back on submit.
+
+### Ask for a password
+
+- **One rule for the whole app:** `Password::defaults()` in `AppServiceProvider` (decision D2: 8+ characters with upper and lower case letters and a number, plus a breach check in production that's skipped during live validation). Validate with `Password::defaults()` and never repeat the rules.
+- **Sign in:** `components/auth/password-input.tsx` (show/hide).
+- **New passwords** (register, reset, settings): `components/auth/new-password-fields.tsx`, with a live checklist, a strength meter and confirmation match. Pass `Password::defaults()->toPasswordRulesString()` from the server as `passwordRules` for password managers.
+
 ## 4. Backend rules
 
 - **Follow the official docs for our versions:** [Laravel 13](https://laravel.com/docs/13.x), [Inertia v3](https://inertiajs.com/docs/v3), [Fortify](https://laravel.com/docs/13.x/fortify), [Pest](https://pestphp.com/docs). Use the documented API rather than a custom workaround, and link the docs page in your PR when you use something new. AI assistants get the same docs through Laravel Boost's `search-docs` tool.

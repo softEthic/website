@@ -10,6 +10,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rules\Password;
 use Inertia\Inertia;
 use Laravel\Fortify\Actions\AttemptToAuthenticate;
 use Laravel\Fortify\Actions\CanonicalizeUsername;
@@ -55,6 +56,7 @@ class FortifyServiceProvider extends ServiceProvider
         Fortify::resetPasswordView(fn (Request $request) => Inertia::render('auth/reset-password', [
             'token' => $request->route('token'),
             'email' => $request->query('email'),
+            'passwordRules' => Password::defaults()->toPasswordRulesString(),
         ]));
         Fortify::verifyEmailView(fn () => Inertia::render('auth/verify-email'));
         Fortify::confirmPasswordView(fn () => Inertia::render('auth/confirm-password'));

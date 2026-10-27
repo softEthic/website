@@ -8,6 +8,30 @@ it('shows the login page to guests', function () {
     $this->get('/login')->assertOk()->assertInertia(fn (Assert $page) => $page->component('auth/login'));
 });
 
+it('validates fields live without signing in (Precognition)', function () {
+    $user = User::factory()->create();
+
+    $this->withPrecognition()
+        ->postJson('/login', ['email' => '', 'password' => ''])
+        ->assertUnprocessable()
+        ->assertJsonValidationErrors(['email', 'password']);
+
+    $this->withPrecognition()
+        ->postJson('/login', ['email' => $user->email, 'password' => 'password'])
+        ->assertSuccessfulPrecognition();
+
+    $this->assertGuest();
+});
+
+it('returns to the page the member was trying to open', function () {
+    $user = User::factory()->create();
+
+    $this->get('/member/playbook')->assertRedirect('/login');
+
+    $this->post('/login', ['email' => $user->email, 'password' => 'password'])
+        ->assertRedirect('/member/playbook');
+});
+
 it('signs active members in and sends them to the member portal', function () {
     $user = User::factory()->create();
 

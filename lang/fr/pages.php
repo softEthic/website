@@ -1,6 +1,42 @@
 <?php
 
 return [
+    'login' => [
+        'description' => 'Bon retour. Connectez-vous avec le courriel utilisé à l’inscription.',
+        'email' => 'Courriel',
+        'password' => 'Mot de passe',
+        'remember' => 'Se souvenir de cet appareil',
+        'new_here' => 'Nouveau dans la communauté?',
+    ],
+
+    'reset_password' => [
+        'description' => 'Choisissez un nouveau mot de passe pour votre compte.',
+        'submit' => 'Enregistrer le nouveau mot de passe',
+    ],
+
+    'password' => [
+        'new' => 'Mot de passe',
+        'confirm' => 'Confirmez le mot de passe',
+        'show' => 'Afficher le mot de passe',
+        'hide' => 'Masquer le mot de passe',
+        'strength' => 'Force du mot de passe',
+        'strengths' => [
+            'weak' => 'Faible',
+            'fair' => 'Moyen',
+            'strong' => 'Fort',
+        ],
+        'checks' => [
+            'length' => 'Au moins 8 caractères',
+            'uppercase' => 'Une lettre majuscule',
+            'lowercase' => 'Une lettre minuscule',
+            'number' => 'Un chiffre',
+        ],
+        'met' => '(fait)',
+        'not_met' => '(manquant)',
+        'matches' => 'Les mots de passe correspondent.',
+        'mismatch' => 'Les mots de passe ne correspondent pas encore.',
+    ],
+
     'auth' => [
         'register' => 'Rejoindre Civic Tech Moncton',
         'login' => 'Se connecter',

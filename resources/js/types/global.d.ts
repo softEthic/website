@@ -19,6 +19,8 @@ declare module '@inertiajs/core' {
             cms: { site: SiteContent; announcement: AnnouncementContent };
             cmsPreview: boolean;
             adminCounts: AdminCounts | null;
+            /** Fortify's result message, e.g. after requesting a reset link. */
+            status: string | null;
             sidebarOpen: boolean;
             [key: string]: unknown;
         };

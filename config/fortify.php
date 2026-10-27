@@ -1,5 +1,6 @@
 <?php
 
+use Illuminate\Foundation\Http\Middleware\HandlePrecognitiveRequests;
 use Laravel\Fortify\Features;
 
 return [
@@ -101,7 +102,8 @@ return [
     |
     */
 
-    'middleware' => ['web'],
+    // Precognition lets auth forms validate fields live against the real rules (AUTH-UI-02).
+    'middleware' => ['web', HandlePrecognitiveRequests::class],
 
     /*
     |--------------------------------------------------------------------------

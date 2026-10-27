@@ -1,6 +1,42 @@
 <?php
 
 return [
+    'login' => [
+        'description' => 'Welcome back. Sign in with the email you registered with.',
+        'email' => 'Email',
+        'password' => 'Password',
+        'remember' => 'Remember this device',
+        'new_here' => 'New to the community?',
+    ],
+
+    'reset_password' => [
+        'description' => 'Choose a new password for your account.',
+        'submit' => 'Save the new password',
+    ],
+
+    'password' => [
+        'new' => 'Password',
+        'confirm' => 'Confirm the password',
+        'show' => 'Show password',
+        'hide' => 'Hide password',
+        'strength' => 'Password strength',
+        'strengths' => [
+            'weak' => 'Weak',
+            'fair' => 'Fair',
+            'strong' => 'Strong',
+        ],
+        'checks' => [
+            'length' => 'At least 8 characters',
+            'uppercase' => 'An uppercase letter',
+            'lowercase' => 'A lowercase letter',
+            'number' => 'A number',
+        ],
+        'met' => '(done)',
+        'not_met' => '(missing)',
+        'matches' => 'The passwords match.',
+        'mismatch' => 'The passwords don’t match yet.',
+    ],
+
     'auth' => [
         'register' => 'Join Civic Tech Moncton',
         'login' => 'Sign in',

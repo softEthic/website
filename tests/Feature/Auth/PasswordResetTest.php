@@ -4,6 +4,7 @@ use App\Models\User;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Facades\Password;
 use Inertia\Testing\AssertableInertia as Assert;
 
 beforeEach(fn () => Notification::fake());
@@ -40,7 +41,8 @@ it('opens the reset page with the token and email', function () {
         ->assertInertia(fn (Assert $page) => $page
             ->component('auth/reset-password')
             ->where('token', 'a-token')
-            ->where('email', 'member@example.org'));
+            ->where('email', 'member@example.org')
+            ->where('passwordRules', 'minlength: 8; required: lower; required: upper; required: digit;'));
 });
 
 it('resets the password with a valid token', function () {
@@ -59,6 +61,17 @@ it('resets the password with a valid token', function () {
     });
 
     expect(Hash::check('New-password-2026', $user->fresh()->password))->toBeTrue();
+});
+
+it('refuses a new password that breaks the rules', function () {
+    $user = User::factory()->create();
+
+    $this->post('/reset-password', [
+        'token' => Password::broker()->createToken($user),
+        'email' => $user->email,
+        'password' => 'weakpass',
+        'password_confirmation' => 'weakpass',
+    ])->assertSessionHasErrors('password');
 });
 
 it('refuses an invalid token', function () {

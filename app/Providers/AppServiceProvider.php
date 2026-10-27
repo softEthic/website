@@ -57,14 +57,13 @@ class AppServiceProvider extends ServiceProvider
             app()->isProduction(),
         );
 
-        Password::defaults(fn (): ?Password => app()->isProduction()
-            ? Password::min(12)
-                ->mixedCase()
-                ->letters()
-                ->numbers()
-                ->symbols()
-                ->uncompromised()
-            : null,
-        );
+        Password::defaults(function (): Password {
+            // D2: 8+ characters with upper and lower case letters and a number.
+            $rule = Password::min(8)->mixedCase()->numbers();
+
+            // The breach check calls an external API: production only, and not
+            // on live (Precognition) validation, as the Precognition docs show.
+            return app()->isProduction() && ! request()->isPrecognitive() ? $rule->uncompromised() : $rule;
+        });
     }
 }
