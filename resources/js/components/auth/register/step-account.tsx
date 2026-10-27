@@ -78,7 +78,18 @@ export function AccountStep({ form, passwordRules }: RegisterStepProps) {
                 onConfirmationChange={(value) =>
                     form.setData('password_confirmation', value)
                 }
-                onPasswordBlur={() => form.validate('password')}
+                // The server checks "confirmed" with the password: wait until the
+                // confirmation is typed, then re-check whenever either changes.
+                onPasswordBlur={() => {
+                    if (form.data.password_confirmation !== '') {
+                        form.validate('password');
+                    }
+                }}
+                onConfirmationBlur={() =>
+                    form.validate({
+                        only: ['password', 'password_confirmation'],
+                    })
+                }
                 passwordError={form.errors.password}
                 confirmationError={form.errors.password_confirmation}
                 passwordRules={passwordRules}

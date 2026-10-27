@@ -44,6 +44,8 @@ type NewPasswordFieldsProps = {
     onConfirmationChange: (value: string) => void;
     /** Called on blur, e.g. to run Precognition: `form.validate('password')`. */
     onPasswordBlur?: () => void;
+    /** Called when the confirmation loses focus, e.g. to re-check the password with it. */
+    onConfirmationBlur?: () => void;
     passwordError?: string;
     confirmationError?: string;
     /** `Password::defaults()->toPasswordRulesString()`, for password managers. */
@@ -64,6 +66,7 @@ export function NewPasswordFields({
     onPasswordChange,
     onConfirmationChange,
     onPasswordBlur,
+    onConfirmationBlur,
     passwordError,
     confirmationError,
     passwordRules,
@@ -168,6 +171,7 @@ export function NewPasswordFields({
                     onChange={(event) =>
                         onConfirmationChange(event.target.value)
                     }
+                    onBlur={onConfirmationBlur}
                 />
                 {confirmation !== '' && (
                     <FieldDescription

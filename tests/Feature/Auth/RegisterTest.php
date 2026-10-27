@@ -119,6 +119,18 @@ it('validates one step live without creating anything', function () {
     expect(User::query()->count())->toBe(0);
 });
 
+it('accepts the password live once the confirmation matches', function () {
+    $this->withPrecognition()
+        ->withHeader('Precognition-Validate-Only', 'password')
+        ->postJson('/register', ['password' => 'Moncton2026', 'password_confirmation' => ''])
+        ->assertJsonValidationErrors(['password']);
+
+    $this->withPrecognition()
+        ->withHeader('Precognition-Validate-Only', 'password,password_confirmation')
+        ->postJson('/register', ['password' => 'Moncton2026', 'password_confirmation' => 'Moncton2026'])
+        ->assertSuccessfulPrecognition();
+});
+
 it('saves nothing when any part fails', function () {
     VolunteerApplication::creating(fn () => throw new RuntimeException('Database went away'));
 
