@@ -140,6 +140,31 @@ it('saves nothing when any part fails', function () {
     Notification::assertNothingSent();
 });
 
+it('does not count live field checks against the submission limit', function () {
+    foreach (range(1, 20) as $check) {
+        $this->withPrecognition()
+            ->withHeader('Precognition-Validate-Only', 'first_name')
+            ->postJson('/register', ['first_name' => 'Amélie'])
+            ->assertSuccessfulPrecognition();
+    }
+
+    $this->flushHeaders();
+    $this->post('/register', joinUsForm())->assertRedirect('/register/complete');
+    RateLimiter::clear('live-check|127.0.0.1');
+});
+
+it('still limits live field checks to 60 a minute per IP', function () {
+    foreach (range(1, 60) as $check) {
+        $this->withPrecognition()->withHeader('Precognition-Validate-Only', 'first_name')->postJson('/register', ['first_name' => 'A']);
+    }
+
+    $this->withPrecognition()
+        ->withHeader('Precognition-Validate-Only', 'first_name')
+        ->postJson('/register', ['first_name' => 'A'])
+        ->assertStatus(429);
+    RateLimiter::clear('live-check|127.0.0.1');
+});
+
 it('limits Join Us submissions to 10 a minute per IP', function () {
     foreach (range(1, 10) as $attempt) {
         $this->post('/register', ['first_name' => '']);

@@ -42,6 +42,7 @@ return [
         'back' => 'Retour',
         'continue' => 'Continuer',
         'submit' => 'Envoyer la demande',
+        'step_failed' => 'Une erreur est survenue pendant la vérification de cette étape. Réessayez dans un instant.',
         'have_account' => 'Déjà membre? Connectez-vous',
         'fields' => [
             'first_name' => 'Prénom',

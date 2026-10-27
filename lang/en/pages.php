@@ -42,6 +42,7 @@ return [
         'back' => 'Back',
         'continue' => 'Continue',
         'submit' => 'Submit request',
+        'step_failed' => 'Something went wrong while checking this step. Please try again in a moment.',
         'have_account' => 'Already a member? Sign in',
         'fields' => [
             'first_name' => 'First name',

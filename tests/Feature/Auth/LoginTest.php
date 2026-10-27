@@ -85,6 +85,20 @@ it('signs out members who are suspended while signed in', function () {
     $this->assertGuest();
 });
 
+it('does not count live field checks as sign-in attempts', function () {
+    $user = User::factory()->create();
+
+    foreach (range(1, 8) as $check) {
+        $this->withPrecognition()
+            ->withHeader('Precognition-Validate-Only', 'email')
+            ->postJson('/login', ['email' => $user->email]);
+    }
+
+    $this->flushHeaders();
+    $this->post('/login', ['email' => $user->email, 'password' => 'password'])->assertRedirect('/member');
+    RateLimiter::clear('live-check|127.0.0.1');
+});
+
 it('limits failed sign-in attempts to five a minute', function () {
     $user = User::factory()->create();
 

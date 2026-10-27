@@ -37,6 +37,14 @@ class FortifyServiceProvider extends ServiceProvider
     public const int REGISTRATIONS_PER_MINUTE = 10;
 
     /**
+     * Live field checks (Precognition) allowed per minute per IP on the login
+     * and Join Us forms. They never sign in or save anything, but each blur
+     * sends one, so they get their own, larger budget instead of using up
+     * the real attempts above.
+     */
+    public const int LIVE_CHECKS_PER_MINUTE = 60;
+
+    /**
      * Bootstrap any application services.
      */
     public function boot(): void
@@ -80,11 +88,22 @@ class FortifyServiceProvider extends ServiceProvider
     private function configureRateLimiting(): void
     {
         RateLimiter::for('login', function (Request $request) {
+            if ($request->isAttemptingPrecognition()) {
+                return $this->liveCheckLimit($request);
+            }
+
             $throttleKey = Str::transliterate(Str::lower((string) $request->input(Fortify::username())).'|'.$request->ip());
 
             return Limit::perMinute(self::LOGIN_ATTEMPTS_PER_MINUTE)->by($throttleKey);
         });
 
-        RateLimiter::for('registration', fn (Request $request) => Limit::perMinute(self::REGISTRATIONS_PER_MINUTE)->by((string) $request->ip()));
+        RateLimiter::for('registration', fn (Request $request) => $request->isAttemptingPrecognition()
+            ? $this->liveCheckLimit($request)
+            : Limit::perMinute(self::REGISTRATIONS_PER_MINUTE)->by((string) $request->ip()));
+    }
+
+    private function liveCheckLimit(Request $request): Limit
+    {
+        return Limit::perMinute(self::LIVE_CHECKS_PER_MINUTE)->by('live-check|'.$request->ip());
     }
 }

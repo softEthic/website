@@ -16,6 +16,7 @@ import {
     type RegisterStepProps,
     type SkillCategory,
 } from '@/components/auth/register/types';
+import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import {
     Card,
@@ -96,6 +97,8 @@ export default function Register({
      * would swallow the click.
      */
     const [checkingStep, setCheckingStep] = useState(false);
+    /** Set when a step check fails for another reason than invalid fields (rate limit, server, network). */
+    const [stepFailed, setStepFailed] = useState(false);
     const busy = checkingStep || form.processing;
 
     useEffect(() => {
@@ -142,12 +145,24 @@ export default function Register({
         }
 
         if (!isLast) {
+            let answered = false;
+
             setCheckingStep(true);
+            setStepFailed(false);
             form.validate({
                 only: steps[String(step)] as FormDataKeys<RegisterData>[],
-                onSuccess: () => goTo(step + 1),
-                onValidationError: () => focusFirstInvalid(formRef.current),
-                onFinish: () => setCheckingStep(false),
+                onSuccess: () => {
+                    answered = true;
+                    goTo(step + 1);
+                },
+                onValidationError: () => {
+                    answered = true;
+                    focusFirstInvalid(formRef.current);
+                },
+                onFinish: () => {
+                    setCheckingStep(false);
+                    setStepFailed(!answered);
+                },
             });
 
             return;
@@ -181,7 +196,14 @@ export default function Register({
                     />
                 </CardHeader>
                 <form ref={formRef} onSubmit={submit} noValidate>
-                    <CardContent>
+                    <CardContent className="flex flex-col gap-4">
+                        {stepFailed && (
+                            <Alert variant="destructive">
+                                <AlertDescription>
+                                    {t('pages.register.step_failed')}
+                                </AlertDescription>
+                            </Alert>
+                        )}
                         <StepComponent
                             form={form}
                             skillCategories={skillCategories}
