@@ -2,7 +2,7 @@ import type { FormDataKeys } from '@inertiajs/core';
 import { Head, Link, router, useForm, usePage } from '@inertiajs/react';
 import { IconArrowLeft } from '@tabler/icons-react';
 import type { ComponentType, FormEvent } from 'react';
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { focusFirstInvalid } from '@/components/auth/focus-first-invalid';
 import { AccountStep } from '@/components/auth/register/step-account';
 import { AgreementsStep } from '@/components/auth/register/step-agreements';
@@ -90,6 +90,19 @@ export default function Register({
     )
         .dontRemember('password', 'password_confirmation')
         .withPrecognition(registration.store());
+    /**
+     * Continue's own busy state. Not `form.validating`: blurring the last
+     * field on click starts a field check, and disabling the button then
+     * would swallow the click.
+     */
+    const [checkingStep, setCheckingStep] = useState(false);
+    const busy = checkingStep || form.processing;
+
+    useEffect(() => {
+        // Precognition debounces checks (1.5 s by default); keep Continue snappy.
+        form.setValidationTimeout(300);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []);
 
     function goTo(next: number) {
         router.push({
@@ -124,11 +137,17 @@ export default function Register({
     function submit(event: FormEvent) {
         event.preventDefault();
 
+        if (busy) {
+            return;
+        }
+
         if (!isLast) {
+            setCheckingStep(true);
             form.validate({
                 only: steps[String(step)] as FormDataKeys<RegisterData>[],
                 onSuccess: () => goTo(step + 1),
                 onValidationError: () => focusFirstInvalid(formRef.current),
+                onFinish: () => setCheckingStep(false),
             });
 
             return;
@@ -190,13 +209,8 @@ export default function Register({
                                 {t('pages.register.have_account')}
                             </Button>
                         )}
-                        <Button
-                            type="submit"
-                            disabled={form.processing || form.validating}
-                        >
-                            {(form.processing || form.validating) && (
-                                <Spinner data-icon="inline-start" />
-                            )}
+                        <Button type="submit" aria-disabled={busy}>
+                            {busy && <Spinner data-icon="inline-start" />}
                             {isLast
                                 ? t('pages.register.submit')
                                 : t('pages.register.continue')}
