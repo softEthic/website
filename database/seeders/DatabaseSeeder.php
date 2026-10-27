@@ -19,16 +19,19 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         User::factory()->admin()->create([
-            'name' => 'CTM Admin',
+            'first_name' => 'CTM',
+            'last_name' => 'Admin',
             'email' => 'admin@civictechmoncton.test',
         ]);
 
         User::factory()->create([
-            'name' => 'CTM Member',
+            'first_name' => 'CTM',
+            'last_name' => 'Member',
             'email' => 'member@civictechmoncton.test',
         ]);
 
-        User::factory(10)->create();
+        User::factory(8)->create();
+        User::factory(2)->pending()->create();
 
         $this->call(CmsSeeder::class);
     }

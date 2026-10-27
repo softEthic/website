@@ -216,6 +216,17 @@ Wayfinder files are generated while `composer dev` runs, or with `php artisan wa
 - Per-record rules (e.g. "only the project leader can edit") use a **Policy**.
 - Test both the allowed and forbidden cases.
 
+### Work with members (users)
+
+Every member is a `User` (DATA-USER-01). The model protects private data and statuses so a careless change can't leak or bypass them:
+
+- **Statuses move only on purpose.** `role`, `account_status`, `verification_status`, `verified_at/by`, `slack_invited_at` and `last_active_at` aren't mass assignable, so `update($request->validated())` can't change them. Set them with `forceFill()` inside the action that owns the rule (e.g. "verify a member"), record it with `Audit::record()`, and test it.
+- **Private fields stay private.** `phone`, `address` and `rejection_reason` are hidden from arrays and JSON. Only admin screens may show them, by calling `makeVisible()` explicitly. Never add them to shared props or member-facing pages.
+- **Name:** set `first_name` and `last_name`; `name` ("First Last") is filled automatically.
+- **Who's allowed in:** `$user->isActive()` and `User::query()->active()` (active = verified and not suspended).
+- **Language:** `$user->preferredLocale()` picks the member's language for emails and notifications, so don't pass a locale by hand.
+- **Tests:** use the factory states `pending()`, `active()` (the default), `suspended()`, `rejected()` and `admin()`, not raw status values.
+
 ## 4. Backend rules
 
 - **Follow the official docs for our versions:** [Laravel 13](https://laravel.com/docs/13.x), [Inertia v3](https://inertiajs.com/docs/v3), [Fortify](https://laravel.com/docs/13.x/fortify), [Pest](https://pestphp.com/docs). Use the documented API rather than a custom workaround, and link the docs page in your PR when you use something new. AI assistants get the same docs through Laravel Boost's `search-docs` tool.

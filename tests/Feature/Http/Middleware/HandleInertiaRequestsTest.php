@@ -2,6 +2,7 @@
 
 use App\Http\Middleware\SetLocale;
 use App\Models\CmsDocument;
+use App\Models\User;
 use Database\Seeders\CmsSeeder;
 use Inertia\Testing\AssertableInertia as Assert;
 
@@ -27,4 +28,13 @@ it('shares the new values after a global is published', function () {
         ->assertInertia(fn (Assert $page) => $page
             ->where('cms.announcement.enabled', true)
             ->where('cms.announcement.text', 'Hackathon this Saturday'));
+});
+
+it('shares only safe fields of the signed-in user', function () {
+    $user = User::factory()->create(['phone' => '506-555-0100', 'address' => '1 Main St, Moncton']);
+
+    $this->actingAs($user)
+        ->get('/member/playbook')
+        ->assertInertia(fn (Assert $page) => $page
+            ->where('auth.user', fn ($shared) => array_keys(collect($shared)->all()) === ['id', 'name', 'email', 'role']));
 });

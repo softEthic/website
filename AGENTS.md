@@ -20,6 +20,7 @@ Open-source volunteer project. Read `docs/PROJECT_PLAN.md` (what we build and th
 - Every user-facing string goes through `useTranslation().t('group.key')` and must exist in both `lang/en/*.php` and `lang/fr/*.php` (a test checks the keys match). New groups must be added to `App\Support\Translations::FRONTEND_GROUPS`.
 - Use Wayfinder route functions (`@/routes/...`) for URLs; never hard-code paths.
 - Business rules (limits, statuses, permissions) are enforced on the server with a Pest test. Client validation is UX only.
+- Member data (`User`): never mass-assign or expose statuses, role, phone, address or rejection reason; change statuses in a dedicated action with `forceFill()` + `Audit::record()` and a test (see `docs/CONVENTIONS.md` › Work with members).
 - Code must stay database-agnostic (SQLite, MySQL and PostgreSQL): Eloquent / query builder only.
 - Placeholder pages and sections reference their task ID (e.g. `LND-HOME-02`). When building one, replace the placeholder and keep the ID in the commit message: `feat(LND-HOME-02): …`.
 - Use pnpm (not npm or yarn).
