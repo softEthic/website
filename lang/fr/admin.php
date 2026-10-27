@@ -1,6 +1,20 @@
 <?php
 
 return [
+    'settings' => [
+        'site_title' => 'Paramètres du site',
+        'site_description' => 'Détails de la rencontre, contact et liens utilisés sur le site, les écrans d’inscription et les courriels.',
+        'meetup' => 'Rencontre hebdomadaire',
+        'location' => 'Lieu',
+        'contact_email' => 'Courriel de contact',
+        'slack_invite' => 'Lien d’invitation Slack',
+        'socials' => 'Réseaux sociaux',
+        'socials_count' => ':count liens',
+        'configured' => 'Défini',
+        'not_set' => 'Non défini',
+        'edit_site' => 'Modifier les paramètres du site',
+    ],
+
     'table' => [
         'search' => 'Rechercher…',
         'selected' => ':count sélectionné(s)',

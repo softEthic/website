@@ -91,6 +91,25 @@ return [
         'whyVolunteer' => 'Pourquoi faire du bénévolat',
     ],
 
+    'help' => [
+        'site' => [
+            'meetup' => [
+                'day' => 'Affiché sur la page À propos, les écrans d’inscription et d’attente, et dans le pied de chaque courriel.',
+                'startTime' => 'Format 24 heures, p. ex. 18:00. Affiché avec le jour partout où la rencontre apparaît.',
+                'endTime' => 'Facultatif, format 24 heures, p. ex. 20:30.',
+                'location' => 'Nom court du lieu, p. ex. « Venn Innovation ». Les nouveaux membres viennent y être vérifiés.',
+                'address' => 'Adresse affichée sous le lieu.',
+                'mapUrl' => 'Lien vers le lieu sur une carte (Google Maps, OpenStreetMap…).',
+            ],
+            'contactEmail' => 'Destination des liens « Contacter un organisateur », aussi affichée dans le pied des courriels.',
+            'slackInviteUrl' => 'Envoyé aux membres dans leur courriel de bienvenue après la vérification.',
+            'socials' => [
+                'platform' => 'L’icône à afficher dans le pied du site et des courriels.',
+                'url' => 'Lien complet vers la page de CTM, commençant par https://.',
+            ],
+        ],
+    ],
+
     'options' => [
         'monday' => 'Lundi',
         'tuesday' => 'Mardi',

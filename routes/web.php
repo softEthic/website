@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\ContentPublishController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\MediaLibraryController;
 use App\Http\Controllers\Admin\MemberController;
+use App\Http\Controllers\Admin\SettingsController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Landing\PageController;
 use App\Http\Controllers\LocaleController;
@@ -113,7 +114,7 @@ Route::middleware(['auth', 'active', 'admin'])->prefix('admin')->name('admin.')-
     });
     Route::inertia('/skills', 'admin/skills')->name('skills');                 // ADM-SKILL-01
     Route::inertia('/messages', 'admin/messages')->name('messages');           // ADM-MSG-01
-    Route::inertia('/settings', 'admin/settings')->name('settings');           // ADM-SET
+    Route::get('/settings', SettingsController::class)->name('settings');           // ADM-SET-01
 });
 
 if (app()->isLocal()) {

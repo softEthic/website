@@ -7,7 +7,12 @@ import {
     VideoInput,
     type CmsVideoValue,
 } from '@/components/app/cms/video-input';
-import { Field, FieldError, FieldLabel } from '@/components/ui/field';
+import {
+    Field,
+    FieldDescription,
+    FieldError,
+    FieldLabel,
+} from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 import { Skeleton } from '@/components/ui/skeleton';
 import {
@@ -69,6 +74,7 @@ export function CmsFieldInput({
                     multiline={field.type !== 'translated_text'}
                     markdown={field.type === 'markdown'}
                     max={field.max}
+                    help={field.help}
                     value={(value ?? {}) as CmsTranslatedValue}
                     error={error}
                     onChange={onChange}
@@ -115,6 +121,9 @@ export function CmsFieldInput({
                         aria-invalid={!!error}
                     />
                     <FieldLabel htmlFor={id}>{label}</FieldLabel>
+                    {field.help && (
+                        <FieldDescription>{field.help}</FieldDescription>
+                    )}
                     <FieldError>{error}</FieldError>
                 </Field>
             );
@@ -151,6 +160,9 @@ export function CmsFieldInput({
                             </SelectGroup>
                         </SelectContent>
                     </Select>
+                    {field.help && (
+                        <FieldDescription>{field.help}</FieldDescription>
+                    )}
                     <FieldError>{error}</FieldError>
                 </Field>
             );
@@ -167,6 +179,9 @@ export function CmsFieldInput({
                         onBlur={onBlur}
                         aria-invalid={!!error}
                     />
+                    {field.help && (
+                        <FieldDescription>{field.help}</FieldDescription>
+                    )}
                     <FieldError>{error}</FieldError>
                 </Field>
             );
@@ -195,6 +210,9 @@ export function CmsFieldInput({
                         onBlur={onBlur}
                         aria-invalid={!!error}
                     />
+                    {field.help && (
+                        <FieldDescription>{field.help}</FieldDescription>
+                    )}
                     <FieldError>{error}</FieldError>
                 </Field>
             );
@@ -207,6 +225,7 @@ type TranslatedInputProps = {
     multiline: boolean;
     markdown: boolean;
     max: number | null;
+    help?: string | null;
     value: CmsTranslatedValue;
     error?: string;
     onChange: (value: CmsTranslatedValue) => void;
@@ -223,6 +242,7 @@ function TranslatedInput({
     multiline,
     markdown,
     max,
+    help,
     value,
     error,
     onChange,
@@ -268,6 +288,7 @@ function TranslatedInput({
                     );
                 }}
             </LanguageTabs>
+            {help && <FieldDescription>{help}</FieldDescription>}
             <FieldError>{error}</FieldError>
         </Field>
     );

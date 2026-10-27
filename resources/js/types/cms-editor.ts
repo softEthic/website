@@ -21,6 +21,8 @@ export type CmsEditorInput = {
     kind: 'input';
     name: string;
     label: string;
+    /** Where the field appears on the site (lang/{locale}/cms.php › help). */
+    help: string | null;
     type: CmsInputType;
     required: boolean;
     max: number | null;

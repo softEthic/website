@@ -25,6 +25,18 @@ class CmsLabels
         return self::translate("cms.fields.{$name}", $name);
     }
 
+    /**
+     * Optional help shown under a field in the editor, e.g. where it appears on
+     * the site, from `cms.help.{document}.{path}` such as `cms.help.site.meetup.startTime`.
+     */
+    public static function help(string $path): ?string
+    {
+        $help = Lang::has("cms.help.{$path}") ? __("cms.help.{$path}") : null;
+
+        // A path that names a group (e.g. `site.meetup`) has no help of its own.
+        return is_string($help) ? $help : null;
+    }
+
     public static function option(string $value): string
     {
         return self::translate("cms.options.{$value}", $value);

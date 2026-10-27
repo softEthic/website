@@ -1,6 +1,20 @@
 <?php
 
 return [
+    'settings' => [
+        'site_title' => 'Site settings',
+        'site_description' => 'Meetup details, contact and links used across the website, the registration screens and emails.',
+        'meetup' => 'Weekly meetup',
+        'location' => 'Location',
+        'contact_email' => 'Contact email',
+        'slack_invite' => 'Slack invite link',
+        'socials' => 'Social links',
+        'socials_count' => ':count links',
+        'configured' => 'Set',
+        'not_set' => 'Not set',
+        'edit_site' => 'Edit site settings',
+    ],
+
     'table' => [
         'search' => 'Search…',
         'selected' => ':count selected',

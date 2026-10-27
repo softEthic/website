@@ -51,6 +51,7 @@ class EditorScreen
         $object = $formPath === [] ? $content : Arr::get($content, implode('.', $formPath));
         $object = is_array($object) ? $object : [];
         $prefix = $node->isSingleField() ? implode('/', array_slice($node->segments, 0, -1)) : $node->path();
+        $helpPath = implode('.', [$node->document->key, ...array_filter($formPath, 'is_string')]);
 
         $fields = [];
 
@@ -62,13 +63,13 @@ class EditorScreen
             $path = ltrim("{$prefix}/{$field->name}", '/');
 
             $fields[] = match (true) {
-                EditorFields::isSimple($field) => self::input($field),
+                EditorFields::isSimple($field) => self::input($field, $helpPath),
                 EditorFields::isInline($field) => [
                     'kind' => 'fieldset',
                     'name' => $field->name,
                     'label' => CmsLabels::field($field->name),
                     'path' => $path,
-                    'fields' => array_map(self::input(...), $field->fields),
+                    'fields' => array_map(fn (Field $child): array => self::input($child, "{$helpPath}.{$field->name}"), $field->fields),
                 ],
                 default => [
                     'kind' => 'link',
@@ -120,14 +121,16 @@ class EditorScreen
     }
 
     /**
+     * @param  string  $helpPath  Where the field's object sits, for its help text (e.g. `site.meetup`).
      * @return array<string, mixed>
      */
-    private static function input(Field $field): array
+    private static function input(Field $field, string $helpPath): array
     {
         return [
             'kind' => 'input',
             'name' => $field->name,
             'label' => CmsLabels::field($field->name),
+            'help' => CmsLabels::help("{$helpPath}.{$field->name}"),
             'type' => $field->type->value,
             'required' => $field->required,
             'max' => $field->max,

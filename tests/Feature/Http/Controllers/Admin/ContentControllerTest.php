@@ -40,7 +40,8 @@ describe('index', function () {
                 ->where('documents.0.hasDraftChanges', false)
                 ->where('documents.1.key', 'about')
                 ->where('documents.1.hasDraftChanges', true)
-                ->where('documents.10.kind', 'global'));
+                ->where('documents.10.kind', 'global')
+                ->where('documents.10.key', 'site'));
     });
 
     it('shows the media library with where each item is used', function () {
@@ -136,6 +137,20 @@ describe('show', function () {
             ['title'],
         ],
     ]);
+
+    it('explains where each site setting appears', function () {
+        $this->actingAs($this->admin)
+            ->get('/admin/content/site')
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('screen.fields.0.name', 'meetup')
+                ->where('screen.fields.0.fields.1.help', '24-hour time, e.g. 18:00. Shown with the day wherever the meetup appears.')
+                ->where('screen.fields.1.name', 'contactEmail')
+                ->where('screen.fields.1.help', 'Where "Contact an organizer" links go, also shown in email footers.'));
+
+        $this->actingAs($this->admin)
+            ->get('/admin/content/home/hero')
+            ->assertInertia(fn (Assert $page) => $page->where('screen.fields.0.help', null));
+    });
 
     it('remembers the focused layout', function () {
         $this->actingAs($this->admin)

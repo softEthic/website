@@ -97,6 +97,29 @@ return [
         'whyVolunteer' => 'Why volunteer',
     ],
 
+    /*
+    | Help under a field in the editor: where it appears on the site. Keyed by
+    | document, then the field's path (lists are skipped: `site.socials.url`).
+    */
+    'help' => [
+        'site' => [
+            'meetup' => [
+                'day' => 'Shown on the About page, the registration and pending screens, and in every email footer.',
+                'startTime' => '24-hour time, e.g. 18:00. Shown with the day wherever the meetup appears.',
+                'endTime' => 'Optional, 24-hour time, e.g. 20:30.',
+                'location' => 'Short place name, e.g. "Venn Innovation". New members come here to be verified.',
+                'address' => 'Street address shown under the location.',
+                'mapUrl' => 'Link to the place on a map (Google Maps, OpenStreetMap…).',
+            ],
+            'contactEmail' => 'Where "Contact an organizer" links go, also shown in email footers.',
+            'slackInviteUrl' => 'Sent to members in their welcome email after verification.',
+            'socials' => [
+                'platform' => 'Which icon to show in the site footer and emails.',
+                'url' => 'Full link to the CTM page, starting with https://.',
+            ],
+        ],
+    ],
+
     'options' => [
         'monday' => 'Monday',
         'tuesday' => 'Tuesday',
