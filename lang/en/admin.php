@@ -41,6 +41,7 @@ return [
         'sent_when' => 'Sent when',
         'language' => 'Language',
         'frame_title' => 'Email preview',
+        'sample_reason' => 'The name on the photo ID didn’t match the registration.',
         'sample_note' => 'Shown with sample people. Nothing is sent.',
         'list' => [
             'reset-password' => [
@@ -58,6 +59,14 @@ return [
             'new-registration' => [
                 'name' => 'Someone wants to join',
                 'sent_when' => 'A member submits the Join Us form (to every active organizer)',
+            ],
+            'member-approved' => [
+                'name' => 'Welcome (member verified)',
+                'sent_when' => 'An organizer verifies a member',
+            ],
+            'member-rejected' => [
+                'name' => 'Registration declined',
+                'sent_when' => 'An organizer rejects a registration',
             ],
         ],
     ],

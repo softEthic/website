@@ -5,12 +5,13 @@ namespace App\Actions;
 use App\Enums\AccountStatus;
 use App\Enums\VerificationStatus;
 use App\Models\User;
+use App\Notifications\MemberRejected;
 use App\Support\Audit;
 use Illuminate\Validation\ValidationException;
 
 /**
  * An organizer declined a registration (ADM-VER-02). The account stays
- * inactive and keeps the reason (admin-only). Verified members can't be
+ * inactive and keeps the reason; they're emailed the reason and who to contact. Verified members can't be
  * rejected; suspend them instead (ADM-MEM-03). Idempotent for members
  * already rejected.
  *
@@ -40,6 +41,7 @@ class RejectMember
         ])->save();
 
         Audit::record('member.rejected', $member, ['reason' => $reason]);
+        $member->notify(new MemberRejected($reason));
 
         return true;
     }

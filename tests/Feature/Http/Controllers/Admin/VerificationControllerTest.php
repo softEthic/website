@@ -7,9 +7,15 @@ use App\Models\Skill;
 use App\Models\User;
 use App\Models\UserSkill;
 use App\Models\VolunteerApplication;
+use App\Notifications\MemberApproved;
+use App\Notifications\MemberRejected;
+use Illuminate\Support\Facades\Notification;
 use Inertia\Testing\AssertableInertia as Assert;
 
-beforeEach(fn () => $this->admin = User::factory()->admin()->create());
+beforeEach(function () {
+    Notification::fake();
+    $this->admin = User::factory()->admin()->create();
+});
 
 it('forbids members from the queue and its actions', function () {
     $member = User::factory()->create();
@@ -58,6 +64,7 @@ it('verifies a member so they can sign in, and records who did it', function () 
         ->and($member->verified_by)->toBe($this->admin->id)
         ->and($member->verified_at)->not->toBeNull()
         ->and(AuditLog::query()->sole()->action)->toBe('member.verified');
+    Notification::assertSentTo($member, MemberApproved::class);
 });
 
 it('verifies only once and never reactivates a suspended member', function () {
@@ -71,6 +78,8 @@ it('verifies only once and never reactivates a suspended member', function () {
 
     expect(AuditLog::query()->count())->toBe(1)
         ->and($suspended->fresh()->account_status)->toBe(AccountStatus::Suspended);
+    Notification::assertSentToTimes($member, MemberApproved::class, 1);
+    Notification::assertNotSentTo($suspended, MemberApproved::class);
 });
 
 it('rejects a registration with a reason kept for organizers', function () {
@@ -85,6 +94,7 @@ it('rejects a registration with a reason kept for organizers', function () {
         ->and($member->account_status)->toBe(AccountStatus::Pending)
         ->and($member->rejection_reason)->toBe('Name did not match the photo ID.')
         ->and(AuditLog::query()->sole()->changes)->toBe(['reason' => 'Name did not match the photo ID.']);
+    Notification::assertSentTo($member, MemberRejected::class, fn (MemberRejected $notification) => $notification->reason === 'Name did not match the photo ID.');
 });
 
 it('needs a reason to reject, and refuses to reject a verified member', function () {
@@ -102,4 +112,5 @@ it('needs a reason to reject, and refuses to reject a verified member', function
     expect($pending->fresh()->verification_status)->toBe(VerificationStatus::PendingVerification)
         ->and($verified->fresh()->verification_status)->toBe(VerificationStatus::VerifiedManual)
         ->and(AuditLog::query()->count())->toBe(0);
+    Notification::assertNothingSent();
 });

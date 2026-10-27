@@ -87,12 +87,14 @@ After changing `MAIL_*` in `.env`, restart `composer dev`: the queue worker keep
 
 **Preview every email without sending it:** admins have **Settings › Emails** (`/admin/settings`), and locally you can also open <http://localhost:8000/dev/mail> without signing in. It lists each email the app sends, with English and French links that render it in the browser. Edit and refresh to tweak the design.
 
-| Email                    | Sent when                                            |
-| ------------------------ | ---------------------------------------------------- |
-| Password reset           | someone uses "Forgot your password?"                 |
-| Confirm your email       | a member registers (and on "Send the link again")    |
-| We received your request | a member submits Join Us                             |
-| Someone wants to join    | a member submits Join Us (to every active organizer) |
+| Email                     | Sent when                                                                |
+| ------------------------- | ------------------------------------------------------------------------ |
+| Password reset            | someone uses "Forgot your password?"                                     |
+| Confirm your email        | a member registers (and on "Send the link again")                        |
+| We received your request  | a member submits Join Us                                                 |
+| Someone wants to join     | a member submits Join Us (to every active organizer)                     |
+| Welcome (member verified) | an organizer verifies a member (sign-in link, Slack invite, first steps) |
+| Registration declined     | an organizer rejects a registration (reason, who to contact)             |
 
 Templates live in `resources/views/vendor/mail` (CTM theme: `html/themes/ctm.css`) and `resources/views/vendor/notifications/email.blade.php`; each email is a class in `app/Notifications`, and the wording lives in `lang/{en,fr}/mail.php`. Each member gets emails in their own language.
 

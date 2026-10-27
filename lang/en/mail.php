@@ -51,4 +51,26 @@ return [
         'intro' => ':name registered and is waiting to be verified at a meetup.',
         'action' => 'Open the verification queue',
     ],
+
+    'member_approved' => [
+        'subject' => 'Welcome to Civic Tech Moncton!',
+        'greeting' => 'Welcome, :name!',
+        'intro' => 'You’re verified: your account is active and you can sign in to the member portal.',
+        'sign_in' => 'Sign in',
+        'slack' => 'Join our Slack, where the community talks between meetups: :url',
+        'first_steps' => 'A few first steps:',
+        'step_profile' => '• Complete your profile and add your skills, so project leads can find you.',
+        'step_projects' => '• Explore the projects and pick one that excites you.',
+        'step_meetup' => '• Check in with the QR code at the next meetup to log your volunteer hours.',
+    ],
+
+    'member_rejected' => [
+        'subject' => 'About your Civic Tech Moncton registration',
+        'greeting' => 'Hello :name,',
+        'intro' => 'Thank you for your interest in Civic Tech Moncton. After review, we can’t activate your registration.',
+        'reason' => 'Reason: :reason',
+        'contact_email' => 'If you have questions or think this is a mistake, write to us at :email.',
+        'contact_page' => 'If you have questions or think this is a mistake, contact an organizer.',
+        'contact_action' => 'Contact us',
+    ],
 ];

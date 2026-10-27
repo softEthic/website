@@ -5,11 +5,12 @@ namespace App\Actions;
 use App\Enums\AccountStatus;
 use App\Enums\VerificationStatus;
 use App\Models\User;
+use App\Notifications\MemberApproved;
 use App\Support\Audit;
 
 /**
  * An organizer verified a member in person (ADM-VER-02): the account becomes
- * active and the member can sign in. Idempotent: verifying twice changes
+ * active, the member can sign in and gets a welcome email. Idempotent: verifying twice changes
  * nothing, and it never reactivates a suspended member.
  */
 class VerifyMember
@@ -34,6 +35,7 @@ class VerifyMember
         ])->save();
 
         Audit::record('member.verified', $member, ['from' => $previous->value]);
+        $member->notify(new MemberApproved);
 
         return true;
     }

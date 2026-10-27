@@ -41,6 +41,7 @@ return [
         'sent_when' => 'Envoyé quand',
         'language' => 'Langue',
         'frame_title' => 'Aperçu du courriel',
+        'sample_reason' => 'Le nom sur la pièce d’identité ne correspondait pas à l’inscription.',
         'sample_note' => 'Affiché avec des personnes fictives. Rien n’est envoyé.',
         'list' => [
             'reset-password' => [
@@ -58,6 +59,14 @@ return [
             'new-registration' => [
                 'name' => 'Quelqu’un veut se joindre',
                 'sent_when' => 'Un membre envoie le formulaire d’adhésion (à chaque organisateur actif)',
+            ],
+            'member-approved' => [
+                'name' => 'Bienvenue (membre vérifié)',
+                'sent_when' => 'Un organisateur vérifie un membre',
+            ],
+            'member-rejected' => [
+                'name' => 'Inscription refusée',
+                'sent_when' => 'Un organisateur refuse une inscription',
             ],
         ],
     ],

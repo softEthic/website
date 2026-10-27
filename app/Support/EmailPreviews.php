@@ -3,6 +3,8 @@
 namespace App\Support;
 
 use App\Models\User;
+use App\Notifications\MemberApproved;
+use App\Notifications\MemberRejected;
 use App\Notifications\NewRegistration;
 use App\Notifications\RegistrationReceived;
 use App\Notifications\ResetPasswordNotification;
@@ -20,7 +22,7 @@ class EmailPreviews
     /**
      * @var list<string>
      */
-    public const array EMAILS = ['reset-password', 'verify-email', 'registration-received', 'new-registration'];
+    public const array EMAILS = ['reset-password', 'verify-email', 'registration-received', 'new-registration', 'member-approved', 'member-rejected'];
 
     /**
      * Each email with its name and when it's sent, in the current language.
@@ -55,6 +57,8 @@ class EmailPreviews
             'reset-password' => (new ResetPasswordNotification('preview-token'))->toMail($member),
             'verify-email' => (new VerifyEmailNotification)->toMail($member),
             'registration-received' => (new RegistrationReceived)->toMail($member),
+            'member-approved' => (new MemberApproved)->toMail($member),
+            'member-rejected' => (new MemberRejected(__('admin.emails.sample_reason')))->toMail($member),
             default => (new NewRegistration($member))->toMail($organizer),
         };
     }

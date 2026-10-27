@@ -16,7 +16,7 @@ _Last updated: 2026-10-27. Update this file in the PR that moves a task (or rege
 | [Public website](#public-website) | 40       | 3       | 0            | 0              | 37       |
 | [Auth](#auth)                     | 22       | 22      | 0            | 0              | 0        |
 | [Members](#members)               | 37       | 1       | 0            | 0              | 36       |
-| [Admin](#admin)                   | 48       | 17      | 0            | 0              | 31       |
+| [Admin](#admin)                   | 48       | 18      | 0            | 0              | 30       |
 
 ## Public website
 
@@ -161,7 +161,7 @@ _Last updated: 2026-10-27. Update this file in the PR that moves a task (or rege
 |                                              |        | Export CSV                                   | [ADM-MEM-04](https://github.com/Civic-Tech-Moncton/website/issues/168)                                                                         | ⬜ To do |
 | **Verification queue**                       | Page   | Pending queue                                | [ADM-VER-01](https://github.com/Civic-Tech-Moncton/website/issues/170)                                                                         | ✅ Done  |
 |                                              |        | Verify / reject                              | [ADM-VER-02](https://github.com/Civic-Tech-Moncton/website/issues/171)                                                                         | ✅ Done  |
-|                                              |        | Emails                                       | [ADM-VER-03](https://github.com/Civic-Tech-Moncton/website/issues/172)                                                                         | ⬜ To do |
+|                                              |        | Emails                                       | [ADM-VER-03](https://github.com/Civic-Tech-Moncton/website/issues/172)                                                                         | ✅ Done  |
 |                                              |        | At-the-meetup mode                           | [ADM-VER-04](https://github.com/Civic-Tech-Moncton/website/issues/173)                                                                         | ⬜ To do |
 | **Attendance and QR**                        | Page   | Sessions list                                | [ADM-ATT-01](https://github.com/Civic-Tech-Moncton/website/issues/175)                                                                         | ⬜ To do |
 |                                              |        | Create / edit session                        | [ADM-ATT-02](https://github.com/Civic-Tech-Moncton/website/issues/176)                                                                         | ⬜ To do |
