@@ -9,6 +9,7 @@ use App\Enums\VerificationStatus;
 use App\Models\User;
 use App\Notifications\NewRegistration;
 use App\Notifications\RegistrationReceived;
+use Illuminate\Auth\Events\Registered;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
@@ -75,6 +76,8 @@ class RegisterMember
             return $user;
         });
 
+        // Laravel's Registered listener sends the email verification link.
+        event(new Registered($user));
         $user->notify(new RegistrationReceived);
         Notification::send(
             User::query()->where('role', Role::Admin)->active()->get(),

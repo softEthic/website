@@ -47,6 +47,7 @@ class RegistrationReceived extends Notification implements ShouldQueue
         }
 
         return $message
+            ->line(__('mail.registration_received.confirm_email'))
             ->line(__('mail.registration_received.id'))
             ->line(__('mail.registration_received.next'));
     }

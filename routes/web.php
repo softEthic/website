@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\MediaLibraryController;
 use App\Http\Controllers\Admin\MemberController;
 use App\Http\Controllers\Admin\SettingsController;
+use App\Http\Controllers\Auth\ConfirmEmailController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Landing\PageController;
 use App\Http\Controllers\LocaleController;
@@ -57,6 +58,8 @@ Route::middleware('guest')->group(function () {
 });
 Route::inertia('/account/pending', 'auth/pending')->name('account.pending');               // AUTH-LOGIN-02
 Route::inertia('/account/unavailable', 'auth/account-unavailable')->name('account.unavailable'); // AUTH-LOGIN-03
+Route::get('/email/confirm/{user}/{hash}', ConfirmEmailController::class)
+    ->middleware(['signed', 'throttle:6,1'])->name('email.confirm');                                   // AUTH-PWD-03
 
 /*
 | Member portal: MBR-*

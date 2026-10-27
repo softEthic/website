@@ -41,6 +41,7 @@ return [
         'greeting' => 'Merci, :name!',
         'intro' => 'Votre demande d’adhésion à Civic Tech Moncton est bien reçue.',
         'meetup' => 'Venez à notre prochaine rencontre : :day à :time, :location.',
+        'confirm_email' => 'Nous vous avons aussi envoyé un autre courriel : cliquez sur son lien pour confirmer votre adresse.',
         'id' => 'Apportez une pièce d’identité avec photo émise par le gouvernement. Un organisateur la vérifie sur place; aucune copie n’est prise ni conservée.',
         'next' => 'Une fois vérifié, vous recevrez un courriel de bienvenue avec votre invitation Slack et pourrez vous connecter.',
     ],

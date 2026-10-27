@@ -23,6 +23,7 @@ return [
         'description' => 'Nous vous avons envoyé un lien par courriel. Cliquez dessus pour confirmer votre adresse.',
         'resend' => 'Renvoyer le lien',
         'sent' => 'Un nouveau lien de vérification vous a été envoyé.',
+        'confirmed' => 'Votre adresse courriel est confirmée. Merci!',
     ],
 
     'confirm_password' => [

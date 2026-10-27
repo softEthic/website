@@ -9,6 +9,7 @@ use App\Models\User;
 use App\Models\VolunteerApplication;
 use App\Notifications\NewRegistration;
 use App\Notifications\RegistrationReceived;
+use App\Notifications\VerifyEmailNotification;
 use Database\Seeders\CmsSeeder;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\RateLimiter;
@@ -80,7 +81,7 @@ it('creates a pending member with answers, skills and agreements, without signin
         ->and($user->agreementAcceptances()->where('agreement', Agreement::Privacy)->value('version'))->toBe(Agreement::Privacy->currentVersion());
 });
 
-it('emails the new member and the organizers', function () {
+it('emails the new member (request received and confirm your email) and the organizers', function () {
     $admin = User::factory()->admin()->create();
     User::factory()->admin()->suspended()->create();
 
@@ -88,8 +89,9 @@ it('emails the new member and the organizers', function () {
 
     $user = User::query()->where('email', 'amelie@example.org')->sole();
     Notification::assertSentTo($user, RegistrationReceived::class);
+    Notification::assertSentTo($user, VerifyEmailNotification::class);
     Notification::assertSentTo($admin, NewRegistration::class, fn (NewRegistration $notification) => $notification->member->is($user));
-    Notification::assertCount(2);
+    Notification::assertCount(3);
 });
 
 it('rejects invalid answers with clear messages', function (array $overrides, string $field, string $message) {

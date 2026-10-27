@@ -1,4 +1,4 @@
-import { Head, Link } from '@inertiajs/react';
+import { Head, Link, usePage } from '@inertiajs/react';
 import { IconId } from '@tabler/icons-react';
 import { AuthCard } from '@/components/auth/auth-card';
 import { ContactOrganizers } from '@/components/auth/contact-organizers';
@@ -13,6 +13,7 @@ import { login } from '@/routes';
  */
 export default function Pending() {
     const { t } = useTranslation();
+    const { status } = usePage().props;
 
     return (
         <>
@@ -26,6 +27,11 @@ export default function Pending() {
                     </span>
                 }
             >
+                {status && (
+                    <Alert>
+                        <AlertDescription>{status}</AlertDescription>
+                    </Alert>
+                )}
                 <NextMeetup />
                 <Alert>
                     <IconId />

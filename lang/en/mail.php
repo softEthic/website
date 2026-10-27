@@ -41,6 +41,7 @@ return [
         'greeting' => 'Thanks, :name!',
         'intro' => 'Your request to join Civic Tech Moncton is in.',
         'meetup' => 'Come to our next meetup: :day at :time, :location.',
+        'confirm_email' => 'We also sent you a separate email: please click its link to confirm your address.',
         'id' => 'Please bring a government-issued photo ID. An organizer checks it in person; no copy is taken or kept.',
         'next' => 'Once you’re verified, you’ll get a welcome email with your Slack invite and can sign in.',
     ],
