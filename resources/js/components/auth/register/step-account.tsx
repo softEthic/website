@@ -1,25 +1,89 @@
-import { StepPlaceholder } from '@/components/auth/register/step-placeholder';
+import { Link } from '@inertiajs/react';
+import { NewPasswordFields } from '@/components/auth/new-password-fields';
+import { TextField } from '@/components/auth/register/text-field';
 import type { RegisterStepProps } from '@/components/auth/register/types';
+import { FieldGroup } from '@/components/ui/field';
+import { useTranslation } from '@/lib/i18n';
+import { login } from '@/routes';
 
 /**
- * Step 1: personal information and account (AUTH-REG-02). Build the fields here with `props.form` following
- * docs/CONVENTIONS.md › Validate a form live; the wizard validates them on
- * Continue with the step's fields from RegisterRequest::STEPS.
+ * Step 1: personal information and account (AUTH-REG-02).
  */
-export function AccountStep(props: RegisterStepProps) {
-    void props;
+export function AccountStep({ form, passwordRules }: RegisterStepProps) {
+    const { t } = useTranslation();
 
     return (
-        <StepPlaceholder
-            task="AUTH-REG-02"
-            fields={[
-                'first_name',
-                'last_name',
-                'email',
-                'phone',
-                'address',
-                'password',
-            ]}
-        />
+        <FieldGroup>
+            <div className="grid gap-4 sm:grid-cols-2">
+                <TextField
+                    form={form}
+                    name="first_name"
+                    label={t('pages.register.fields.first_name')}
+                    autoComplete="given-name"
+                    required
+                    maxLength={100}
+                />
+                <TextField
+                    form={form}
+                    name="last_name"
+                    label={t('pages.register.fields.last_name')}
+                    autoComplete="family-name"
+                    required
+                    maxLength={100}
+                />
+            </div>
+            <p className="-mt-3 text-sm text-muted-foreground">
+                {t('pages.register.help.name')}
+            </p>
+            <TextField
+                form={form}
+                name="email"
+                type="email"
+                label={t('pages.register.fields.email')}
+                autoComplete="email"
+                required
+                description={
+                    form.errors.email ? (
+                        <Link
+                            href={login()}
+                            className="font-medium underline underline-offset-4"
+                        >
+                            {t('pages.auth.login')}
+                        </Link>
+                    ) : undefined
+                }
+            />
+            <TextField
+                form={form}
+                name="phone"
+                type="tel"
+                label={t('pages.register.fields.phone')}
+                autoComplete="tel"
+                required
+                maxLength={30}
+            />
+            <TextField
+                form={form}
+                name="address"
+                label={t('pages.register.fields.address')}
+                autoComplete="street-address"
+                required
+                maxLength={255}
+                description={t('pages.register.help.address')}
+            />
+            <NewPasswordFields
+                password={form.data.password}
+                confirmation={form.data.password_confirmation}
+                onPasswordChange={(value) => form.setData('password', value)}
+                onConfirmationChange={(value) =>
+                    form.setData('password_confirmation', value)
+                }
+                onPasswordBlur={() => form.validate('password')}
+                passwordError={form.errors.password}
+                confirmationError={form.errors.password_confirmation}
+                passwordRules={passwordRules}
+                showErrors={!!form.errors.password}
+            />
+        </FieldGroup>
     );
 }
