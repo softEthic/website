@@ -1,6 +1,21 @@
 <?php
 
 return [
+    'register' => [
+        'progress' => 'Étape :step sur :total',
+        'steps' => [
+            'account' => 'Renseignements personnels',
+            'motivation' => 'Motivation et disponibilité',
+            'skills' => 'Compétences et expérience',
+            'interests' => 'Intérêts et préférences',
+            'agreements' => 'Ententes',
+        ],
+        'back' => 'Retour',
+        'continue' => 'Continuer',
+        'submit' => 'Envoyer la demande',
+        'have_account' => 'Déjà membre? Connectez-vous',
+    ],
+
     'login' => [
         'description' => 'Bon retour. Connectez-vous avec le courriel utilisé à l’inscription.',
         'email' => 'Courriel',
@@ -44,6 +59,7 @@ return [
         'reset_password' => 'Choisir un nouveau mot de passe',
         'verify_email' => 'Vérifiez votre courriel',
         'pending' => 'Votre compte est en attente de vérification',
+        'register_complete' => 'Merci, votre demande est envoyée!',
         'confirm_password' => 'Confirmez votre mot de passe',
         'unavailable' => 'Ce compte ne peut pas se connecter',
     ],

@@ -18,7 +18,7 @@ use Illuminate\Support\Carbon;
  * @property int $id
  * @property int $user_id
  * @property int $skill_id
- * @property SkillProficiency $proficiency
+ * @property SkillProficiency|null $proficiency
  * @property list<string>|null $tools
  * @property bool $is_public
  * @property Carbon|null $created_at

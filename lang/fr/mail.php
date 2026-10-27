@@ -35,4 +35,19 @@ return [
         'action' => 'Confirmer mon courriel',
         'ignore' => 'Si vous n’avez pas créé de compte chez Civic Tech Moncton, ignorez ce courriel.',
     ],
+
+    'registration_received' => [
+        'subject' => 'Nous avons reçu votre demande d’adhésion à Civic Tech Moncton',
+        'greeting' => 'Merci, :name!',
+        'intro' => 'Votre demande d’adhésion à Civic Tech Moncton est bien reçue.',
+        'meetup' => 'Venez à notre prochaine rencontre : :day à :time, :location.',
+        'id' => 'Apportez une pièce d’identité avec photo émise par le gouvernement. Un organisateur la vérifie sur place; aucune copie n’est prise ni conservée.',
+        'next' => 'Une fois vérifié, vous recevrez un courriel de bienvenue avec votre invitation Slack et pourrez vous connecter.',
+    ],
+
+    'new_registration' => [
+        'subject' => ':name veut se joindre à Civic Tech Moncton',
+        'intro' => ':name s’est inscrit et attend d’être vérifié lors d’une rencontre.',
+        'action' => 'Ouvrir la file de vérification',
+    ],
 ];

@@ -1,6 +1,21 @@
 <?php
 
 return [
+    'register' => [
+        'progress' => 'Step :step of :total',
+        'steps' => [
+            'account' => 'Personal information',
+            'motivation' => 'Motivation and availability',
+            'skills' => 'Skills and experience',
+            'interests' => 'Interests and preferences',
+            'agreements' => 'Agreements',
+        ],
+        'back' => 'Back',
+        'continue' => 'Continue',
+        'submit' => 'Submit request',
+        'have_account' => 'Already a member? Sign in',
+    ],
+
     'login' => [
         'description' => 'Welcome back. Sign in with the email you registered with.',
         'email' => 'Email',
@@ -44,6 +59,7 @@ return [
         'reset_password' => 'Choose a new password',
         'verify_email' => 'Verify your email',
         'pending' => 'Your account is pending verification',
+        'register_complete' => 'Thanks, your request is in!',
         'confirm_password' => 'Confirm your password',
         'unavailable' => 'This account can’t sign in',
     ],

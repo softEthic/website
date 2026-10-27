@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\ContentPublishController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\MediaLibraryController;
 use App\Http\Controllers\Admin\MemberController;
+use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Landing\PageController;
 use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\Member\PlaybookController;
@@ -48,7 +49,10 @@ Route::get('/membership-terms', [PageController::class, 'membershipTerms'])->nam
 | App\Providers\FortifyServiceProvider. Registration is our own Join Us flow.
 */
 Route::middleware('guest')->group(function () {
-    Route::inertia('/register', 'auth/register')->name('register');                       // AUTH-REG
+    Route::get('/register', [RegisterController::class, 'create'])->name('register');                   // AUTH-REG-01
+    Route::post('/register', [RegisterController::class, 'store'])
+        ->middleware([HandlePrecognitiveRequests::class, 'throttle:registration'])->name('register.store'); // AUTH-REG-06
+    Route::inertia('/register/complete', 'auth/register-complete')->name('register.complete');           // AUTH-REG-05
 });
 Route::inertia('/account/pending', 'auth/pending')->name('account.pending');               // AUTH-LOGIN-02
 Route::inertia('/account/unavailable', 'auth/account-unavailable')->name('account.unavailable'); // AUTH-LOGIN-03

@@ -35,4 +35,19 @@ return [
         'action' => 'Confirm my email',
         'ignore' => 'If you didn’t create an account with Civic Tech Moncton, you can ignore this email.',
     ],
+
+    'registration_received' => [
+        'subject' => 'We received your request to join Civic Tech Moncton',
+        'greeting' => 'Thanks, :name!',
+        'intro' => 'Your request to join Civic Tech Moncton is in.',
+        'meetup' => 'Come to our next meetup: :day at :time, :location.',
+        'id' => 'Please bring a government-issued photo ID. An organizer checks it in person; no copy is taken or kept.',
+        'next' => 'Once you’re verified, you’ll get a welcome email with your Slack invite and can sign in.',
+    ],
+
+    'new_registration' => [
+        'subject' => ':name wants to join Civic Tech Moncton',
+        'intro' => ':name registered and is waiting to be verified at a meetup.',
+        'action' => 'Open the verification queue',
+    ],
 ];
