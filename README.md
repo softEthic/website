@@ -108,6 +108,7 @@ Uninstall the old **PHP IntelliSense** extension (`zobo.php-intellisense`) if yo
 | `pnpm run check:fix`   | Auto-fix JS/TS/CSS formatting and lint                   |
 | `pnpm run types:check` | TypeScript type check                                    |
 | `composer ci:check`    | Everything CI runs                                       |
+| `composer docs:status` | Regenerate `docs/FEATURE_STATUS.md` from the board       |
 
 ## Project layout
 
@@ -120,7 +121,8 @@ resources/js/
   components/landing/                   Landing (Rui's design)
   components/app/  components/ui/       Auth, Member, Admin (shadcn)
 routes/web.php           Route map; each route notes its task ID
-docs/                    Plan and conventions
+docs/                    Plan, conventions and feature status
+scripts/                 Maintenance scripts (feature status)
 ```
 
 Details in [docs/CONVENTIONS.md](docs/CONVENTIONS.md).

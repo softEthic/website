@@ -58,6 +58,7 @@
             "Composer\\Config::disableProcessTimeout",
             "@php artisan dev"
         ],
+        "docs:status": "python3 scripts/feature-status.py",
         "lint": [
             "pint --parallel"
         ],

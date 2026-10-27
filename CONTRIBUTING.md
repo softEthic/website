@@ -61,6 +61,7 @@ test(DATA-ATT-03): cover check-in window edges
 - Title: `[LND-HOME-02] Home › Volunteer CTA section`
 - Body: `Closes #<issue number>`, what changed, and **screenshots (mobile + desktop)** for any UI.
 - Open it as a **draft** early if you want feedback.
+- Update [`docs/FEATURE_STATUS.md`](docs/FEATURE_STATUS.md) in the same PR: `composer docs:status -- --done <issue numbers>` shows the issues your PR closes as done (it needs the GitHub CLI, `gh`).
 
 ## 4. Definition of done
 

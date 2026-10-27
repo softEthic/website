@@ -45,6 +45,8 @@ routes/
   web.php                      route map (each route notes its task ID)
   dev.php                      local-only helpers (dev login)
 tests/Feature/                 Pest feature tests
+scripts/
+  feature-status.py            regenerates docs/FEATURE_STATUS.md from the board (composer docs:status)
 ```
 
 ## 2. The two visual systems
