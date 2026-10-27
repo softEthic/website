@@ -5,7 +5,6 @@ use App\Http\Controllers\Admin\ContentPublishController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\MediaLibraryController;
 use App\Http\Controllers\Admin\MemberController;
-use App\Http\Controllers\Auth\LogoutController;
 use App\Http\Controllers\Landing\PageController;
 use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\Member\PlaybookController;
@@ -44,25 +43,20 @@ Route::get('/nda', [PageController::class, 'nda'])->name('legal.nda');          
 Route::get('/membership-terms', [PageController::class, 'membershipTerms'])->name('legal.membership-terms'); // LND-LEGAL
 
 /*
-| Auth: AUTH-*. Fortify will take over these routes in PLT-AUTH-01.
+| Auth: AUTH-*. Fortify (PLT-AUTH-01) defines login, logout, password reset,
+| email verification and password confirmation; their screens are set in
+| App\Providers\FortifyServiceProvider. Registration is our own Join Us flow.
 */
 Route::middleware('guest')->group(function () {
     Route::inertia('/register', 'auth/register')->name('register');                       // AUTH-REG
-    Route::inertia('/login', 'auth/login')->name('login');                                // AUTH-LOGIN
-    Route::inertia('/forgot-password', 'auth/forgot-password')->name('password.request'); // AUTH-PWD-01
-    Route::inertia('/reset-password/{token}', 'auth/reset-password')->name('password.reset'); // AUTH-PWD-02
 });
-Route::inertia('/account/pending', 'auth/pending')->name('account.pending'); // AUTH-LOGIN-02
-
-Route::middleware('auth')->group(function () {
-    Route::inertia('/email/verify', 'auth/verify-email')->name('verification.notice'); // AUTH-PWD-03
-    Route::post('/logout', LogoutController::class)->name('logout');
-});
+Route::inertia('/account/pending', 'auth/pending')->name('account.pending');               // AUTH-LOGIN-02
+Route::inertia('/account/unavailable', 'auth/account-unavailable')->name('account.unavailable'); // AUTH-LOGIN-03
 
 /*
 | Member portal: MBR-*
 */
-Route::middleware('auth')->prefix('member')->name('member.')->group(function () {
+Route::middleware(['auth', 'active'])->prefix('member')->name('member.')->group(function () {
     Route::inertia('/', 'member/dashboard')->name('dashboard');                    // MBR-DASH
     Route::inertia('/check-in/{session}', 'member/check-in')->name('check-in');    // MBR-CHECKIN
     Route::inertia('/hours', 'member/hours')->name('hours');                       // MBR-HOURS
@@ -78,7 +72,7 @@ Route::middleware('auth')->prefix('member')->name('member.')->group(function () 
 /*
 | Admin console: ADM-*
 */
-Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+Route::middleware(['auth', 'active', 'admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', DashboardController::class)->name('dashboard');                 // ADM-DASH
     Route::get('/members', [MemberController::class, 'index'])->name('members.index');  // ADM-MEM-01
     Route::inertia('/verifications', 'admin/verifications')->name('verifications'); // ADM-VER

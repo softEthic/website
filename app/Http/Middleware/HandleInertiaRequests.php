@@ -60,6 +60,7 @@ class HandleInertiaRequests extends Middleware
             ])->as("cms.{$locale}.v{$cms->version()}".($cms->previewing() !== null ? '.preview' : '')),
             'cmsPreview' => $cms->previewing() !== null,
             'adminCounts' => fn (): ?array => $request->user()?->isAdmin() ? $this->adminCounts() : null,
+            'status' => fn (): mixed => $request->session()->get('status'),
             'sidebarOpen' => $request->cookie('sidebar_state') !== 'false',
         ];
     }

@@ -8,6 +8,8 @@ return [
         'reset_password' => 'Choisir un nouveau mot de passe',
         'verify_email' => 'Vérifiez votre courriel',
         'pending' => 'Votre compte est en attente de vérification',
+        'confirm_password' => 'Confirmez votre mot de passe',
+        'unavailable' => 'Ce compte ne peut pas se connecter',
     ],
 
     'member' => [

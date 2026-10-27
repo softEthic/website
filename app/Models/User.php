@@ -6,6 +6,7 @@ use App\Enums\AccountStatus;
 use App\Enums\Role;
 use App\Enums\VerificationStatus;
 use Database\Factories\UserFactory;
+use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Contracts\Translation\HasLocalePreference;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
@@ -61,7 +62,7 @@ use Illuminate\Support\Carbon;
     'bio', 'linkedin_url', 'portfolio_url', 'is_listed_in_roster', 'notification_preferences',
 ])]
 #[Hidden(['password', 'remember_token', 'phone', 'address', 'rejection_reason'])]
-class User extends Authenticatable implements HasLocalePreference
+class User extends Authenticatable implements HasLocalePreference, MustVerifyEmail
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;

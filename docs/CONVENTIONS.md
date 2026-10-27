@@ -212,7 +212,8 @@ Wayfinder files are generated while `composer dev` runs, or with `php artisan wa
 
 ### Protect a page or action
 
-- Member-only routes go in the `auth` group; admin routes in the `['auth', 'admin']` group (`EnsureUserIsAdmin`).
+- Member-only routes go in the `['auth', 'active']` group; admin routes in `['auth', 'active', 'admin']`. `active` (`EnsureAccountIsActive`) signs out anyone whose account is pending, suspended or rejected, the same rule the login applies (`App\Support\AccountGate`).
+- Sign in, sign out, password reset, email verification and password confirmation come from **Fortify**: don't add routes for them. Their screens are set in `App\Providers\FortifyServiceProvider`.
 - Per-record rules (e.g. "only the project leader can edit") use a **Policy**.
 - Test both the allowed and forbidden cases.
 

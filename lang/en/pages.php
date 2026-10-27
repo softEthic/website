@@ -8,6 +8,8 @@ return [
         'reset_password' => 'Choose a new password',
         'verify_email' => 'Verify your email',
         'pending' => 'Your account is pending verification',
+        'confirm_password' => 'Confirm your password',
+        'unavailable' => 'This account can’t sign in',
     ],
 
     'member' => [

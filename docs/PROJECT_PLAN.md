@@ -79,15 +79,15 @@ Two more codes cover work that isn't a page:
 
 ```
 LANDING (public)                    AUTH                         MEMBER PORTAL (/member)            ADMIN CONSOLE (/admin)
-/                Home               /register     (3 steps)      /member            Dashboard       /admin                 Dashboard
+/                Home               /register     (5 steps)      /member            Dashboard       /admin                 Dashboard
 /about           About Us           /login                       /member/check-in/… Check-in (QR)   /admin/members         Members
 /projects        Projects           /forgot-password             /member/hours      My Hours        /admin/verifications   Verification queue
 /projects/:slug  Project detail     /reset-password/:token       /member/profile    Profile         /admin/attendance      Check-in sessions + live QR
 /events          Events             /email/verify                /member/skills     Skills          /admin/hours           Hours approvals + reports
 /events/:slug    Event detail       /account/pending             /member/projects   My Projects     /admin/events          Events + RSVPs
-/volunteer       Volunteer                                       /member/explore    Explore Projects/admin/projects        Projects
-/contact         Contact Us                                      /member/roster     Roster          /admin/content         CMS (landing pages)
-/code-of-conduct Legal pages                                     /member/playbook   Playbook        /admin/media           Media library
+/volunteer       Volunteer          /account/unavailable         /member/explore    Explore Projects/admin/projects        Projects
+/contact         Contact Us         /user/confirm-password       /member/roster     Roster          /admin/content         CMS (landing pages)
+/code-of-conduct Legal pages                                     /member/playbook   Playbook        /admin/content › Media Media library
 /privacy, /nda, /intellectual-property, /membership-terms          /member/settings   Settings        /admin/skills          Skill dictionary
                                                                  /member/lead/…     Leader tools    /admin/messages        Contact inbox
                                                                                                     /admin/settings        Settings, admins, audit log, health
