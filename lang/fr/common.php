@@ -6,6 +6,16 @@ return [
 
     'pending_count' => ':count en attente',
 
+    'days' => [
+        'monday' => 'lundi',
+        'tuesday' => 'mardi',
+        'wednesday' => 'mercredi',
+        'thursday' => 'jeudi',
+        'friday' => 'vendredi',
+        'saturday' => 'samedi',
+        'sunday' => 'dimanche',
+    ],
+
     'tagline' => 'Faire avancer Moncton grâce au bénévolat',
 
     'language' => [

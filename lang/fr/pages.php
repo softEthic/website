@@ -1,6 +1,35 @@
 <?php
 
 return [
+    'account' => [
+        'pending_description' => 'Merci de vous être inscrit! Un organisateur doit vous rencontrer une fois avant que vous puissiez vous connecter.',
+        'meetup_when' => 'Prochaine rencontre : chaque :day, :time',
+        'map' => 'Ouvrir la carte',
+        'bring_id' => 'Apportez une pièce d’identité avec photo émise par le gouvernement (permis de conduire, passeport…). C’est une vérification visuelle seulement : aucune copie n’est prise ni conservée.',
+        'after_verification' => 'Une fois vérifié, vous recevrez un courriel de bienvenue et pourrez',
+        'questions' => 'Des questions?',
+        'contact' => 'Contacter un organisateur',
+        'unavailable_description' => 'Ce compte ne peut pas se connecter pour le moment.',
+        'unavailable_help' => 'Si vous pensez qu’il s’agit d’une erreur, ou pour en savoir plus,',
+    ],
+
+    'forgot_password' => [
+        'description' => 'Entrez le courriel utilisé à l’inscription et nous vous enverrons un lien pour choisir un nouveau mot de passe.',
+        'submit' => 'M’envoyer un lien',
+        'back' => 'Retour à la connexion',
+    ],
+
+    'verify_email' => [
+        'description' => 'Nous vous avons envoyé un lien par courriel. Cliquez dessus pour confirmer votre adresse.',
+        'resend' => 'Renvoyer le lien',
+        'sent' => 'Un nouveau lien de vérification vous a été envoyé.',
+    ],
+
+    'confirm_password' => [
+        'description' => 'Cette action est sensible. Entrez votre mot de passe pour continuer.',
+        'submit' => 'Confirmer',
+    ],
+
     'register' => [
         'progress' => 'Étape :step sur :total',
         'steps' => [

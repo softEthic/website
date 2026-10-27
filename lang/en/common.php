@@ -6,6 +6,16 @@ return [
 
     'pending_count' => ':count waiting',
 
+    'days' => [
+        'monday' => 'Monday',
+        'tuesday' => 'Tuesday',
+        'wednesday' => 'Wednesday',
+        'thursday' => 'Thursday',
+        'friday' => 'Friday',
+        'saturday' => 'Saturday',
+        'sunday' => 'Sunday',
+    ],
+
     'tagline' => 'Empowering Moncton through volunteering',
 
     'language' => [

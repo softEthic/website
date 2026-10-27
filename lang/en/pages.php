@@ -1,6 +1,35 @@
 <?php
 
 return [
+    'account' => [
+        'pending_description' => 'Thanks for joining! An organizer needs to meet you once before you can sign in.',
+        'meetup_when' => 'Next meetup: every :day, :time',
+        'map' => 'Open the map',
+        'bring_id' => 'Bring a government-issued photo ID (driver’s licence, passport…). It’s a visual check only: no copy is taken or kept.',
+        'after_verification' => 'Once you’re verified, you’ll get a welcome email and can',
+        'questions' => 'Questions?',
+        'contact' => 'Contact an organizer',
+        'unavailable_description' => 'This account can’t sign in right now.',
+        'unavailable_help' => 'If you think this is a mistake, or want to know more,',
+    ],
+
+    'forgot_password' => [
+        'description' => 'Enter the email you registered with and we’ll send you a link to choose a new password.',
+        'submit' => 'Email me a reset link',
+        'back' => 'Back to sign in',
+    ],
+
+    'verify_email' => [
+        'description' => 'We sent a link to your email. Click it to confirm your address.',
+        'resend' => 'Send the link again',
+        'sent' => 'A new verification link has been emailed to you.',
+    ],
+
+    'confirm_password' => [
+        'description' => 'This is a sensitive action. Please enter your password to continue.',
+        'submit' => 'Confirm',
+    ],
+
     'register' => [
         'progress' => 'Step :step of :total',
         'steps' => [
