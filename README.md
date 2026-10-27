@@ -37,7 +37,7 @@ git clone git@github.com:Civic-Tech-Moncton/website.git
 cd website
 composer setup          # installs PHP + JS deps, creates .env, migrates, links storage, builds assets
 php artisan db:seed     # demo accounts and website content (see below)
-composer dev            # app server, queue worker, logs and Vite together
+composer dev            # app server, queue worker, logs, Vite (and Mailpit when installed)
 ```
 
 Open <http://localhost:8000>.
@@ -69,11 +69,21 @@ post_max_size = 30M
 
 ### Email
 
-Emails (password reset, email verification, later registration and hours notifications) are queued and sent by the queue worker that `composer dev` runs. Locally they go to a mail catcher instead of real inboxes:
+Emails (password reset, email verification, Join Us confirmations, later hours notifications) are queued and sent by the queue worker that `composer dev` runs. Locally they go to **[Mailpit](https://mailpit.axllent.org/)**, a mail catcher that keeps every email in a web inbox instead of delivering it.
 
-- **[Mailpit](https://mailpit.axllent.org/)**: run `mailpit` (or `docker run -p 1025:1025 -p 8025:8025 axllent/mailpit`) and open <http://localhost:8025>. `.env.example` already points at it (`MAIL_PORT=1025`).
-- **Laravel Herd**: use Herd's mail service and copy its port into `MAIL_PORT`.
-- **No catcher:** set `MAIL_MAILER=log` and read the emails in `storage/logs/laravel.log`.
+1. **Install Mailpit once:** `brew install mailpit` on macOS (see [its install guide](https://mailpit.axllent.org/docs/install/) for Linux and Windows).
+2. **Run `composer dev`.** When Mailpit is installed, it starts as a fifth process called `mail`, next to `server`, `queue`, `logs` and `vite` (`php artisan dev:list` shows them).
+3. **Open the inbox** at <http://localhost:8025>. `.env.example` already sends mail there (`MAIL_MAILER=smtp`, `MAIL_PORT=1025`).
+
+To try it, request a password reset at <http://localhost:8000/forgot-password> for `admin@civictechmoncton.test`.
+
+Other options:
+
+- **Docker instead of installing:** `docker run -p 1025:1025 -p 8025:8025 axllent/mailpit`.
+- **Laravel Herd:** use Herd's mail service and copy its port into `MAIL_PORT`.
+- **No mail catcher:** set `MAIL_MAILER=log` and read the emails in `storage/logs/laravel.log`.
+
+After changing `MAIL_*` in `.env`, restart `composer dev`: the queue worker keeps the settings it started with.
 
 Templates live in `resources/views/vendor/mail` (CTM theme: `html/themes/ctm.css`), and the wording lives in `lang/{en,fr}/mail.php`. Each member gets emails in their own language.
 
@@ -91,7 +101,7 @@ Uninstall the old **PHP IntelliSense** extension (`zobo.php-intellisense`) if yo
 
 | Command                | What it does                                             |
 | ---------------------- | -------------------------------------------------------- |
-| `composer dev`         | Run everything for local development                     |
+| `composer dev`         | Run everything for local development (incl. Mailpit)     |
 | `composer test`        | Pint (style), PHPStan (static analysis) and Pest (tests) |
 | `composer lint`        | Auto-fix PHP code style                                  |
 | `pnpm run check`       | Lint and format check for JS/TS/CSS                      |

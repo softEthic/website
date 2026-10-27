@@ -7,11 +7,13 @@ use App\Cms\CmsSchema;
 use App\Cms\MediaUsage;
 use App\Models\CmsDocument;
 use Carbon\CarbonImmutable;
+use Illuminate\Foundation\DevCommands;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
+use Symfony\Component\Process\ExecutableFinder;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -31,6 +33,18 @@ class AppServiceProvider extends ServiceProvider
     {
         $this->configureDefaults();
         $this->configureRouteBindings();
+        $this->configureDevCommands();
+    }
+
+    /**
+     * `composer dev` also runs Mailpit (the local mail catcher, inbox at
+     * http://localhost:8025) as the `mail` process when it's installed.
+     */
+    protected function configureDevCommands(): void
+    {
+        if ((new ExecutableFinder)->find('mailpit') !== null) {
+            DevCommands::register('mailpit', 'mail')->pink();
+        }
     }
 
     /**
