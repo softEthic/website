@@ -5,6 +5,8 @@ namespace App\Models;
 use App\Enums\AccountStatus;
 use App\Enums\Role;
 use App\Enums\VerificationStatus;
+use App\Notifications\ResetPasswordNotification;
+use App\Notifications\VerifyEmailNotification;
 use Database\Factories\UserFactory;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Contracts\Translation\HasLocalePreference;
@@ -126,6 +128,24 @@ class User extends Authenticatable implements HasLocalePreference, MustVerifyEma
         return in_array($this->locale, $supported, true)
             ? (string) $this->locale
             : (string) config('app.fallback_locale');
+    }
+
+    /**
+     * Branded, queued and translated (PLT-APP-10).
+     *
+     * @param  string  $token
+     */
+    public function sendPasswordResetNotification(#[\SensitiveParameter] $token): void
+    {
+        $this->notify(new ResetPasswordNotification($token));
+    }
+
+    /**
+     * Branded, queued and translated (PLT-APP-10).
+     */
+    public function sendEmailVerificationNotification(): void
+    {
+        $this->notify(new VerifyEmailNotification);
     }
 
     /**

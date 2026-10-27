@@ -67,6 +67,16 @@ upload_max_filesize = 25M
 post_max_size = 30M
 ```
 
+### Email
+
+Emails (password reset, email verification, later registration and hours notifications) are queued and sent by the queue worker that `composer dev` runs. Locally they go to a mail catcher instead of real inboxes:
+
+- **[Mailpit](https://mailpit.axllent.org/)**: run `mailpit` (or `docker run -p 1025:1025 -p 8025:8025 axllent/mailpit`) and open <http://localhost:8025>. `.env.example` already points at it (`MAIL_PORT=1025`).
+- **Laravel Herd**: use Herd's mail service and copy its port into `MAIL_PORT`.
+- **No catcher:** set `MAIL_MAILER=log` and read the emails in `storage/logs/laravel.log`.
+
+Templates live in `resources/views/vendor/mail` (CTM theme: `html/themes/ctm.css`), and the wording lives in `lang/{en,fr}/mail.php`. Each member gets emails in their own language.
+
 ### Using another database
 
 SQLite is the default. To use MySQL or PostgreSQL, set `DB_CONNECTION`, `DB_HOST`, `DB_DATABASE`, etc. in `.env` and run `php artisan migrate --seed`. Code must work on all three.
