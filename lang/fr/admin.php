@@ -1,6 +1,35 @@
 <?php
 
 return [
+    'emails' => [
+        'title' => 'Courriels',
+        'description' => 'Tous les courriels envoyés par la plateforme. Prévisualisez-les tels que les membres les reçoivent, en anglais et en français.',
+        'preview' => 'Aperçu',
+        'back' => 'Retour aux paramètres',
+        'sent_when' => 'Envoyé quand',
+        'language' => 'Langue',
+        'frame_title' => 'Aperçu du courriel',
+        'sample_note' => 'Affiché avec des personnes fictives. Rien n’est envoyé.',
+        'list' => [
+            'reset-password' => [
+                'name' => 'Réinitialisation du mot de passe',
+                'sent_when' => 'Quelqu’un utilise « Mot de passe oublié? »',
+            ],
+            'verify-email' => [
+                'name' => 'Confirmez votre courriel',
+                'sent_when' => 'Un membre s’inscrit ou demande un nouveau lien',
+            ],
+            'registration-received' => [
+                'name' => 'Nous avons reçu votre demande',
+                'sent_when' => 'Un membre envoie le formulaire d’adhésion',
+            ],
+            'new-registration' => [
+                'name' => 'Quelqu’un veut se joindre',
+                'sent_when' => 'Un membre envoie le formulaire d’adhésion (à chaque organisateur actif)',
+            ],
+        ],
+    ],
+
     'settings' => [
         'site_title' => 'Paramètres du site',
         'site_description' => 'Détails de la rencontre, contact et liens utilisés sur le site, les écrans d’inscription et les courriels.',

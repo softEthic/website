@@ -698,12 +698,13 @@ This was done directly by the technical lead so volunteers start from a working 
 
 #### `ADM-SET`: Settings · route `/admin/settings`
 
-| ID         | Task                                                                 | Kind    | Layer | Size  |
-| ---------- | -------------------------------------------------------------------- | ------- | ----- | ----- |
-| ADM-SET-01 | Site settings card linking to the `site` global editor               | section | FS    | XS ⭐ |
-| ADM-SET-02 | Admins and roles management                                          | section | FS    | S 🔒  |
-| ADM-SET-03 | Audit log viewer (filter by actor, action, date)                     | section | FS    | S     |
-| ADM-SET-04 | System health: app version, queue, failed jobs, storage, last backup | section | FS    | S     |
+| ID         | Task                                                                                | Kind    | Layer | Size  |
+| ---------- | ----------------------------------------------------------------------------------- | ------- | ----- | ----- |
+| ADM-SET-01 | Site settings card linking to the `site` global editor                              | section | FS    | XS ⭐ |
+| ADM-SET-02 | Admins and roles management                                                         | section | FS    | S 🔒  |
+| ADM-SET-03 | Audit log viewer (filter by actor, action, date)                                    | section | FS    | S     |
+| ADM-SET-04 | System health: app version, queue, failed jobs, storage, last backup                | section | FS    | S     |
+| ADM-SET-05 | Email previews: every email the platform sends, in EN and FR (requested 2026-10-27) | section | FS    | S     |
 
 ---
 

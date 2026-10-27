@@ -17,12 +17,12 @@
     <h1>Email previews</h1>
     <p>Local only. Each link renders the email as members get it, with sample people. Templates: <code>resources/views/vendor/mail</code>, <code>resources/views/vendor/notifications</code>; wording: <code>lang/{en,fr}/mail.php</code>.</p>
     <table>
-        @foreach ($emails as $key => $description)
+        @foreach ($emails as $email)
             <tr>
-                <td>{{ $description }}</td>
+                <td><strong>{{ $email['name'] }}</strong><br><small>{{ $email['sentWhen'] }}</small></td>
                 <td>
                     @foreach ($locales as $locale)
-                        <a href="{{ route('dev.mail.show', ['email' => $key, 'locale' => $locale]) }}">{{ strtoupper($locale) }}</a>
+                        <a href="{{ route('dev.mail.show', ['email' => $email['key'], 'locale' => $locale]) }}">{{ strtoupper($locale) }}</a>
                     @endforeach
                 </td>
             </tr>

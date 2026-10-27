@@ -16,7 +16,7 @@ _Last updated: 2026-10-27. Update this file in the PR that moves a task (or rege
 | [Public website](#public-website) | 40       | 3       | 0            | 0              | 37       |
 | [Auth](#auth)                     | 22       | 22      | 0            | 0              | 0        |
 | [Members](#members)               | 37       | 1       | 0            | 0              | 36       |
-| [Admin](#admin)                   | 47       | 14      | 0            | 0              | 33       |
+| [Admin](#admin)                   | 48       | 15      | 0            | 0              | 33       |
 
 ## Public website
 
@@ -183,3 +183,4 @@ _Last updated: 2026-10-27. Update this file in the PR that moves a task (or rege
 |                                              |        | Admins list                                  | [ADM-SET-02](https://github.com/Civic-Tech-Moncton/website/issues/204)                                                                         | ⬜ To do |
 |                                              |        | Audit log viewer                             | [ADM-SET-03](https://github.com/Civic-Tech-Moncton/website/issues/205)                                                                         | ⬜ To do |
 |                                              |        | System health                                | [ADM-SET-04](https://github.com/Civic-Tech-Moncton/website/issues/206)                                                                         | ⬜ To do |
+|                                              |        | Email previews                               | [ADM-SET-05](https://github.com/Civic-Tech-Moncton/website/issues/243)                                                                         | ✅ Done  |

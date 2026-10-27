@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\ContentController;
 use App\Http\Controllers\Admin\ContentPublishController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\EmailPreviewController;
 use App\Http\Controllers\Admin\MediaLibraryController;
 use App\Http\Controllers\Admin\MemberController;
 use App\Http\Controllers\Admin\SettingsController;
@@ -118,6 +119,8 @@ Route::middleware(['auth', 'active', 'admin'])->prefix('admin')->name('admin.')-
     Route::inertia('/skills', 'admin/skills')->name('skills');                 // ADM-SKILL-01
     Route::inertia('/messages', 'admin/messages')->name('messages');           // ADM-MSG-01
     Route::get('/settings', SettingsController::class)->name('settings');           // ADM-SET-01
+    Route::get('/settings/emails/{email}', [EmailPreviewController::class, 'show'])->name('emails.show');          // ADM-SET-05
+    Route::get('/settings/emails/{email}/render', [EmailPreviewController::class, 'render'])->name('emails.render'); // ADM-SET-05
 });
 
 if (app()->isLocal()) {

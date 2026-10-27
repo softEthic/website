@@ -85,7 +85,7 @@ Other options:
 
 After changing `MAIL_*` in `.env`, restart `composer dev`: the queue worker keeps the settings it started with.
 
-**Preview every email without sending it:** open <http://localhost:8000/dev/mail> (local only). It lists each email the app sends, with English and French links that render it in the browser. Edit and refresh to tweak the design.
+**Preview every email without sending it:** admins have **Settings › Emails** (`/admin/settings`), and locally you can also open <http://localhost:8000/dev/mail> without signing in. It lists each email the app sends, with English and French links that render it in the browser. Edit and refresh to tweak the design.
 
 | Email                    | Sent when                                            |
 | ------------------------ | ---------------------------------------------------- |

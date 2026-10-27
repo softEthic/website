@@ -100,7 +100,7 @@ F = {
   ("Volunteer hours", "Page", [("Approvals queue", ["ADM-HRS-01"]), ("Approve / adjust / reject", ["ADM-HRS-02"]), ("Reports and export", ["ADM-HRS-03"])]),
   ("Events", "Page", [("Events table", ["ADM-EVT-01"]), ("Create / edit event", ["ADM-EVT-02"]), ("RSVPs and export", ["ADM-EVT-03"])]),
   ("Projects", "Page", [("Projects table", ["ADM-PROJ-01"]), ("Create / edit project", ["ADM-PROJ-02"]), ("Team and applications", ["ADM-PROJ-03"])]),
-  ("Skills, messages, settings", "Page", [("Skill dictionary", ["ADM-SKILL-01"]), ("Contact inbox", ["ADM-MSG-01"]), ("Site settings card", ["ADM-SET-01"]), ("Admins list", ["ADM-SET-02"]), ("Audit log viewer", ["ADM-SET-03"]), ("System health", ["ADM-SET-04"])]),
+  ("Skills, messages, settings", "Page", [("Skill dictionary", ["ADM-SKILL-01"]), ("Contact inbox", ["ADM-MSG-01"]), ("Site settings card", ["ADM-SET-01"]), ("Admins list", ["ADM-SET-02"]), ("Audit log viewer", ["ADM-SET-03"]), ("System health", ["ADM-SET-04"]), ("Email previews", ["ADM-SET-05"])]),
 ],
 }
 

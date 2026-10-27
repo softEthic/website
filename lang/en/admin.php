@@ -1,6 +1,35 @@
 <?php
 
 return [
+    'emails' => [
+        'title' => 'Emails',
+        'description' => 'Every email the platform sends. Preview them as members get them, in English and French.',
+        'preview' => 'Preview',
+        'back' => 'Back to settings',
+        'sent_when' => 'Sent when',
+        'language' => 'Language',
+        'frame_title' => 'Email preview',
+        'sample_note' => 'Shown with sample people. Nothing is sent.',
+        'list' => [
+            'reset-password' => [
+                'name' => 'Password reset',
+                'sent_when' => 'Someone uses “Forgot your password?”',
+            ],
+            'verify-email' => [
+                'name' => 'Confirm your email',
+                'sent_when' => 'A member registers, or asks for a new link',
+            ],
+            'registration-received' => [
+                'name' => 'We received your request',
+                'sent_when' => 'A member submits the Join Us form',
+            ],
+            'new-registration' => [
+                'name' => 'Someone wants to join',
+                'sent_when' => 'A member submits the Join Us form (to every active organizer)',
+            ],
+        ],
+    ],
+
     'settings' => [
         'site_title' => 'Site settings',
         'site_description' => 'Meetup details, contact and links used across the website, the registration screens and emails.',
