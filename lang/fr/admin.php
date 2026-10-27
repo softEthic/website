@@ -1,6 +1,19 @@
 <?php
 
 return [
+    'dashboard' => [
+        'title' => 'Tableau de bord',
+        'members' => 'Membres inscrits',
+        'members_footer' => ':active actifs · :new inscrits ces 30 derniers jours',
+        'pending' => 'Vérifications en attente',
+        'pending_footer' => 'La plus ancienne attend depuis :days jours',
+        'pending_none' => 'Personne n’attend',
+        'pending_link' => 'Ouvrir la file de vérification',
+        'mau' => 'Utilisateurs actifs du mois',
+        'mau_footer' => ':percent % des :total membres actifs, 30 derniers jours',
+        'mau_empty' => 'Aucun membre actif pour l’instant',
+    ],
+
     'content' => [
         'tabs_pages' => 'Pages',
         'tabs_media' => 'Médias',

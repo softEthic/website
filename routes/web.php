@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\ContentController;
 use App\Http\Controllers\Admin\ContentPublishController;
+use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\MediaLibraryController;
 use App\Http\Controllers\Auth\LogoutController;
 use App\Http\Controllers\Landing\PageController;
@@ -77,7 +78,7 @@ Route::middleware('auth')->prefix('member')->name('member.')->group(function () 
 | Admin console: ADM-*
 */
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
-    Route::inertia('/', 'admin/dashboard')->name('dashboard');                 // ADM-DASH
+    Route::get('/', DashboardController::class)->name('dashboard');                 // ADM-DASH
     Route::inertia('/members', 'admin/members')->name('members');              // ADM-MEM
     Route::inertia('/verifications', 'admin/verifications')->name('verifications'); // ADM-VER
     Route::inertia('/attendance', 'admin/attendance')->name('attendance');     // ADM-ATT

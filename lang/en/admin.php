@@ -1,6 +1,19 @@
 <?php
 
 return [
+    'dashboard' => [
+        'title' => 'Dashboard',
+        'members' => 'Registered members',
+        'members_footer' => ':active active · :new joined in the last 30 days',
+        'pending' => 'Pending verifications',
+        'pending_footer' => 'Oldest has waited :days days',
+        'pending_none' => 'Nobody is waiting',
+        'pending_link' => 'Open the verification queue',
+        'mau' => 'Monthly active users',
+        'mau_footer' => ':percent% of :total active members, last 30 days',
+        'mau_empty' => 'No active members yet',
+    ],
+
     'content' => [
         'tabs_pages' => 'Pages',
         'tabs_media' => 'Media',
