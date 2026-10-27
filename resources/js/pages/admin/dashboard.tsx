@@ -76,7 +76,7 @@ function StatCards({ stats }: { stats: DashboardStats }) {
                     <Button
                         variant="ghost"
                         size="icon-sm"
-                        render={<Link href={admin.verifications.url()} />}
+                        render={<Link href={admin.verifications.index.url()} />}
                         aria-label={t('admin.dashboard.pending_link')}
                     >
                         <IconArrowRight />

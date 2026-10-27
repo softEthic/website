@@ -1,6 +1,38 @@
 <?php
 
 return [
+    'verifications' => [
+        'description' => 'People who joined and wait to be verified in person, oldest first.',
+        'id_reminder' => 'At the meetup, check that the photo ID matches the member’s first and last name. Don’t copy or keep the ID.',
+        'id_check' => 'Check that the photo ID shows: :first :last.',
+        'search' => 'Search by name, email or phone',
+        'empty' => 'Nobody is waiting for verification.',
+        'phone' => 'Phone',
+        'teams' => 'Impact teams',
+        'availability' => 'Availability',
+        'hours' => ':hours h / week',
+        'registered' => 'Registered',
+        'registered_on' => 'Registered on :date',
+        'email_confirmed' => 'Email confirmed',
+        'email_unconfirmed' => 'Email not confirmed',
+        'commitments' => 'Commitments',
+        'verify' => 'Verify',
+        'verify_confirm' => 'Verify :name?',
+        'verify_help' => 'Only after checking their photo ID in person. They can sign in right away.',
+        'reject' => 'Reject',
+        'reject_title' => 'Reject :name’s registration?',
+        'reject_help' => 'Their account stays inactive. The reason is kept for organizers.',
+        'reason' => 'Reason',
+        'flash' => [
+            'verified' => ':name is verified and can now sign in.',
+            'already_verified' => ':name was already verified.',
+            'rejected' => ':name’s registration was rejected.',
+        ],
+        'errors' => [
+            'already_verified' => 'This member is already verified. Suspend them from the members page instead.',
+        ],
+    ],
+
     'emails' => [
         'title' => 'Emails',
         'description' => 'Every email the platform sends. Preview them as members get them, in English and French.',

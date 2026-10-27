@@ -38,7 +38,7 @@ export const adminNav: NavGroup[] = [
             },
             {
                 titleKey: 'nav.admin.verifications',
-                href: admin.verifications.url(),
+                href: admin.verifications.index.url(),
                 icon: IconShieldCheck,
                 countKey: 'verifications',
                 task: 'ADM-VER',

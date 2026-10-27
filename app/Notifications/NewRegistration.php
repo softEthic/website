@@ -35,6 +35,6 @@ class NewRegistration extends Notification implements ShouldQueue
         return (new MailMessage)
             ->subject(__('mail.new_registration.subject', ['name' => $this->member->name]))
             ->line(__('mail.new_registration.intro', ['name' => $this->member->name]))
-            ->action(__('mail.new_registration.action'), route('admin.verifications'));
+            ->action(__('mail.new_registration.action'), route('admin.verifications.index'));
     }
 }

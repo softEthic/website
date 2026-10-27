@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\EmailPreviewController;
 use App\Http\Controllers\Admin\MediaLibraryController;
 use App\Http\Controllers\Admin\MemberController;
 use App\Http\Controllers\Admin\SettingsController;
+use App\Http\Controllers\Admin\VerificationController;
 use App\Http\Controllers\Auth\ConfirmEmailController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Landing\PageController;
@@ -84,7 +85,9 @@ Route::middleware(['auth', 'active'])->prefix('member')->name('member.')->group(
 Route::middleware(['auth', 'active', 'admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', DashboardController::class)->name('dashboard');                 // ADM-DASH
     Route::get('/members', [MemberController::class, 'index'])->name('members.index');  // ADM-MEM-01
-    Route::inertia('/verifications', 'admin/verifications')->name('verifications'); // ADM-VER
+    Route::get('/verifications', [VerificationController::class, 'index'])->name('verifications.index');                    // ADM-VER-01
+    Route::post('/verifications/{member}/verify', [VerificationController::class, 'verify'])->name('verifications.verify');   // ADM-VER-02
+    Route::post('/verifications/{member}/reject', [VerificationController::class, 'reject'])->name('verifications.reject');   // ADM-VER-02
     Route::inertia('/attendance', 'admin/attendance')->name('attendance');     // ADM-ATT
     Route::inertia('/hours', 'admin/hours')->name('hours');                    // ADM-HRS
     Route::inertia('/events', 'admin/events')->name('events');                 // ADM-EVT

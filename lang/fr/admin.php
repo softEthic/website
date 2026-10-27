@@ -1,6 +1,38 @@
 <?php
 
 return [
+    'verifications' => [
+        'description' => 'Les personnes inscrites qui attendent d’être vérifiées en personne, les plus anciennes d’abord.',
+        'id_reminder' => 'À la rencontre, vérifiez que la pièce d’identité avec photo correspond au prénom et au nom du membre. Ne copiez ni ne conservez la pièce.',
+        'id_check' => 'Vérifiez que la pièce d’identité indique : :first :last.',
+        'search' => 'Rechercher par nom, courriel ou téléphone',
+        'empty' => 'Personne n’attend de vérification.',
+        'phone' => 'Téléphone',
+        'teams' => 'Équipes',
+        'availability' => 'Disponibilité',
+        'hours' => ':hours h / semaine',
+        'registered' => 'Inscription',
+        'registered_on' => 'Inscrit le :date',
+        'email_confirmed' => 'Courriel confirmé',
+        'email_unconfirmed' => 'Courriel non confirmé',
+        'commitments' => 'Engagements',
+        'verify' => 'Vérifier',
+        'verify_confirm' => 'Vérifier :name?',
+        'verify_help' => 'Seulement après avoir vu sa pièce d’identité en personne. Le membre pourra se connecter tout de suite.',
+        'reject' => 'Refuser',
+        'reject_title' => 'Refuser l’inscription de :name?',
+        'reject_help' => 'Le compte reste inactif. La raison est conservée pour les organisateurs.',
+        'reason' => 'Raison',
+        'flash' => [
+            'verified' => ':name est vérifié et peut maintenant se connecter.',
+            'already_verified' => ':name était déjà vérifié.',
+            'rejected' => 'L’inscription de :name a été refusée.',
+        ],
+        'errors' => [
+            'already_verified' => 'Ce membre est déjà vérifié. Suspendez-le plutôt depuis la page des membres.',
+        ],
+    ],
+
     'emails' => [
         'title' => 'Courriels',
         'description' => 'Tous les courriels envoyés par la plateforme. Prévisualisez-les tels que les membres les reçoivent, en anglais et en français.',

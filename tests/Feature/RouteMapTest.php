@@ -43,7 +43,7 @@ dataset('member pages', [
 dataset('admin pages', [
     'dashboard' => ['/admin', 'admin/dashboard'],
     'members' => ['/admin/members', 'admin/members/index'],
-    'verifications' => ['/admin/verifications', 'admin/verifications'],
+    'verifications' => ['/admin/verifications', 'admin/verifications/index'],
     'attendance' => ['/admin/attendance', 'admin/attendance'],
     'hours' => ['/admin/hours', 'admin/hours'],
     'events' => ['/admin/events', 'admin/events'],
