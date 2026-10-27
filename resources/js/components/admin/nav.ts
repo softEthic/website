@@ -32,7 +32,7 @@ export const adminNav: NavGroup[] = [
         items: [
             {
                 titleKey: 'nav.admin.members',
-                href: admin.members.url(),
+                href: admin.members.index.url(),
                 icon: IconUsers,
                 task: 'ADM-MEM',
             },
@@ -40,6 +40,7 @@ export const adminNav: NavGroup[] = [
                 titleKey: 'nav.admin.verifications',
                 href: admin.verifications.url(),
                 icon: IconShieldCheck,
+                countKey: 'verifications',
                 task: 'ADM-VER',
             },
             {

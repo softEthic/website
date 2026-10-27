@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\ContentController;
 use App\Http\Controllers\Admin\ContentPublishController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\MediaLibraryController;
+use App\Http\Controllers\Admin\MemberController;
 use App\Http\Controllers\Auth\LogoutController;
 use App\Http\Controllers\Landing\PageController;
 use App\Http\Controllers\LocaleController;
@@ -79,7 +80,7 @@ Route::middleware('auth')->prefix('member')->name('member.')->group(function () 
 */
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', DashboardController::class)->name('dashboard');                 // ADM-DASH
-    Route::inertia('/members', 'admin/members')->name('members');              // ADM-MEM
+    Route::get('/members', [MemberController::class, 'index'])->name('members.index');  // ADM-MEM-01
     Route::inertia('/verifications', 'admin/verifications')->name('verifications'); // ADM-VER
     Route::inertia('/attendance', 'admin/attendance')->name('attendance');     // ADM-ATT
     Route::inertia('/hours', 'admin/hours')->name('hours');                    // ADM-HRS

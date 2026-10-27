@@ -1,6 +1,52 @@
 <?php
 
 return [
+    'table' => [
+        'search' => 'Search…',
+        'selected' => ':count selected',
+        'select_all' => 'Select all rows on this page',
+        'select_row' => 'Select row',
+        'no_results' => 'No results',
+        'showing' => ':from–:to of :total',
+        'per_page' => 'Rows per page',
+        'previous' => 'Previous',
+        'next' => 'Next',
+        'page' => 'Page :page',
+    ],
+
+    'members' => [
+        'description' => 'Everyone who has joined Civic Tech Moncton, with their status and activity.',
+        'search' => 'Search by name or email',
+        'empty' => 'No members match these filters.',
+        'never' => 'Never',
+        'columns' => [
+            'member' => 'Member',
+            'status' => 'Status',
+            'joined' => 'Joined',
+            'last_active' => 'Last active',
+        ],
+        'filters' => [
+            'all' => 'All',
+            'pending' => 'Pending',
+            'active' => 'Active',
+            'suspended' => 'Suspended',
+        ],
+        'account_statuses' => [
+            'pending' => 'Pending',
+            'active' => 'Active',
+            'suspended' => 'Suspended',
+        ],
+        'verification_statuses' => [
+            'pending_verification' => 'Pending verification',
+            'verified_manual' => 'Verified',
+            'rejected' => 'Rejected',
+        ],
+        'roles' => [
+            'member' => 'Member',
+            'admin' => 'Admin',
+        ],
+    ],
+
     'dashboard' => [
         'title' => 'Dashboard',
         'members' => 'Registered members',

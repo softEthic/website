@@ -1,4 +1,4 @@
-import { Head } from '@inertiajs/react';
+import { Head, setLayoutProps } from '@inertiajs/react';
 import { IconListTree } from '@tabler/icons-react';
 import { useState } from 'react';
 import { DocumentOutline } from '@/components/app/cms/document-outline';
@@ -28,6 +28,8 @@ export default function Edit(props: CmsEditorProps) {
     const { t } = useTranslation();
     const [layout, setLayout] = useState<CmsEditorLayout>(props.layout);
     const { document, path, screen, breadcrumbs } = props;
+
+    setLayoutProps({ breadcrumbs: [{ label: document.label }] });
 
     function changeLayout(next: CmsEditorLayout) {
         setLayout(next);

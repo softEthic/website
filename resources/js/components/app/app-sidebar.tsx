@@ -9,6 +9,7 @@ import {
     SidebarGroupLabel,
     SidebarHeader,
     SidebarMenu,
+    SidebarMenuBadge,
     SidebarMenuButton,
     SidebarMenuItem,
     SidebarRail,
@@ -30,7 +31,7 @@ type AppSidebarProps = {
  */
 export function AppSidebar({ groups, homeHref, portalKey }: AppSidebarProps) {
     const { t } = useTranslation();
-    const { url } = usePage();
+    const { url, props } = usePage();
 
     return (
         <Sidebar collapsible="icon">
@@ -76,6 +77,30 @@ export function AppSidebar({ groups, homeHref, portalKey }: AppSidebarProps) {
                                             <item.icon />
                                             <span>{t(item.titleKey)}</span>
                                         </SidebarMenuButton>
+                                        {item.countKey &&
+                                            (props.adminCounts?.[
+                                                item.countKey
+                                            ] ?? 0) > 0 && (
+                                                <SidebarMenuBadge
+                                                    aria-label={t(
+                                                        'common.pending_count',
+                                                        {
+                                                            count:
+                                                                props
+                                                                    .adminCounts?.[
+                                                                    item
+                                                                        .countKey
+                                                                ] ?? 0,
+                                                        },
+                                                    )}
+                                                >
+                                                    {
+                                                        props.adminCounts?.[
+                                                            item.countKey
+                                                        ]
+                                                    }
+                                                </SidebarMenuBadge>
+                                            )}
                                     </SidebarMenuItem>
                                 ))}
                             </SidebarMenu>

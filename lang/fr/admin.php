@@ -1,6 +1,52 @@
 <?php
 
 return [
+    'table' => [
+        'search' => 'Rechercher…',
+        'selected' => ':count sélectionné(s)',
+        'select_all' => 'Sélectionner toutes les lignes de cette page',
+        'select_row' => 'Sélectionner la ligne',
+        'no_results' => 'Aucun résultat',
+        'showing' => ':from–:to sur :total',
+        'per_page' => 'Lignes par page',
+        'previous' => 'Précédent',
+        'next' => 'Suivant',
+        'page' => 'Page :page',
+    ],
+
+    'members' => [
+        'description' => 'Toutes les personnes qui ont rejoint Civic Tech Moncton, avec leur statut et leur activité.',
+        'search' => 'Rechercher par nom ou courriel',
+        'empty' => 'Aucun membre ne correspond à ces filtres.',
+        'never' => 'Jamais',
+        'columns' => [
+            'member' => 'Membre',
+            'status' => 'Statut',
+            'joined' => 'Inscription',
+            'last_active' => 'Dernière activité',
+        ],
+        'filters' => [
+            'all' => 'Tous',
+            'pending' => 'En attente',
+            'active' => 'Actifs',
+            'suspended' => 'Suspendus',
+        ],
+        'account_statuses' => [
+            'pending' => 'En attente',
+            'active' => 'Actif',
+            'suspended' => 'Suspendu',
+        ],
+        'verification_statuses' => [
+            'pending_verification' => 'Vérification en attente',
+            'verified_manual' => 'Vérifié',
+            'rejected' => 'Refusé',
+        ],
+        'roles' => [
+            'member' => 'Membre',
+            'admin' => 'Admin',
+        ],
+    ],
+
     'dashboard' => [
         'title' => 'Tableau de bord',
         'members' => 'Membres inscrits',

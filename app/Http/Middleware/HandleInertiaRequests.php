@@ -3,6 +3,8 @@
 namespace App\Http\Middleware;
 
 use App\Cms\Cms;
+use App\Enums\VerificationStatus;
+use App\Models\User;
 use App\Support\Translations;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\App;
@@ -57,7 +59,21 @@ class HandleInertiaRequests extends Middleware
                 'announcement' => $cms->global('announcement'),
             ])->as("cms.{$locale}.v{$cms->version()}".($cms->previewing() !== null ? '.preview' : '')),
             'cmsPreview' => $cms->previewing() !== null,
+            'adminCounts' => fn (): ?array => $request->user()?->isAdmin() ? $this->adminCounts() : null,
             'sidebarOpen' => $request->cookie('sidebar_state') !== 'false',
+        ];
+    }
+
+    /**
+     * Pending work shown as admin sidebar badges (ADM-SHELL-01). Hours and
+     * messages are added when their data exists.
+     *
+     * @return array{verifications: int}
+     */
+    private function adminCounts(): array
+    {
+        return [
+            'verifications' => User::query()->where('verification_status', VerificationStatus::PendingVerification)->count(),
         ];
     }
 }

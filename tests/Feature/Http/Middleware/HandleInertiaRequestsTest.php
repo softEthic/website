@@ -38,3 +38,16 @@ it('shares only safe fields of the signed-in user', function () {
         ->assertInertia(fn (Assert $page) => $page
             ->where('auth.user', fn ($shared) => array_keys(collect($shared)->all()) === ['id', 'name', 'email', 'role']));
 });
+
+it('shares pending work counts with admins only', function () {
+    User::factory()->pending()->count(2)->create();
+    User::factory()->rejected()->create();
+
+    $this->actingAs(User::factory()->admin()->create())
+        ->get('/admin')
+        ->assertInertia(fn (Assert $page) => $page->where('adminCounts', ['verifications' => 2]));
+
+    $this->actingAs(User::factory()->create())
+        ->get('/member/playbook')
+        ->assertInertia(fn (Assert $page) => $page->where('adminCounts', null));
+});

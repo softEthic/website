@@ -4,6 +4,8 @@ return [
     'app_name' => 'Civic Tech Moncton',
     'cms_preview' => 'Preview: you are seeing unpublished changes.',
 
+    'pending_count' => ':count waiting',
+
     'tagline' => 'Empowering Moncton through volunteering',
 
     'language' => [

@@ -4,6 +4,8 @@ return [
     'app_name' => 'Civic Tech Moncton',
     'cms_preview' => 'Aperçu : vous voyez des changements non publiés.',
 
+    'pending_count' => ':count en attente',
+
     'tagline' => 'Faire avancer Moncton grâce au bénévolat',
 
     'language' => [
