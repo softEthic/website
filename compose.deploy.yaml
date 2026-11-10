@@ -1,0 +1,79 @@
+# Staging/production stack for Coolify's "Docker Compose" build pack
+# (PLT-CI-02). Not for local development: use `composer dev` instead.
+#
+# Coolify shows every ${VARIABLE} below under Environment Variables; the
+# value after ":-" is the default, and ":?" marks a required one
+# (.env.staging.example has them all with staging values). PostgreSQL
+# and Mailpit are separate Coolify resources reached over the predefined
+# Coolify network (see README › Deployment).
+
+x-environment: &environment
+    APP_NAME: ${APP_NAME:-Civic Tech Moncton}
+    APP_ENV: ${APP_ENV:-staging}
+    APP_KEY: ${APP_KEY:?}
+    APP_DEBUG: ${APP_DEBUG:-false}
+    APP_URL: ${APP_URL:?}
+    LOG_CHANNEL: ${LOG_CHANNEL:-stderr}
+    LOG_LEVEL: ${LOG_LEVEL:-info}
+    DB_CONNECTION: ${DB_CONNECTION:-pgsql}
+    DB_HOST: ${DB_HOST:?}
+    DB_PORT: ${DB_PORT:-5432}
+    DB_DATABASE: ${DB_DATABASE:?}
+    DB_USERNAME: ${DB_USERNAME:?}
+    DB_PASSWORD: ${DB_PASSWORD:?}
+    SESSION_DRIVER: ${SESSION_DRIVER:-database}
+    SESSION_SECURE_COOKIE: ${SESSION_SECURE_COOKIE:-true}
+    CACHE_STORE: ${CACHE_STORE:-database}
+    QUEUE_CONNECTION: ${QUEUE_CONNECTION:-database}
+    MEDIA_DISK: ${MEDIA_DISK:-public}
+    MAIL_MAILER: ${MAIL_MAILER:-smtp}
+    MAIL_SCHEME: ${MAIL_SCHEME:-}
+    MAIL_HOST: ${MAIL_HOST:?}
+    MAIL_PORT: ${MAIL_PORT:-1025}
+    MAIL_USERNAME: ${MAIL_USERNAME:-}
+    MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+    MAIL_FROM_ADDRESS: ${MAIL_FROM_ADDRESS:?}
+    MAIL_FROM_NAME: ${MAIL_FROM_NAME:-Civic Tech Moncton}
+    AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID:-}
+    AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY:-}
+    AWS_DEFAULT_REGION: ${AWS_DEFAULT_REGION:-us-east-1}
+    AWS_BUCKET: ${AWS_BUCKET:-}
+    AWS_ENDPOINT: ${AWS_ENDPOINT:-}
+    AWS_URL: ${AWS_URL:-}
+    AWS_USE_PATH_STYLE_ENDPOINT: ${AWS_USE_PATH_STYLE_ENDPOINT:-false}
+
+services:
+    # Web app on port 8080. On start it links storage, migrates, adds the
+    # default content and skills that are missing (Dockerfile), and caches
+    # config/routes/views (serversideup "Laravel automations").
+    app:
+        build: .
+        environment:
+            <<: *environment
+            AUTORUN_ENABLED: 'true'
+        volumes:
+            - media:/var/www/html/storage/app/public
+        restart: unless-stopped
+
+    # Sends queued emails (every notification is queued).
+    queue:
+        build: .
+        command:
+            ['php', 'artisan', 'queue:work', '--tries=3', '--max-time=3600']
+        stop_signal: SIGTERM
+        healthcheck:
+            test: ['CMD', 'healthcheck-queue']
+            start_period: 10s
+        environment:
+            <<: *environment
+        volumes:
+            - media:/var/www/html/storage/app/public
+        # Waits until app has migrated and answers on /up.
+        depends_on:
+            app:
+                condition: service_healthy
+        restart: unless-stopped
+
+volumes:
+    # Uploaded images and videos when MEDIA_DISK=public.
+    media:

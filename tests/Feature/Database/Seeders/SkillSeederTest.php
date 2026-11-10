@@ -16,3 +16,27 @@ it('seeds the skill dictionary in English and French, safely twice', function ()
         ->and($design->skills->first()->name->in('fr'))->toBe('Design UI/UX')
         ->and($design->skills->first()->category->is($design))->toBeTrue();
 });
+
+it('never overwrites skills admins already edited', function () {
+    $this->seed(SkillSeeder::class);
+
+    $skill = Skill::query()->where('slug', 'copywriting')->sole();
+    $skill->update(['name' => ['en' => 'Writing', 'fr' => 'Écriture'], 'sort_order' => 9]);
+    SkillCategory::query()->where('slug', 'design')->sole()->update(['name' => ['en' => 'UX', 'fr' => 'UX']]);
+
+    $this->seed(SkillSeeder::class);
+
+    expect($skill->fresh()->name->in('en'))->toBe('Writing')
+        ->and($skill->fresh()->sort_order)->toBe(9)
+        ->and(SkillCategory::query()->where('slug', 'design')->sole()->name->in('fr'))->toBe('UX');
+});
+
+it('adds skills that are new in the dictionary', function () {
+    $this->seed(SkillSeeder::class);
+    Skill::query()->where('slug', 'copywriting')->delete();
+
+    $this->seed(SkillSeeder::class);
+
+    expect(Skill::query()->where('slug', 'copywriting')->exists())->toBeTrue()
+        ->and(Skill::query()->count())->toBe(9);
+});

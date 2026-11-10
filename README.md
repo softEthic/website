@@ -108,6 +108,35 @@ Opening the project in VS Code prompts you to install the recommended extensions
 
 Uninstall the old **PHP IntelliSense** extension (`zobo.php-intellisense`) if you have it: it doesn't understand PHP 8.3+ and shows false errors.
 
+## Deployment
+
+Staging runs on [Coolify](https://coolify.io) with PostgreSQL (decision D4). Everything the server needs is in the repo:
+
+| File                  | What it does                                                                                                                                                                                   |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Dockerfile`          | Builds the image: Composer and pnpm dependencies, then `pnpm run build` (Wayfinder needs PHP, so both run in one stage). The runtime is Nginx + PHP-FPM from `serversideup/php:8.5-fpm-nginx`. |
+| `compose.deploy.yaml` | The stack: `app` (web, port 8080) and `queue` (sends the queued emails), sharing one list of environment variables and a `media` volume for uploads.                                           |
+
+On every start, `app` links storage, runs `migrate --force` and `optimize` (serversideup's [Laravel automations](https://serversideup.net/open-source/docker-php/docs/laravel/laravel-automations)), then runs `CmsSeeder` and `SkillSeeder`. Both only add what's missing (a new CMS page, a new skill) and never overwrite what admins edited, so they're safe on every deploy. `queue` starts once `app` is healthy (`/up`), so it never runs before the migrations.
+
+### Set up in Coolify
+
+1. **PostgreSQL:** add a PostgreSQL database resource. Use its **internal** host for `DB_HOST`.
+2. **Mailpit:** add the Mailpit service and set **Network › Connect to the predefined Coolify network**, then restart it. `MAIL_HOST` is its container name (e.g. `mailpit-<id>`), port `1025`.
+3. **The app:** add the repo as an application with the **Docker Compose** build pack and `/compose.deploy.yaml` as the compose file. Turn on **Connect to the predefined Coolify network** so it reaches PostgreSQL and Mailpit. Give the `app` service your domain on port 8080 (e.g. `https://staging.example.org:8080`).
+4. **Environment variables:** copy [`.env.staging.example`](.env.staging.example) into the resource's Environment Variables and fill in every `<...>`. Coolify also lists every variable from `compose.deploy.yaml`. Required: `APP_KEY` (`php artisan key:generate --show`), `APP_URL` (the exact https URL), `DB_HOST`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`, `MAIL_HOST`, `MAIL_FROM_ADDRESS`. The rest have staging defaults (`APP_ENV=staging`, `APP_DEBUG=false`, logs to stderr, secure cookies).
+5. **Deploy.** The website content and the skill dictionary are added automatically (see above). Don't run the full `db:seed` on staging: its demo accounts use the password `password`. Never load real member data into staging.
+
+6. **First organizer:** register through Join Us, then make that account an active admin from the `app` terminal:
+
+    ```bash
+    php artisan tinker --execute 'App\Models\User::where("email", "you@example.org")->firstOrFail()->forceFill(["role" => "admin", "account_status" => "active", "verification_status" => "verified_manual", "verified_at" => now()])->save();'
+    ```
+
+    From then on, new members are verified from **Admin › Verifications**.
+
+Uploads live in the `media` volume. To use S3-compatible storage instead, set `MEDIA_DISK=s3` and the `AWS_*` variables.
+
 ## Everyday commands
 
 | Command                | What it does                                             |

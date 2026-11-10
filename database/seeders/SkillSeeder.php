@@ -8,8 +8,9 @@ use Illuminate\Database\Seeder;
 
 /**
  * The skill dictionary from the brief, in English and French (DATA-SKILL-01).
- * Safe to run twice: rows are matched by slug and updated in place. Admins
- * manage the dictionary afterwards (ADM-SKILL-01).
+ * Safe to run on every deploy: missing categories and skills are created by
+ * slug, and rows that already exist are never changed, so admins' edits stay
+ * (ADM-SKILL-01).
  */
 class SkillSeeder extends Seeder
 {
@@ -51,7 +52,7 @@ class SkillSeeder extends Seeder
         $categoryOrder = 0;
 
         foreach (self::TAXONOMY as $categorySlug => $category) {
-            $model = SkillCategory::query()->updateOrCreate(
+            $model = SkillCategory::query()->firstOrCreate(
                 ['slug' => $categorySlug],
                 ['name' => $category['name'], 'sort_order' => $categoryOrder++],
             );
@@ -59,7 +60,7 @@ class SkillSeeder extends Seeder
             $skillOrder = 0;
 
             foreach ($category['skills'] as $skillSlug => $name) {
-                Skill::query()->updateOrCreate(
+                Skill::query()->firstOrCreate(
                     ['slug' => $skillSlug],
                     ['skill_category_id' => $model->id, 'name' => $name, 'sort_order' => $skillOrder++],
                 );

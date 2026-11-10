@@ -1,0 +1,38 @@
+# Built inside the image, never copied from a checkout
+/vendor
+/node_modules
+/public/build
+/public/hot
+/public/storage
+/bootstrap/ssr
+/bootstrap/cache/*.php
+/resources/js/actions
+/resources/js/routes
+/resources/js/wayfinder
+
+# Local state and secrets
+.env
+.env.*
+!.env.example
+/database/*.sqlite
+/storage/app/private/*
+/storage/app/public/*
+/storage/framework/cache/data/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+/storage/logs/*
+/storage/pail
+/storage/inertia-devtools
+!/storage/**/.gitignore
+
+# Tooling the running app doesn't need
+.git
+.github
+.vscode
+.idea
+.agents
+.ai
+.claude
+.codex
+.factory
+.phpunit.cache
