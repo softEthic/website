@@ -24,6 +24,16 @@ class VerifyEmailNotification extends VerifyEmail implements ShouldQueue
     public const int LINK_VALID_DAYS = 7;
 
     /**
+     * Always our own message: the framework's `toMailUsing()` hook isn't used.
+     *
+     * @param  User  $notifiable
+     */
+    public function toMail($notifiable): MailMessage
+    {
+        return $this->buildMailMessage($this->verificationUrl($notifiable));
+    }
+
+    /**
      * A signed link to our confirm route, which works without signing in.
      *
      * @param  User  $notifiable

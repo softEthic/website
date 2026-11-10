@@ -16,6 +16,16 @@ class ResetPasswordNotification extends ResetPassword implements ShouldQueue
     use Queueable;
 
     /**
+     * Always our own message: the framework's `toMailUsing()` hook isn't used.
+     *
+     * @param  mixed  $notifiable
+     */
+    public function toMail($notifiable): MailMessage
+    {
+        return $this->buildMailMessage($this->resetUrl($notifiable));
+    }
+
+    /**
      * @param  string  $url
      */
     protected function buildMailMessage($url): MailMessage
