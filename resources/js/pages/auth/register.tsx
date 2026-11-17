@@ -100,6 +100,12 @@ export default function Register({
     /** Set when a step check fails for another reason than invalid fields (rate limit, server, network). */
     const [stepFailed, setStepFailed] = useState(false);
     const busy = checkingStep || form.processing;
+    /**
+     * Set the moment a request starts. State only updates on the next render,
+     * so without this a double click sends the form twice: the first creates
+     * the member and the second fails with "email already registered".
+     */
+    const inFlight = useRef(false);
 
     useEffect(() => {
         // Precognition debounces checks (1.5 s by default); keep Continue snappy.
@@ -140,9 +146,11 @@ export default function Register({
     function submit(event: FormEvent) {
         event.preventDefault();
 
-        if (busy) {
+        if (busy || inFlight.current) {
             return;
         }
+
+        inFlight.current = true;
 
         if (!isLast) {
             let answered = false;
@@ -160,6 +168,7 @@ export default function Register({
                     focusFirstInvalid(formRef.current);
                 },
                 onFinish: () => {
+                    inFlight.current = false;
                     setCheckingStep(false);
                     setStepFailed(!answered);
                 },
@@ -168,7 +177,12 @@ export default function Register({
             return;
         }
 
-        form.submit({ onError: showFirstError });
+        form.submit({
+            onError: showFirstError,
+            onFinish: () => {
+                inFlight.current = false;
+            },
+        });
     }
 
     const StepComponent = STEP_COMPONENTS[step - 1];
