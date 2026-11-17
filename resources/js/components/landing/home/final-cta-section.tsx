@@ -1,18 +1,26 @@
-import { SectionPlaceholder } from '@/components/landing/section-placeholder';
+
 import type { HomeContent } from '@/types/cms.generated';
 
-// LND-HOME-08: replace this placeholder with the real section. Its content comes
-// from the CMS `finalCta` section of the `home` page (app/Cms/Pages/Home.php).
 export function FinalCtaSection({
     content,
 }: {
     content: HomeContent['finalCta'];
 }) {
     return (
-        <SectionPlaceholder
-            nameKey="pages.home_sections.final_cta"
-            task="LND-HOME-08"
-            content={content}
-        />
+        <section className="bg-white px-4 py-20 sm:px-6 lg:px-8">
+            <div className="mx-auto max-w-5xl text-center">
+           <h2 className="mb-8 text-3xl font-bold text-black">
+{content.heading}
+</h2>
+
+                <a
+                    href="/register"
+                    className="inline-block rounded-full bg-ctm-sky px-8 py-4 font-semibold text-ctm-navy transition hover:bg-white"
+                >
+                    {content.buttonLabel}
+                </a>
+            </div>
+        </section>
     );
 }
+
