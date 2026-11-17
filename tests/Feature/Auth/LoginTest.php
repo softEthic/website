@@ -2,6 +2,7 @@
 
 use App\Models\User;
 use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\Route;
 use Inertia\Testing\AssertableInertia as Assert;
 
 it('shows the login page to guests', function () {
@@ -61,19 +62,61 @@ it('refuses a wrong password with the normal message, whatever the account statu
     $this->assertGuest();
 })->with(['active', 'pending', 'suspended', 'rejected']);
 
-it('keeps accounts that are not active signed out', function (string $state, string $screen) {
+it('sends admins to the admin console', function () {
+    $admin = User::factory()->admin()->create();
+
+    $this->post('/login', ['email' => $admin->email, 'password' => 'password'])
+        ->assertRedirect('/admin');
+
+    $this->assertAuthenticatedAs($admin);
+});
+
+it('keeps suspended and rejected accounts signed out', function (string $state) {
     $user = User::factory()->{$state}()->create();
 
     $this->post('/login', ['email' => $user->email, 'password' => 'password', 'remember' => 'on'])
-        ->assertRedirect($screen)
+        ->assertRedirect('/account/unavailable')
         ->assertCookieMissing(Auth::guard('web')->getRecallerName());
 
     $this->assertGuest();
+})->with(['suspended', 'rejected']);
+
+it('signs pending members in to their status screen', function () {
+    $user = User::factory()->pending()->unverified()->create();
+
+    $this->post('/login', ['email' => $user->email, 'password' => 'password'])
+        ->assertRedirect('/account/pending');
+
+    $this->assertAuthenticatedAs($user);
+    $this->get('/account/pending')
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page->component('auth/pending')->where('emailConfirmed', false));
+});
+
+it('keeps signed-in pending members out of the portals', function (string $url) {
+    $user = User::factory()->pending()->admin()->create();
+
+    $this->actingAs($user)->get($url)->assertRedirect('/account/pending');
+
+    $this->assertAuthenticatedAs($user);
+})->with(['/member', '/admin']);
+
+it('sends signed-in users who open the guest pages to their own home', function (string $state, string $home) {
+    $user = User::factory()->{$state}()->create();
+
+    $this->actingAs($user)->get('/login')->assertRedirect($home);
+    $this->actingAs($user)->get('/register')->assertRedirect($home);
+    $this->actingAs($user)->get('/account/pending')->assertRedirect($home);
 })->with([
-    'pending verification' => ['pending', '/account/pending'],
-    'suspended' => ['suspended', '/account/unavailable'],
-    'rejected' => ['rejected', '/account/unavailable'],
+    'member' => ['active', '/member'],
+    'admin' => ['admin', '/admin'],
 ]);
+
+it('sends signed-in pending members who open the guest pages to their status screen', function () {
+    $user = User::factory()->pending()->create();
+
+    $this->actingAs($user)->get('/login')->assertRedirect('/account/pending');
+});
 
 it('signs out members who are suspended while signed in', function () {
     $user = User::factory()->create();
@@ -127,3 +170,12 @@ it('shows the account status screens to anyone', function (string $url, string $
     ['/account/pending', 'auth/pending'],
     ['/account/unavailable', 'auth/account-unavailable'],
 ]);
+
+it('goes back with a message when a form was open past the session lifetime', function () {
+    Route::post('/_test/expired', fn () => abort(419))->middleware('web');
+
+    $this->from('/login')
+        ->post('/_test/expired')
+        ->assertRedirect('/login')
+        ->assertSessionHas('status', __('common.page_expired'));
+});

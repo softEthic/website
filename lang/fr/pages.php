@@ -2,7 +2,10 @@
 
 return [
     'account' => [
-        'pending_description' => 'Merci de vous être inscrit! Un organisateur doit vous rencontrer une fois avant que vous puissiez vous connecter.',
+        'pending_description' => 'Merci de vous être inscrit! Un organisateur doit vous rencontrer une fois avant que vous puissiez utiliser le portail des membres.',
+        'email_confirmed' => 'Votre adresse courriel est confirmée.',
+        'email_unconfirmed' => 'Veuillez confirmer votre adresse courriel : nous vous avons envoyé un lien lors de votre inscription.',
+        'portal_after_verification' => 'Une fois vérifié, vous recevrez un courriel de bienvenue et le portail des membres s’ouvrira.',
         'meetup_when' => 'Prochaine rencontre : chaque :day, :time',
         'map' => 'Ouvrir la carte',
         'bring_id' => 'Apportez une pièce d’identité avec photo émise par le gouvernement (permis de conduire, passeport…). C’est une vérification visuelle seulement : aucune copie n’est prise ni conservée.',

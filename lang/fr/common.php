@@ -5,6 +5,7 @@ return [
     'cms_preview' => 'Aperçu : vous voyez des changements non publiés.',
 
     'pending_count' => ':count en attente',
+    'page_expired' => 'Cette page est restée ouverte trop longtemps. Veuillez réessayer.',
 
     'days' => [
         'monday' => 'lundi',

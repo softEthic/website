@@ -5,6 +5,7 @@ namespace App\Providers;
 use App\Actions\Fortify\RejectInactiveAccounts;
 use App\Actions\Fortify\ResetUserPassword;
 use App\Actions\Fortify\UpdateUserPassword;
+use App\Http\Responses\LoginResponse;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
@@ -16,6 +17,7 @@ use Laravel\Fortify\Actions\AttemptToAuthenticate;
 use Laravel\Fortify\Actions\CanonicalizeUsername;
 use Laravel\Fortify\Actions\EnsureLoginIsNotThrottled;
 use Laravel\Fortify\Actions\PrepareAuthenticatedSession;
+use Laravel\Fortify\Contracts\LoginResponse as LoginResponseContract;
 use Laravel\Fortify\Fortify;
 
 /**
@@ -43,6 +45,14 @@ class FortifyServiceProvider extends ServiceProvider
      * the real attempts above.
      */
     public const int LIVE_CHECKS_PER_MINUTE = 60;
+
+    /**
+     * Register any application services.
+     */
+    public function register(): void
+    {
+        $this->app->singleton(LoginResponseContract::class, LoginResponse::class);
+    }
 
     /**
      * Bootstrap any application services.

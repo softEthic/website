@@ -5,6 +5,7 @@ return [
     'cms_preview' => 'Preview: you are seeing unpublished changes.',
 
     'pending_count' => ':count waiting',
+    'page_expired' => 'This page was open for too long. Please try again.',
 
     'days' => [
         'monday' => 'Monday',

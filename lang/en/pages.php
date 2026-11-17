@@ -2,7 +2,10 @@
 
 return [
     'account' => [
-        'pending_description' => 'Thanks for joining! An organizer needs to meet you once before you can sign in.',
+        'pending_description' => 'Thanks for joining! An organizer needs to meet you once before you can use the member portal.',
+        'email_confirmed' => 'Your email address is confirmed.',
+        'email_unconfirmed' => 'Please confirm your email address: we sent you a link when you joined.',
+        'portal_after_verification' => 'Once you’re verified, you’ll get a welcome email and the member portal will open.',
         'meetup_when' => 'Next meetup: every :day, :time',
         'map' => 'Open the map',
         'bring_id' => 'Bring a government-issued photo ID (driver’s licence, passport…). It’s a visual check only: no copy is taken or kept.',

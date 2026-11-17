@@ -9,8 +9,10 @@ use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
- * Login pipeline step after AttemptToAuthenticate: only active accounts get a
- * session (PLT-AUTH-02). Runs after the password check, so a wrong password
+ * Login pipeline step after AttemptToAuthenticate: suspended and rejected
+ * accounts get no session (PLT-AUTH-02). Pending members continue, so their
+ * session is prepared like anyone's and LoginResponse sends them to their
+ * status screen (D19). Runs after the password check, so a wrong password
  * still gets the normal failed-login message and never reveals a status.
  */
 class RejectInactiveAccounts
@@ -22,7 +24,9 @@ class RejectInactiveAccounts
     {
         $user = $request->user();
 
-        if ($user instanceof User && ($redirect = AccountGate::deny($request, $user)) !== null) {
+        if ($user instanceof User
+            && ! AccountGate::isAwaitingVerification($user)
+            && ($redirect = AccountGate::deny($request, $user)) !== null) {
             return $redirect;
         }
 
