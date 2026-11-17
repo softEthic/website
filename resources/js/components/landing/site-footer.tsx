@@ -47,7 +47,7 @@ export function SiteFooter() {
     const { t } = useTranslation();
 
     return (
-       <footer className="border-t border-blue-300/30 bg-ctm-sky px-4 py-12 text-blue-950 sm:px-6 lg:px-8">
+        <footer className="border-t border-blue-300/30 bg-ctm-sky px-4 py-12 text-blue-950 sm:px-6 lg:px-8">
             <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-6 border-b border-blue-900/10 pb-8 text-xs font-semibold md:flex-row">
                 <div className="flex flex-wrap justify-center gap-6">
                     {links.map((link) => (
@@ -70,19 +70,18 @@ export function SiteFooter() {
                         year: new Date().getFullYear(),
                     })}
                 </p>
-               <div className="flex flex-wrap items-center justify-center gap-4">
-
-    {socials.map((social) => (
-        <a
-            key={social.label}
-            href={social.href}
-            aria-label={social.label}
-            className="transition hover:text-blue-800"
-        >
-            <social.icon className="size-5" />
-        </a>
-    ))}
-</div>
+                <div className="flex flex-wrap items-center justify-center gap-4">
+                    {socials.map((social) => (
+                        <a
+                            key={social.label}
+                            href={social.href}
+                            aria-label={social.label}
+                            className="transition hover:text-blue-800"
+                        >
+                            <social.icon className="size-5" />
+                        </a>
+                    ))}
+                </div>
             </div>
         </footer>
     );

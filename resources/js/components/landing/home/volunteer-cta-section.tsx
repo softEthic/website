@@ -17,7 +17,7 @@ export function VolunteerCtaSection({
                 )}
 
                 <div className="flex flex-col gap-5">
-                    <p className="text-sm font-bold uppercase tracking-widest text-ctm-sky">
+                    <p className="text-sm font-bold tracking-widest text-ctm-sky uppercase">
                         {content.heading}
                     </p>
 

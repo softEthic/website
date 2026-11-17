@@ -1,4 +1,3 @@
-
 import type { HomeContent } from '@/types/cms.generated';
 
 export function WhatDrivesUsSection({
@@ -11,12 +10,12 @@ export function WhatDrivesUsSection({
             <div className="mx-auto max-w-7xl">
                 <div className="mx-auto mb-12 max-w-3xl text-center">
                     {content.eyebrow && (
-                        <p className="mb-4 text-sm font-bold uppercase tracking-widest text-ctm-sky">
+                        <p className="mb-4 text-sm font-bold tracking-widest text-ctm-sky uppercase">
                             {content.eyebrow}
                         </p>
                     )}
 
-                    <h2 className="text-3xl font-bold leading-tight text-ctm-navy sm:text-4xl lg:text-5xl">
+                    <h2 className="text-3xl leading-tight font-bold text-ctm-navy sm:text-4xl lg:text-5xl">
                         {content.heading}
                     </h2>
 
@@ -49,4 +48,3 @@ export function WhatDrivesUsSection({
         </section>
     );
 }
-

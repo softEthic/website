@@ -1,11 +1,6 @@
-
 import type { HomeContent } from '@/types/cms.generated';
 
-export function ImpactSection({
-    content,
-}: {
-    content: HomeContent['impact'];
-}) {
+export function ImpactSection({ content }: { content: HomeContent['impact'] }) {
     const impactItems = [
         {
             label: content.membersLabel,
@@ -50,4 +45,3 @@ export function ImpactSection({
         </section>
     );
 }
-

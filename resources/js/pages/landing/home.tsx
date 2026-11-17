@@ -40,7 +40,6 @@ export default function Home({ content }: { content: HomeContent }) {
         <>
             <Head title={content.seo.title ?? t('common.tagline')} />
 
-
             {content.sections.map((key) => (
                 <HomeSectionRenderer key={key} name={key} content={content} />
             ))}

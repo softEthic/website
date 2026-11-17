@@ -1,4 +1,3 @@
-
 import { useEffect, useRef, useState } from 'react';
 import type { HomeContent } from '@/types/cms.generated';
 
@@ -48,9 +47,7 @@ export function HeroSection({ content }: { content: HomeContent['hero'] }) {
     const [isPaused, setIsPaused] = useState(true);
     const [embedStarted, setEmbedStarted] = useState(false);
 
-    const embedUrl = content.video
-        ? getEmbedUrl(content.video.src)
-        : null;
+    const embedUrl = content.video ? getEmbedUrl(content.video.src) : null;
 
     useEffect(() => {
         const mediaQuery = window.matchMedia(
@@ -112,7 +109,7 @@ export function HeroSection({ content }: { content: HomeContent['hero'] }) {
                 <>
                     {embedUrl ? (
                         <>
-                            {(!prefersReducedMotion || embedStarted) ? (
+                            {!prefersReducedMotion || embedStarted ? (
                                 <iframe
                                     className="absolute inset-0 h-full w-full"
                                     src={
@@ -163,7 +160,11 @@ export function HeroSection({ content }: { content: HomeContent['hero'] }) {
                             <button
                                 type="button"
                                 onClick={toggleVideo}
-                                aria-label={isPaused ? 'Play background video' : 'Pause background video'}
+                                aria-label={
+                                    isPaused
+                                        ? 'Play background video'
+                                        : 'Pause background video'
+                                }
                                 className="absolute bottom-6 left-6 z-20 rounded-full bg-white px-5 py-3 font-semibold text-ctm-navy hover:bg-slate-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                             >
                                 {isPaused ? 'Play video' : 'Pause video'}
@@ -173,7 +174,7 @@ export function HeroSection({ content }: { content: HomeContent['hero'] }) {
                 </>
             )}
 
-            <div className="absolute inset-0 bg-black/40 pointer-events-none" />
+            <div className="pointer-events-none absolute inset-0 bg-black/40" />
 
             <div className="relative z-10 flex h-full flex-col items-center justify-center px-4 text-center text-white">
                 <h1 className="max-w-4xl text-4xl font-bold sm:text-5xl lg:text-7xl">
@@ -188,11 +189,10 @@ export function HeroSection({ content }: { content: HomeContent['hero'] }) {
             </div>
 
             {content.videoCaption && (
-                <p className="absolute bottom-6 right-6 z-10 text-sm text-white">
+                <p className="absolute right-6 bottom-6 z-10 text-sm text-white">
                     {content.videoCaption}
                 </p>
             )}
         </section>
     );
 }
-

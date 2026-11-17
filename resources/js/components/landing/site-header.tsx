@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { Link, usePage } from '@inertiajs/react';
 import { IconLogin2, IconMenu2, IconX } from '@tabler/icons-react';
@@ -32,7 +31,7 @@ export function SiteHeader() {
 
     return (
         <header className="sticky top-0 z-50 w-full border-b border-ctm-navy/10 bg-white/85 backdrop-blur-xl">
-          <div className="mx-auto flex min-h-20 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">    
+            <div className="mx-auto flex min-h-20 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
                 {/* Logo */}
                 <Link
                     href={home()}
@@ -63,7 +62,7 @@ export function SiteHeader() {
                                 href={item.href}
                                 aria-current={active ? 'page' : undefined}
                                 className={cn(
-                                    'relative whitespace-nowrap py-2 transition-colors duration-200',
+                                    'relative py-2 whitespace-nowrap transition-colors duration-200',
                                     'hover:text-ctm-navy/70',
                                     focusStyles,
                                     active &&
@@ -78,31 +77,29 @@ export function SiteHeader() {
 
                 {/* Language and account actions */}
                 <div className="flex shrink-0 items-center gap-2 sm:gap-4">
-
                     {/* Mobile menu button */}
-                {/* Mobile menu button */}
+                    {/* Mobile menu button */}
 
-<button
-    type="button"
-    onClick={() => setIsMenuOpen(!isMenuOpen)}
-    aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
-    aria-expanded={isMenuOpen}
-    className={cn(
-    'inline-flex items-center justify-center rounded-md p-2 text-ctm-navy',
-    'hover:bg-ctm-sky-soft lg:hidden',
-    focusStyles,
-)}
->
-    {isMenuOpen ? (
-        <IconX size={24} />
-    ) : (
-        <IconMenu2 size={24} />
-    )}
-</button>
+                    <button
+                        type="button"
+                        onClick={() => setIsMenuOpen(!isMenuOpen)}
+                        aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+                        aria-expanded={isMenuOpen}
+                        className={cn(
+                            'inline-flex items-center justify-center rounded-md p-2 text-ctm-navy',
+                            'hover:bg-ctm-sky-soft lg:hidden',
+                            focusStyles,
+                        )}
+                    >
+                        {isMenuOpen ? (
+                            <IconX size={24} />
+                        ) : (
+                            <IconMenu2 size={24} />
+                        )}
+                    </button>
 
-<LanguageToggle />
+                    <LanguageToggle />
 
-                   
                     {user ? (
                         <Link
                             href={
@@ -111,7 +108,7 @@ export function SiteHeader() {
                                     : member.dashboard()
                             }
                             className={cn(
-                                'inline-flex items-center justify-center whitespace-nowrap rounded-full',
+                                'inline-flex items-center justify-center rounded-full whitespace-nowrap',
                                 'bg-ctm-navy px-4 py-2.5 text-xs font-bold text-white shadow-sm',
                                 'transition-colors duration-200 hover:bg-ctm-navy/85',
                                 focusStyles,
@@ -127,9 +124,9 @@ export function SiteHeader() {
                         <Link
                             href={login()}
                             className={cn(
-                                'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full',
+                                'inline-flex items-center justify-center gap-2 rounded-full whitespace-nowrap',
                                 'bg-[#3B60EB] px-4 py-2.5 text-xs font-bold text-white shadow-sm',
-'transition-colors duration-200 hover:bg-[#3155D8]',
+                                'transition-colors duration-200 hover:bg-[#3155D8]',
                                 focusStyles,
                             )}
                         >

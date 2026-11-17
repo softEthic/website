@@ -1,4 +1,3 @@
-
 import type { HomeContent } from '@/types/cms.generated';
 
 export function HowWeOperateSection({
@@ -14,12 +13,14 @@ export function HowWeOperateSection({
                 </h2>
 
                 <div className="flex flex-col gap-12">
-                  {content.blocks.map((block, index) => (
+                    {content.blocks.map((block, index) => (
                         <div
                             key={block.key}
-                           className={`grid items-center gap-8 md:grid-cols-2 ${
-    index % 2 === 1 ? 'md:[&>div:first-child]:order-2' : ''
-}`}
+                            className={`grid items-center gap-8 md:grid-cols-2 ${
+                                index % 2 === 1
+                                    ? 'md:[&>div:first-child]:order-2'
+                                    : ''
+                            }`}
                         >
                             {(block.image || block.video) && (
                                 <div>
@@ -34,7 +35,9 @@ export function HowWeOperateSection({
                                     {!block.image && block.video && (
                                         <video
                                             src={block.video.src}
-                                            poster={block.video.poster ?? undefined}
+                                            poster={
+                                                block.video.poster ?? undefined
+                                            }
                                             controls
                                             playsInline
                                             className="w-full rounded-2xl"
@@ -45,7 +48,7 @@ export function HowWeOperateSection({
 
                             <div className="flex flex-col gap-4">
                                 {block.eyebrow && (
-                                    <p className="text-sm font-bold uppercase tracking-widest text-ctm-sky">
+                                    <p className="text-sm font-bold tracking-widest text-ctm-sky uppercase">
                                         {block.eyebrow}
                                     </p>
                                 )}
@@ -67,4 +70,3 @@ export function HowWeOperateSection({
         </section>
     );
 }
-

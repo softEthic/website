@@ -1,4 +1,3 @@
-
 import type { HomeContent } from '@/types/cms.generated';
 
 export function FinalCtaSection({
@@ -9,9 +8,9 @@ export function FinalCtaSection({
     return (
         <section className="bg-white px-4 py-20 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-5xl text-center">
-           <h2 className="mb-8 text-3xl font-bold text-black">
-{content.heading}
-</h2>
+                <h2 className="mb-8 text-3xl font-bold text-black">
+                    {content.heading}
+                </h2>
 
                 <a
                     href="/register"
@@ -23,4 +22,3 @@ export function FinalCtaSection({
         </section>
     );
 }
-
