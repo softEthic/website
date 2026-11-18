@@ -49,18 +49,18 @@
         }
     },
     "volunteerCta": {
-        "heading": {
-            "en": "Volunteer with us",
-            "fr": "Faites du bénévolat avec nous"
-        },
+       "heading": {
+    "en": "Our community in numbers",
+    "fr": "Notre communauté en chiffres"
+},
         "title": {
             "en": "Become a Civic Tech member",
             "fr": "Devenez membre de Civic Tech"
         },
         "body": {
-            "en": "Whether you are an experienced software engineer, a UI/UX designer, or someone passionate about community development, your voice matters. We work hand-in-hand with local initiatives to deploy tech assets effectively.",
-            "fr": "Que vous soyez développeuse ou développeur d’expérience, designer UI/UX ou simplement passionné par le développement communautaire, votre voix compte. Nous travaillons main dans la main avec des initiatives locales pour déployer des outils technologiques efficaces."
-        },
+    "en": "Whether you're a developer, designer, or simply passionate about your community, there's a place for you. Help us use technology to support local initiatives.",
+    "fr": "Que vous soyez développeur, designer ou simplement passionné par votre communauté, vous avez votre place parmi nous. Aidez-nous à soutenir les initiatives locales grâce à la technologie."
+},
         "image": null,
         "buttonLabel": {
             "en": "Join our team",

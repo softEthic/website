@@ -1,3 +1,5 @@
+
+
 import { useEffect, useRef, useState } from 'react';
 import type { HomeContent } from '@/types/cms.generated';
 
@@ -104,14 +106,16 @@ export function HeroSection({ content }: { content: HomeContent['hero'] }) {
     }
 
     return (
-        <section className="relative aspect-video w-full overflow-hidden bg-ctm-navy">
+        <section className="relative flex min-h-[650px] w-full items-center overflow-hidden bg-[#0B1530] sm:min-h-[750px] lg:min-h-[820px]">
+
+            {/* Background video */}
             {content.video && (
                 <>
                     {embedUrl ? (
                         <>
                             {!prefersReducedMotion || embedStarted ? (
                                 <iframe
-                                    className="absolute inset-0 h-full w-full"
+                                    className="absolute inset-0 h-full w-full object-cover"
                                     src={
                                         embedStarted
                                             ? `${embedUrl}?autoplay=1`
@@ -134,7 +138,7 @@ export function HeroSection({ content }: { content: HomeContent['hero'] }) {
                                     <button
                                         type="button"
                                         onClick={() => setEmbedStarted(true)}
-                                        className="absolute bottom-6 left-6 z-20 rounded-full bg-white px-5 py-3 font-semibold text-ctm-navy hover:bg-slate-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                                        className="absolute bottom-8 left-6 z-30 rounded-full bg-white px-6 py-3 font-bold text-[#0B1530] transition hover:bg-cyan-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:left-10"
                                     >
                                         Play video
                                     </button>
@@ -165,34 +169,67 @@ export function HeroSection({ content }: { content: HomeContent['hero'] }) {
                                         ? 'Play background video'
                                         : 'Pause background video'
                                 }
-                                className="absolute bottom-6 left-6 z-20 rounded-full bg-white px-5 py-3 font-semibold text-ctm-navy hover:bg-slate-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                                className="absolute bottom-8 left-6 z-30 rounded-full border border-white/30 bg-white/10 px-6 py-3 font-semibold text-white backdrop-blur-xl transition hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:left-10"
                             >
-                                {isPaused ? 'Play video' : 'Pause video'}
+                                {isPaused ? '▶ Play video' : 'Ⅱ Pause video'}
                             </button>
                         </>
                     )}
                 </>
             )}
 
-            <div className="pointer-events-none absolute inset-0 bg-black/40" />
+            {/* Cinematic overlays */}
+            <div className="absolute inset-0 bg-gradient-to-r from-[#071126]/95 via-[#0B1530]/75 to-[#0B1530]/20" />
 
-            <div className="relative z-10 flex h-full flex-col items-center justify-center px-4 text-center text-white">
-                <h1 className="max-w-4xl text-4xl font-bold sm:text-5xl lg:text-7xl">
-                    {content.title || 'Building Stronger Communities Together'}
-                </h1>
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0B1530]/90 via-transparent to-[#0B1530]/30" />
 
-                {content.quote && (
-                    <p className="mt-6 max-w-2xl text-lg sm:text-xl">
-                        {content.quote}
-                    </p>
+            {/* Decorative lighting */}
+            <div className="pointer-events-none absolute -top-40 right-0 h-[500px] w-[500px] rounded-full bg-blue-600/20 blur-[140px]" />
+
+            <div className="pointer-events-none absolute bottom-0 left-1/3 h-64 w-64 rounded-full bg-violet-600/15 blur-[120px]" />
+
+            {/* Main content */}
+            <div className="relative z-10 mx-auto w-full max-w-7xl px-6 py-32 sm:px-10 lg:px-12">
+
+                <div className="max-w-4xl">
+
+                    {/* Eyebrow */}
+                   <div className="hero-enter hero-delay-1 mb-8 inline-flex items-center gap-3 rounded-full border border-white/20 bg-white/10 px-5 py-3 backdrop-blur-xl">
+
+                        <span className="h-2 w-2 rounded-full bg-cyan-400 shadow-[0_0_12px_rgba(34,211,238,0.9)]" />
+
+                        <span className="text-xs font-bold tracking-[3px] text-cyan-100 uppercase">
+                            Civic Tech Moncton
+                        </span>
+                    </div>
+
+                    {/* Main heading */}
+                    <h1 className="hero-enter hero-delay-2 max-w-4xl text-5xl leading-[1.05] font-black tracking-tight text-white sm:text-6xl lg:text-8xl">
+                        {content.title || 'Building Stronger Communities Together'}
+                    </h1>
+
+                    {/* Accent line */}
+                    <div className="hero-enter hero-delay-3 mt-8 h-1.5 w-24 rounded-full bg-gradient-to-r from-cyan-400 to-violet-500" />
+
+                    {/* Description */}
+                    {content.quote && (
+                        <p className="hero-enter hero-delay-4 mt-8 max-w-2xl text-lg leading-8 text-slate-200 sm:text-xl">
+                            {content.quote}
+                        </p>
+                    )}
+
+                </div>
+
+                {/* Bottom information */}
+                {content.videoCaption && (
+                    <div className="mt-16 flex justify-end">
+                        <p className="max-w-sm rounded-2xl border border-white/20 bg-white/10 px-6 py-4 text-sm leading-6 text-white/90 backdrop-blur-xl">
+                            {content.videoCaption}
+                        </p>
+                    </div>
                 )}
-            </div>
 
-            {content.videoCaption && (
-                <p className="absolute right-6 bottom-6 z-10 text-sm text-white">
-                    {content.videoCaption}
-                </p>
-            )}
+            </div>
         </section>
-    );
+    )
 }
