@@ -30,7 +30,7 @@ export function SiteHeader() {
     const user = props.auth.user;
 
     return (
-       <header className="header-enter sticky top-0 z-50 w-full border-b border-ctm-navy/10 bg-white/85 backdrop-blur-xl">
+        <header className="header-enter sticky top-0 z-50 w-full border-b border-ctm-navy/10 bg-white/85 backdrop-blur-xl">
             <div className="mx-auto flex min-h-20 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
                 {/* Logo */}
                 <Link
@@ -62,12 +62,12 @@ export function SiteHeader() {
                                 href={item.href}
                                 aria-current={active ? 'page' : undefined}
                                 className={cn(
-    `nav-enter nav-delay-${navItems.indexOf(item) + 1}`,
-    'relative py-2 whitespace-nowrap transition-all duration-200 hover:-translate-y-0.5 hover:text-ctm-navy/70',
-    focusStyles,
-    active &&
-        'font-bold text-ctm-navy after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:rounded-full after:bg-ctm-navy',
-)}
+                                    `nav-enter nav-delay-${navItems.indexOf(item) + 1}`,
+                                    'relative py-2 whitespace-nowrap transition-all duration-200 hover:-translate-y-0.5 hover:text-ctm-navy/70',
+                                    focusStyles,
+                                    active &&
+                                        'font-bold text-ctm-navy after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:rounded-full after:bg-ctm-navy',
+                                )}
                             >
                                 {t(item.titleKey)}
                             </Link>

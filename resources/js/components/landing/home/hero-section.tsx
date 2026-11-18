@@ -1,5 +1,3 @@
-
-
 import { useEffect, useRef, useState } from 'react';
 import type { HomeContent } from '@/types/cms.generated';
 
@@ -107,7 +105,6 @@ export function HeroSection({ content }: { content: HomeContent['hero'] }) {
 
     return (
         <section className="relative flex min-h-[650px] w-full items-center overflow-hidden bg-[#0B1530] sm:min-h-[750px] lg:min-h-[820px]">
-
             {/* Background video */}
             {content.video && (
                 <>
@@ -190,12 +187,9 @@ export function HeroSection({ content }: { content: HomeContent['hero'] }) {
 
             {/* Main content */}
             <div className="relative z-10 mx-auto w-full max-w-7xl px-6 py-32 sm:px-10 lg:px-12">
-
                 <div className="max-w-4xl">
-
                     {/* Eyebrow */}
-                   <div className="hero-enter hero-delay-1 mb-8 inline-flex items-center gap-3 rounded-full border border-white/20 bg-white/10 px-5 py-3 backdrop-blur-xl">
-
+                    <div className="hero-enter hero-delay-1 mb-8 inline-flex items-center gap-3 rounded-full border border-white/20 bg-white/10 px-5 py-3 backdrop-blur-xl">
                         <span className="h-2 w-2 rounded-full bg-cyan-400 shadow-[0_0_12px_rgba(34,211,238,0.9)]" />
 
                         <span className="text-xs font-bold tracking-[3px] text-cyan-100 uppercase">
@@ -205,7 +199,8 @@ export function HeroSection({ content }: { content: HomeContent['hero'] }) {
 
                     {/* Main heading */}
                     <h1 className="hero-enter hero-delay-2 max-w-4xl text-5xl leading-[1.05] font-black tracking-tight text-white sm:text-6xl lg:text-8xl">
-                        {content.title || 'Building Stronger Communities Together'}
+                        {content.title ||
+                            'Building Stronger Communities Together'}
                     </h1>
 
                     {/* Accent line */}
@@ -217,7 +212,6 @@ export function HeroSection({ content }: { content: HomeContent['hero'] }) {
                             {content.quote}
                         </p>
                     )}
-
                 </div>
 
                 {/* Bottom information */}
@@ -228,8 +222,7 @@ export function HeroSection({ content }: { content: HomeContent['hero'] }) {
                         </p>
                     </div>
                 )}
-
             </div>
         </section>
-    )
+    );
 }

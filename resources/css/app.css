@@ -165,9 +165,6 @@
     }
 }
 
-
-
-
 /* Homepage hero entrance animation */
 @keyframes heroFadeUp {
     from {
@@ -209,8 +206,6 @@
         transform: none;
     }
 }
-
-
 
 /* Header entrance animation */
 @keyframes headerDropIn {
@@ -254,7 +249,7 @@
 }
 
 .nav-delay-6 {
-    animation-delay: 0.50s;
+    animation-delay: 0.5s;
 }
 
 @media (prefers-reduced-motion: reduce) {

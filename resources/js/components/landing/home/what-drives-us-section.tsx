@@ -1,4 +1,3 @@
-
 import type { HomeContent } from '@/types/cms.generated';
 
 export function WhatDrivesUsSection({
@@ -14,16 +13,13 @@ export function WhatDrivesUsSection({
 
     return (
         <section className="relative overflow-hidden bg-[#0B1530] px-4 py-24 sm:px-6 lg:px-8">
-
             {/* Background decoration */}
             <div className="pointer-events-none absolute -top-40 -left-40 h-96 w-96 rounded-full bg-blue-600/20 blur-[120px]" />
-            <div className="pointer-events-none absolute -bottom-40 right-0 h-96 w-96 rounded-full bg-purple-600/20 blur-[120px]" />
+            <div className="pointer-events-none absolute right-0 -bottom-40 h-96 w-96 rounded-full bg-purple-600/20 blur-[120px]" />
 
             <div className="relative mx-auto max-w-7xl">
-
                 {/* Section heading */}
                 <div className="mb-16 max-w-3xl">
-
                     {content.eyebrow && (
                         <div className="mb-6 inline-flex items-center gap-3 rounded-full border border-white/15 bg-white/5 px-5 py-2">
                             <span className="h-2 w-2 rounded-full bg-cyan-400" />
@@ -49,23 +45,21 @@ export function WhatDrivesUsSection({
 
                 {/* Values cards */}
                 <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-
                     {content.values.map((value, index) => (
                         <article
                             key={value.key}
                             className={`group relative min-h-80 overflow-hidden rounded-[2rem] bg-gradient-to-br ${cardStyles[index % cardStyles.length]} p-8 shadow-xl transition-all duration-500 hover:-translate-y-3 hover:shadow-2xl sm:p-10`}
                         >
-
                             {/* Decorative circle */}
-                            <div className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full border border-white/20 transition-transform duration-700 group-hover:scale-125" />
+                            <div className="pointer-events-none absolute -top-16 -right-16 h-64 w-64 rounded-full border border-white/20 transition-transform duration-700 group-hover:scale-125" />
 
-                            <div className="pointer-events-none absolute -right-8 -top-8 h-48 w-48 rounded-full border border-white/10" />
+                            <div className="pointer-events-none absolute -top-8 -right-8 h-48 w-48 rounded-full border border-white/10" />
 
                             <div className="relative flex h-full flex-col justify-between gap-12">
-
                                 <div className="flex items-center justify-between">
                                     <span className="text-sm font-bold tracking-[3px] text-white/60">
-                                        VALUE {String(index + 1).padStart(2, '0')}
+                                        VALUE{' '}
+                                        {String(index + 1).padStart(2, '0')}
                                     </span>
 
                                     <span className="text-3xl font-light text-white/70 transition-transform duration-500 group-hover:rotate-45">
@@ -86,14 +80,11 @@ export function WhatDrivesUsSection({
                                 </div>
 
                                 <div className="h-1 w-12 rounded-full bg-white/70 transition-all duration-500 group-hover:w-24" />
-
                             </div>
                         </article>
                     ))}
-
                 </div>
             </div>
         </section>
     );
 }
-

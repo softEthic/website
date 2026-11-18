@@ -1,5 +1,3 @@
-
-
 import type { HomeContent } from '@/types/cms.generated';
 
 export function VolunteerCtaSection({
@@ -9,7 +7,6 @@ export function VolunteerCtaSection({
 }) {
     return (
         <section className="relative overflow-hidden bg-gradient-to-br from-blue-700 via-indigo-700 to-purple-800 px-4 py-24 sm:px-6 lg:px-8">
-
             {/* Background decoration */}
             <div className="pointer-events-none absolute -top-32 -right-32 h-96 w-96 rounded-full bg-cyan-400/20 blur-3xl" />
 
@@ -17,10 +14,8 @@ export function VolunteerCtaSection({
 
             {/* Main container */}
             <div className="relative mx-auto grid max-w-7xl items-center gap-12 md:grid-cols-2">
-
                 {/* Image */}
                 <div className="relative z-10 order-1 md:order-2">
-
                     {content.image ? (
                         <img
                             src={content.image.src}
@@ -45,59 +40,51 @@ export function VolunteerCtaSection({
                         <p className="text-xs font-bold tracking-widest text-blue-600 uppercase">
                             Together we build
                         </p>
-                        <p className="mt-1 whitespace-nowrap text-base font-bold text-slate-900 sm:text-lg">
-                        Stronger communities.
+                        <p className="mt-1 text-base font-bold whitespace-nowrap text-slate-900 sm:text-lg">
+                            Stronger communities.
                         </p>
                     </div>
 
                     {/* Decorative circle */}
                     <div className="absolute -top-6 -right-6 -z-10 h-24 w-24 rounded-full border-[12px] border-cyan-300/60" />
-
                 </div>
 
                 {/* Content card */}
-              
-                   {/* Content card */}
-<div className="relative z-20 min-w-0 rounded-[2rem] border border-white/20 bg-white/10 p-10 shadow-2xl backdrop-blur-xl transition-transform duration-500 hover:-translate-y-1 sm:p-12 md:-mr-12 md:order-1 lg:p-14">
 
-    <div className="mb-10 inline-flex items-center gap-3 rounded-full border border-white/20 bg-white/10 px-4 py-2">
-        <span className="h-2 w-2 rounded-full bg-cyan-300" />
+                {/* Content card */}
+                <div className="relative z-20 min-w-0 rounded-[2rem] border border-white/20 bg-white/10 p-10 shadow-2xl backdrop-blur-xl transition-transform duration-500 hover:-translate-y-1 sm:p-12 md:order-1 md:-mr-12 lg:p-14">
+                    <div className="mb-10 inline-flex items-center gap-3 rounded-full border border-white/20 bg-white/10 px-4 py-2">
+                        <span className="h-2 w-2 rounded-full bg-cyan-300" />
 
-        <p className="text-xs font-bold tracking-[2px] text-cyan-100 uppercase">
-            {content.heading}
-        </p>
-    </div>
+                        <p className="text-xs font-bold tracking-[2px] text-cyan-100 uppercase">
+                            {content.heading}
+                        </p>
+                    </div>
 
-    {content.title && (
-        <h2 className="max-w-xl text-4xl leading-[1.1] font-black tracking-tight text-white sm:text-5xl lg:text-6xl">
-            {content.title}
-        </h2>
-    )}
+                    {content.title && (
+                        <h2 className="max-w-xl text-4xl leading-[1.1] font-black tracking-tight text-white sm:text-5xl lg:text-6xl">
+                            {content.title}
+                        </h2>
+                    )}
 
-    {content.body && (
-        <p className="mt-9 max-w-lg text-base leading-8 text-blue-100 sm:text-lg">
-            {content.body}
-        </p>
-    )}
+                    {content.body && (
+                        <p className="mt-9 max-w-lg text-base leading-8 text-blue-100 sm:text-lg">
+                            {content.body}
+                        </p>
+                    )}
 
-    <button
-        type="button"
-        className="group mt-12 inline-flex max-w-full flex-wrap items-center justify-center gap-3 rounded-full bg-white px-6 py-4 text-center font-bold text-blue-700 shadow-lg transition-all duration-300 hover:-translate-y-1 hover:bg-cyan-200 hover:shadow-xl sm:px-8"
-    >
-        {content.buttonLabel}
+                    <button
+                        type="button"
+                        className="group mt-12 inline-flex max-w-full flex-wrap items-center justify-center gap-3 rounded-full bg-white px-6 py-4 text-center font-bold text-blue-700 shadow-lg transition-all duration-300 hover:-translate-y-1 hover:bg-cyan-200 hover:shadow-xl sm:px-8"
+                    >
+                        {content.buttonLabel}
 
-        <span className="transition-transform duration-300 group-hover:translate-x-2">
-            →
-        </span>
-    </button>
-
-</div>
-
+                        <span className="transition-transform duration-300 group-hover:translate-x-2">
+                            →
+                        </span>
+                    </button>
+                </div>
             </div>
         </section>
     );
 }
-
-
-
-

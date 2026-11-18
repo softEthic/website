@@ -1,4 +1,3 @@
-
 import type { HomeContent } from '@/types/cms.generated';
 
 export function FinalCtaSection({
@@ -8,9 +7,8 @@ export function FinalCtaSection({
 }) {
     return (
         <section className="relative isolate overflow-hidden bg-[#0B1530] px-5 py-28 text-white sm:px-8 lg:px-12 lg:py-36">
-
             {/* Background lighting */}
-            <div className="pointer-events-none absolute -right-40 -top-40 h-[500px] w-[500px] rounded-full bg-blue-600/20 blur-[140px]" />
+            <div className="pointer-events-none absolute -top-40 -right-40 h-[500px] w-[500px] rounded-full bg-blue-600/20 blur-[140px]" />
             <div className="pointer-events-none absolute -bottom-48 -left-40 h-[450px] w-[450px] rounded-full bg-cyan-500/15 blur-[140px]" />
 
             {/* Decorative grid */}
@@ -24,19 +22,17 @@ export function FinalCtaSection({
             />
 
             <div className="relative mx-auto max-w-7xl">
-
                 {/* Section label */}
                 <div className="mb-10 flex items-center justify-center gap-3">
                     <span className="h-2.5 w-2.5 rounded-full bg-cyan-400 shadow-[0_0_15px_rgba(34,211,238,0.8)]" />
 
-                    <p className="text-xs font-bold uppercase tracking-[0.25em] text-cyan-300">
+                    <p className="text-xs font-bold tracking-[0.25em] text-cyan-300 uppercase">
                         Get involved
                     </p>
                 </div>
 
                 {/* Main content */}
                 <div className="mx-auto max-w-5xl text-center">
-
                     <h2 className="text-[clamp(3rem,8vw,7.5rem)] leading-[0.95] font-black tracking-[-0.06em]">
                         {content.heading}
                         <span className="text-cyan-400">.</span>
@@ -58,22 +54,19 @@ export function FinalCtaSection({
                             </span>
                         </a>
                     </div>
-
                 </div>
 
                 {/* Bottom detail */}
                 <div className="mt-24 flex flex-col items-center justify-between gap-4 border-t border-white/15 pt-8 sm:flex-row">
-                    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">
+                    <p className="text-xs font-semibold tracking-[0.2em] text-slate-400 uppercase">
                         Civic Tech Moncton
                     </p>
 
-                    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+                    <p className="text-xs font-semibold tracking-[0.2em] text-slate-500 uppercase">
                         Technology with a community purpose
                     </p>
                 </div>
-
             </div>
         </section>
     );
 }
-

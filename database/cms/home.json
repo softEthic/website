@@ -49,18 +49,18 @@
         }
     },
     "volunteerCta": {
-       "heading": {
-    "en": "Our community in numbers",
-    "fr": "Notre communauté en chiffres"
-},
+        "heading": {
+            "en": "Our community in numbers",
+            "fr": "Notre communauté en chiffres"
+        },
         "title": {
             "en": "Become a Civic Tech member",
             "fr": "Devenez membre de Civic Tech"
         },
         "body": {
-    "en": "Whether you're a developer, designer, or simply passionate about your community, there's a place for you. Help us use technology to support local initiatives.",
-    "fr": "Que vous soyez développeur, designer ou simplement passionné par votre communauté, vous avez votre place parmi nous. Aidez-nous à soutenir les initiatives locales grâce à la technologie."
-},
+            "en": "Whether you're a developer, designer, or simply passionate about your community, there's a place for you. Help us use technology to support local initiatives.",
+            "fr": "Que vous soyez développeur, designer ou simplement passionné par votre communauté, vous avez votre place parmi nous. Aidez-nous à soutenir les initiatives locales grâce à la technologie."
+        },
         "image": null,
         "buttonLabel": {
             "en": "Join our team",

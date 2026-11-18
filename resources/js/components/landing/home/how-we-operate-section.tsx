@@ -1,4 +1,3 @@
-
 import type { HomeContent } from '@/types/cms.generated';
 
 export function HowWeOperateSection({
@@ -8,20 +7,17 @@ export function HowWeOperateSection({
 }) {
     return (
         <section className="relative overflow-hidden bg-[#0B1530] px-5 py-24 text-white sm:px-8 lg:px-12 lg:py-32">
-
             {/* Background lighting */}
-            <div className="pointer-events-none absolute -right-40 top-20 h-[500px] w-[500px] rounded-full bg-blue-600/15 blur-[140px]" />
+            <div className="pointer-events-none absolute top-20 -right-40 h-[500px] w-[500px] rounded-full bg-blue-600/15 blur-[140px]" />
             <div className="pointer-events-none absolute -bottom-40 -left-40 h-[400px] w-[400px] rounded-full bg-cyan-500/10 blur-[130px]" />
 
             <div className="relative mx-auto max-w-[1440px]">
-
                 {/* Section introduction */}
                 <div className="mb-20 border-b border-white/15 pb-12 lg:mb-28">
-
                     <div className="mb-8 flex items-center gap-3">
                         <span className="h-2.5 w-2.5 rounded-full bg-cyan-400 shadow-[0_0_15px_rgba(34,211,238,0.8)]" />
 
-                        <p className="text-xs font-bold uppercase tracking-[0.25em] text-cyan-300">
+                        <p className="text-xs font-bold tracking-[0.25em] text-cyan-300 uppercase">
                             Discover our community
                         </p>
                     </div>
@@ -32,7 +28,7 @@ export function HowWeOperateSection({
                     </h2>
 
                     <div className="mt-10 flex flex-wrap items-center justify-between gap-4">
-                        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">
+                        <p className="text-xs font-semibold tracking-[0.2em] text-slate-400 uppercase">
                             Greater Moncton · New Brunswick
                         </p>
 
@@ -49,24 +45,22 @@ export function HowWeOperateSection({
                             key={block.key}
                             className="group grid gap-8 border-b border-white/15 py-14 first:pt-0 last:border-b-0 last:pb-0 lg:grid-cols-[0.22fr_0.78fr] lg:gap-12 lg:py-20"
                         >
-
                             {/* Oversized number */}
                             <div className="flex items-start justify-between lg:block">
                                 <span className="text-7xl leading-none font-black tracking-[-0.08em] text-blue-400 transition-colors duration-300 group-hover:text-cyan-300 sm:text-8xl lg:text-9xl">
                                     {String(index + 1).padStart(2, '0')}
                                 </span>
 
-                                <span className="mt-3 text-xs font-bold uppercase tracking-[0.2em] text-slate-500 lg:mt-8 lg:block">
+                                <span className="mt-3 text-xs font-bold tracking-[0.2em] text-slate-500 uppercase lg:mt-8 lg:block">
                                     CHAPTER {String(index + 1).padStart(2, '0')}
                                 </span>
                             </div>
 
                             {/* Text and media */}
                             <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
-
                                 <div>
                                     {block.eyebrow && (
-                                        <p className="mb-5 text-xs font-bold uppercase tracking-[0.22em] text-cyan-300">
+                                        <p className="mb-5 text-xs font-bold tracking-[0.22em] text-cyan-300 uppercase">
                                             {block.eyebrow}
                                         </p>
                                     )}
@@ -98,7 +92,10 @@ export function HowWeOperateSection({
                                             {!block.image && block.video && (
                                                 <video
                                                     src={block.video.src}
-                                                    poster={block.video.poster ?? undefined}
+                                                    poster={
+                                                        block.video.poster ??
+                                                        undefined
+                                                    }
                                                     controls
                                                     playsInline
                                                     className="aspect-[16/9] w-full object-cover"
@@ -116,7 +113,7 @@ export function HowWeOperateSection({
                 <div className="mt-20 flex items-center gap-5 border-t border-white/15 pt-8">
                     <span className="h-3 w-3 rotate-45 bg-cyan-400" />
 
-                    <p className="text-xs font-bold uppercase tracking-[0.2em] text-slate-400">
+                    <p className="text-xs font-bold tracking-[0.2em] text-slate-400 uppercase">
                         Technology with a community purpose
                     </p>
                 </div>
@@ -124,5 +121,3 @@ export function HowWeOperateSection({
         </section>
     );
 }
-
-

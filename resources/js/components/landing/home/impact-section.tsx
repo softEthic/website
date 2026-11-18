@@ -1,5 +1,3 @@
-
-
 import type { HomeContent } from '@/types/cms.generated';
 
 export function ImpactSection({ content }: { content: HomeContent['impact'] }) {
@@ -51,7 +49,7 @@ export function ImpactSection({ content }: { content: HomeContent['impact'] }) {
                             key={item.number}
                             className={`group relative min-h-64 overflow-hidden rounded-3xl p-8 shadow-xl transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl sm:p-10 ${item.style}`}
                         >
-                            <div className="pointer-events-none absolute -right-12 -top-12 h-48 w-48 rounded-full border border-white/20 transition-transform duration-700 group-hover:scale-125" />
+                            <div className="pointer-events-none absolute -top-12 -right-12 h-48 w-48 rounded-full border border-white/20 transition-transform duration-700 group-hover:scale-125" />
 
                             <div className="relative flex h-full flex-col justify-between gap-12">
                                 <span className="text-sm font-bold tracking-[3px] text-white/60">
@@ -77,4 +75,3 @@ export function ImpactSection({ content }: { content: HomeContent['impact'] }) {
         </section>
     );
 }
-
