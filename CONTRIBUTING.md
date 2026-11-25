@@ -39,7 +39,7 @@ Issues marked 🔒 in the plan (security or architecture) are for the core team,
 
 ## 3. Branch, commit, PR
 
-**Branch** from `main`:
+**Branch** from `staging`:
 
 ```
 <kind>/<ID>-<short-name>
@@ -58,6 +58,7 @@ test(DATA-ATT-03): cover check-in window edges
 
 **Pull request:**
 
+- Base branch: **`staging`**, not `main`. Merged work is tested on the staging site first; maintainers then merge `staging` into `main`.
 - Title: `[LND-HOME-02] Home › Volunteer CTA section`
 - Body: `Closes #<issue number>`, what changed, and **screenshots (mobile + desktop)** for any UI.
 - Open it as a **draft** early if you want feedback.
