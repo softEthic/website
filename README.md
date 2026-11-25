@@ -178,17 +178,6 @@ Two MCP servers are configured for Claude Code (`.mcp.json`), Codex (`.codex/con
 
 These files are managed by their tools, so they're excluded from our formatter and linter.
 
-## Environment Configuration
-
-When configuring environment variables, enter values without angle brackets (< >) or quotation marks.
-
-- Use CHANGE_ME for secret and host placeholders.
-- Use example.org for example email addresses and URLs.
-
-Example:
-
-MAIL_FROM_ADDRESS=hello@example.org
-
 ## License
 
 [MIT](LICENSE) © Civic Tech Moncton contributors
