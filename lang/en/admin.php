@@ -131,6 +131,45 @@ return [
         ],
     ],
 
+    'messages' => [
+        'description' => 'Messages submitted through the public contact form.',
+        'tabs' => [
+            'new' => 'New',
+            'read' => 'Read',
+            'archived' => 'Archived',
+        ],
+        'empty' => 'No messages in this folder.',
+        'sender' => 'From',
+        'email' => 'Email',
+        'subject' => 'Subject',
+        'message' => 'Message',
+        'received' => 'Received',
+        'mark_read' => 'Mark as read',
+        'mark_unread' => 'Mark as unread',
+        'archive' => 'Archive',
+        'reply' => 'Reply by email',
+    ],
+    'filters' => [
+        'all' => 'All',
+        'pending' => 'Pending',
+        'active' => 'Active',
+        'suspended' => 'Suspended',
+    ],
+    'account_statuses' => [
+        'pending' => 'Pending',
+        'active' => 'Active',
+        'suspended' => 'Suspended',
+    ],
+    'verification_statuses' => [
+        'pending_verification' => 'Pending verification',
+        'verified_manual' => 'Verified',
+        'rejected' => 'Rejected',
+    ],
+    'roles' => [
+        'member' => 'Member',
+        'admin' => 'Admin',
+    ],
+
     'dashboard' => [
         'title' => 'Dashboard',
         'members' => 'Registered members',

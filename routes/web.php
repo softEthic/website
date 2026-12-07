@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\EmailPreviewController;
 use App\Http\Controllers\Admin\MediaLibraryController;
 use App\Http\Controllers\Admin\MemberController;
+use App\Http\Controllers\Admin\MessageController;
 use App\Http\Controllers\Admin\SettingsController;
 use App\Http\Controllers\Admin\VerificationController;
 use App\Http\Controllers\Auth\ConfirmEmailController;
@@ -121,7 +122,15 @@ Route::middleware(['auth', 'active', 'admin'])->prefix('admin')->name('admin.')-
         Route::delete('/{media}', [MediaLibraryController::class, 'destroy'])->name('destroy');      // ADM-MEDIA-01
     });
     Route::inertia('/skills', 'admin/skills')->name('skills');                 // ADM-SKILL-01
-    Route::inertia('/messages', 'admin/messages')->name('messages');           // ADM-MSG-01
+    Route::get('/messages', [MessageController::class, 'index'])->name('messages');        // ADM-MSG-01
+    Route::post('/messages/{message}/read', [MessageController::class, 'markRead'])
+        ->name('messages.read');
+
+    Route::post('/messages/{message}/unread', [MessageController::class, 'markUnread'])
+        ->name('messages.unread');
+
+    Route::post('/messages/{message}/archive', [MessageController::class, 'archive'])
+        ->name('messages.archive');
     Route::get('/settings', SettingsController::class)->name('settings');           // ADM-SET-01
     Route::get('/settings/emails/{email}', [EmailPreviewController::class, 'show'])->name('emails.show');          // ADM-SET-05
     Route::get('/settings/emails/{email}/render', [EmailPreviewController::class, 'render'])->name('emails.render'); // ADM-SET-05

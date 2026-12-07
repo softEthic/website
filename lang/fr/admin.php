@@ -131,17 +131,57 @@ return [
         ],
     ],
 
+    'filters' => [
+        'all' => 'Tous',
+        'pending' => 'En attente',
+        'active' => 'Actifs',
+        'suspended' => 'Suspendus',
+    ],
+    'account_statuses' => [
+        'pending' => 'En attente',
+        'active' => 'Actif',
+        'suspended' => 'Suspendu',
+    ],
+    'verification_statuses' => [
+        'pending_verification' => 'Vérification en attente',
+        'verified_manual' => 'Vérifié',
+        'rejected' => 'Refusé',
+    ],
+    'roles' => [
+        'member' => 'Membre',
+        'admin' => 'Admin',
+    ],
+
+    'messages' => [
+        'description' => 'Messages envoyés par le formulaire de contact public.',
+        'tabs' => [
+            'new' => 'Nouveaux',
+            'read' => 'Lus',
+            'archived' => 'Archivés',
+        ],
+        'empty' => 'Aucun message dans ce dossier.',
+        'sender' => 'De',
+        'email' => 'Courriel',
+        'subject' => 'Objet',
+        'message' => 'Message',
+        'received' => 'Reçu le',
+        'mark_read' => 'Marquer comme lu',
+        'mark_unread' => 'Marquer comme non lu',
+        'archive' => 'Archiver',
+        'reply' => 'Répondre par courriel',
+    ],
+
     'dashboard' => [
         'title' => 'Tableau de bord',
         'members' => 'Membres inscrits',
-        'members_footer' => ':active actifs · :new inscrits ces 30 derniers jours',
+        'members_footer' => ':active actifs · :new inscrits au cours des 30 derniers jours',
         'pending' => 'Vérifications en attente',
-        'pending_footer' => 'La plus ancienne attend depuis :days jours',
-        'pending_none' => 'Personne n’attend',
+        'pending_footer' => 'La plus ancienne demande attend depuis :days jours',
+        'pending_none' => 'Personne n’est en attente',
         'pending_link' => 'Ouvrir la file de vérification',
-        'mau' => 'Utilisateurs actifs du mois',
-        'mau_footer' => ':percent % des :total membres actifs, 30 derniers jours',
-        'mau_empty' => 'Aucun membre actif pour l’instant',
+        'mau' => 'Utilisateurs actifs mensuels',
+        'mau_footer' => ':percent% des :total membres actifs au cours des 30 derniers jours',
+        'mau_empty' => 'Aucun membre actif pour le moment',
     ],
 
     'content' => [
