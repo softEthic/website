@@ -12,6 +12,7 @@ use App\Http\Controllers\Admin\VerificationController;
 use App\Http\Controllers\Auth\ConfirmEmailController;
 use App\Http\Controllers\Auth\PendingAccountController;
 use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\Landing\ContactController;
 use App\Http\Controllers\Landing\PageController;
 use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\Member\PlaybookController;
@@ -42,7 +43,10 @@ Route::inertia('/projects/{project}', 'landing/projects/show')->name('projects.s
 Route::inertia('/events', 'landing/events/index')->name('events.index');              // LND-EVT
 Route::inertia('/events/{event}', 'landing/events/show')->name('events.show');        // LND-EVT
 Route::get('/volunteer', [PageController::class, 'volunteer'])->name('volunteer');                 // LND-VOL
-Route::get('/contact', [PageController::class, 'contact'])->name('contact');                       // LND-CONTACT
+Route::get('/contact', [PageController::class, 'contact'])->name('contact');
+Route::post('/contact', [ContactController::class, 'store'])
+    ->middleware('throttle:5,1')
+    ->name('contact.store');                  // LND-CONTACT
 Route::get('/code-of-conduct', [PageController::class, 'codeOfConduct'])->name('legal.code-of-conduct'); // LND-LEGAL
 Route::get('/privacy', [PageController::class, 'privacy'])->name('legal.privacy');                         // LND-LEGAL
 Route::get('/intellectual-property', [PageController::class, 'intellectualProperty'])->name('legal.intellectual-property'); // LND-LEGAL

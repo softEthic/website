@@ -16,6 +16,19 @@ return [
         'unavailable_help' => 'If you think this is a mistake, or want to know more,',
     ],
 
+    'contact_form' => [
+        'title' => 'Get in touch',
+        'description' => 'Have a question or want to learn more? Send us a message.',
+        'fields' => [
+            'name' => 'Name',
+            'email' => 'Email address',
+            'subject' => 'Subject',
+            'message' => 'Message',
+        ],
+        'submit' => 'Send message',
+        'success' => 'Your message has been sent successfully. Thank you for contacting us!',
+    ],
+
     'forgot_password' => [
         'description' => 'Enter the email you registered with and we’ll send you a link to choose a new password.',
         'submit' => 'Email me a reset link',

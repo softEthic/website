@@ -16,6 +16,19 @@ return [
         'unavailable_help' => 'Si vous pensez qu’il s’agit d’une erreur, ou pour en savoir plus,',
     ],
 
+    'contact_form' => [
+        'title' => 'Nous joindre',
+        'description' => 'Vous avez une question ou souhaitez en savoir plus? Envoyez-nous un message.',
+        'fields' => [
+            'name' => 'Nom',
+            'email' => 'Adresse courriel',
+            'subject' => 'Sujet',
+            'message' => 'Message',
+        ],
+        'submit' => 'Envoyer le message',
+        'success' => 'Votre message a été envoyé avec succès. Merci de nous avoir contactés!',
+    ],
+
     'forgot_password' => [
         'description' => 'Entrez le courriel utilisé à l’inscription et nous vous enverrons un lien pour choisir un nouveau mot de passe.',
         'submit' => 'M’envoyer un lien',
